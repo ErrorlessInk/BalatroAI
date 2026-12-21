@@ -1,0 +1,50 @@
+\section{Evaluation protocol}
+\label{sec:evaluation}
+
+At gold stake the agent loses about four games in five, and which games it loses depends heavily on
+the seed, while the differences that decided our training choices were between half a percentage
+point and two points of win rate. The protocol removes every source of variation it can
+(Appendix~\ref{app:evaluation}).
+
+\paragraph{Fixed games.}
+A game is identified by a split (validation or test), a deck, a stake and an index, and its hidden
+seed is a hash of that identity. The seed is passed to the simulator only. Evaluation seeds cannot
+occur in training, and the samples that the consequence features draw in evaluation come from a
+stream keyed by the game's identity. Unless stated otherwise, a score is the result of greedy play
+on 9{,}000 validation games at gold stake, 600 for each of the fifteen decks, the same for every
+model. A game is won when the boss blind of ante 8 is beaten; the small and big blind of an ante
+can be skipped. We report the win rate and the mean number of blinds cleared, the position of the
+furthest blind beaten (0 to 24, skipped blinds before it counted as passed), which separates models
+that almost never win.
+
+\paragraph{Averaged snapshots and paired differences.}
+Consecutive snapshots of one run moved by about 0.3 blinds in either direction when scored on
+600 games, so a scored point is the average of the weights of four consecutive snapshots; the
+final model is such an average. Two models are compared on the games both have played. For each
+game we take the difference in the outcome and in the blinds cleared and report the mean with a
+95\% interval; for wins we also report the games that only one of the two models won and the exact
+McNemar test~\citep{mcnemar1947note}. Both models start a game from the same seed and the same
+deal, but their actions (a discard, a reroll, an opened pack) change later draws and shops, so the
+difference cancels the luck that the two games share, not all of it.
+Even on 9{,}000 paired games one point is a noisy reading of a run: four successive points taken
+over 320 updates without progress scored 20.27\%, 19.79\%, 19.50\% and 20.36\%. Decisions about
+the main training run therefore pool four points on each side of a change. When the same averaged
+model was scored on two machines and in different batch layouts, every game ended in the same
+way, so points from different machines are compared directly.
+
+\paragraph{Validation, test and rules.}
+Test games come from the same scheme under another split name, with indices 70{,}000 to 70{,}599
+of each deck where validation games use 60{,}000 to 60{,}599. The test split was opened once,
+after the final model and the search were frozen, for the single comparison of
+Section~\ref{sec:search}; every other number in this paper is a validation number. Validation
+games did guide decisions during training, but the final model was not selected by its score: it
+is the last point of the regular scoring grid before training was stopped. For the comparisons from
+which this paper draws conclusions, the criterion was written into a dated project record under
+version control before the games it judges were scored, except in the step-size control: its
+verdict window was adopted after one of its four lines had been scored there, and two of its rules
+were added after part of its results. Appendix~\ref{app:rules} gives each rule with its commit time
+and what was known when it was written. Not every change to the main training run had such a rule: the two changes of the
+batch after update 2{,}258 were made without a paired test, and the cut of the step at update
+2{,}375 entered the main line as the control arm of a one-deck experiment and was judged under that
+experiment's rule. Results that missed their criterion are reported as numbers without a
+conclusion.

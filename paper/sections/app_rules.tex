@@ -1,0 +1,120 @@
+\section{Decision rules and when they were written}
+\label{app:rules}
+
+The rules that decide the comparisons of this paper were written into a dated project record, kept
+in Chinese under version control. Most were written before any result they govern. Three rules of
+the step-size control were written when part of its results were known: the first old-step rule,
+which adopted a window in which the small-step line had already been scored, the supplement on the
+spread between runs, and the rule on how that spread is reported. This appendix gives the main
+ones: for each, the commit that first contains it, the time of that commit in UTC, what had been
+measured when it was written, and an excerpt in our translation. Run names and numbers are as in
+the record; [\dots] marks an omission. Section~\ref{sec:evaluation} says which changes had no such
+rule.
+
+\paragraph{The scoring grid and the plateau rule of the final line.}
+Commit 842d900, 2026-12-07 03:05. The line had just been restarted from its save of update 2{,}504
+and had trained a few updates; no point after update 2{,}504 had been scored.
+\begin{quote}\small
+Points: one every 64 updates, from u2536. Each point is 9,000 games (15 decks $\times$ 600, indices
+from 60000), greedy, paired game by game. Four points make a segment of 256 updates: segment 1 is
+u2536 to u2728, segment 2 u2792 to u2984, segment 3 u3048 to u3240, segment 4 u3304 to u3496
+[\dots]. At the end of each segment, from segment 2 on, segment $k$ minus segment $k-2$: (a)
+scoring: neither the win-rate nor the blinds interval lies entirely above 0; (b) the win rate of the
+training games over the 15 decks rises by less than 0.2 points. A plateau is declared when (a) and
+(b) hold together, or when (a) holds at two consecutive segment ends.
+\end{quote}
+This rule supplies the verdict window of the step-size control (segment 2) and the reading of
+Appendix~\ref{app:results} that the line had not reached a plateau when it stopped.
+
+\paragraph{The one-deck comparison.}
+Commit 8ea986d, 2026-12-06 10:50, which refines commit 74a535c of 10:37, where the plateau rule
+of the two lines is written. The line that kept the large step (B) was at update 2{,}318, and the
+continuation of the line that had cut (A$'$) had not started; neither plateau had been reached.
+\begin{quote}\small
+Yellow deck, 3,000 games (indices 60000 to 62999), greedy, paired game by game. Report B minus A$'$
+for win rate and blinds, each with a 95\% interval. Threshold: only a win-rate difference of 2
+points or more, with an interval that excludes 0, says which is higher; otherwise write ``no
+practical difference''. [\dots] If B is lower than A$'$ by 2 points or more, we can only say that
+the plateau without a cut is below the plateau after an early cut [\dots]; it cannot be written as
+``an early cut is better''.
+\end{quote}
+
+\paragraph{The step-size control: the first old-step run.}
+Commit 41242d8, 2026-12-11 03:41, before the old-step run C was started on 2026-12-13. The
+small-step line Q had been scored at every point of the window; its segment 2 had been judged under
+the plateau rule above on 2026-12-07.
+\begin{quote}\small
+Start: the u2375 save, the starting point of the small-step line (Q, the line that leads to the final
+model). Configuration: Q's, changing only the learning rate, to the step of the plateau [\dots]; if
+the save records a rate more than 5\% away from it, the save's value is used. [\dots] Scoring: C's
+u2408 to u2504 (segment 0) and u2792 to u2984 (segment 2), 9,000 validation games each, paired
+game by game with Q's points of the same number. Verdict (four points pooled per segment, 95\%
+intervals): 1. Q $-$ C, segment 2: both the win-rate and the blinds interval lie entirely above 0:
+holds [\dots]. 2. C minus the four points of the plateau (u2032, u2160, u2288, u2352): if either
+interval lies entirely above 0, C has risen as well, and the paper reports the two parts
+separately. 3. If Q $-$ C contains 0 on either measure, ``the main cause is the step'' is
+downgraded in the paper to numbers only. 4. Segment 0 is computed in the same way, reported and not
+judged.
+\end{quote}
+
+\paragraph{The second seeds.}
+Commit 79c076e, 2026-12-13 03:15, before any update of C.
+\begin{quote}\small
+Once all four lines are complete, this decides: segment 2 (u2792, u2856, u2920, u2984 pooled), the
+four paired differences Q $-$ C, Q $-$ C$'$, Q$'$ $-$ C, Q$'$ $-$ C$'$; if the 95\% intervals of win
+rate and blinds all lie above 0, the paper writes ``both small-step lines are above both old-step
+lines''. If one contains 0, only numbers are reported, without ``the main cause is the step''.
+\end{quote}
+
+\paragraph{The supplement on the spread between runs.}
+Commit 5b04652, 2026-12-13 14:19. All scores of Q and C were known; Q$'$ had started at 13:53 and
+none of its scores had been read, and C$'$ had not started.
+\begin{quote}\small
+Let D be the mean of the four paired differences. Only if the original rule holds and D is larger
+than $|$Q $-$ Q$'|$ and $|$C $-$ C$'|$ on both win rate and blinds does the paper write that the effect
+of the step size holds. All other cases are written as ``no conclusion'' [\dots].
+\end{quote}
+
+\paragraph{How the spread between runs is reported.}
+Commit 720dd5c, 2026-12-14 02:12. The verdict points of Q, C and Q$'$ were known and those of C$'$
+were not.
+\begin{quote}\small
+The rule of decision is unchanged. [\dots] D with two intervals: the 95\% interval that measures
+only the luck of the scoring games, stated as such; and the interval that treats the four lines as
+four observations, two a side, with $s^2 = ((\mathrm{Q} - \mathrm{Q}')^2 + (\mathrm{C} -
+\mathrm{C}')^2)/4$, the standard error of D equal to $s$, two degrees of freedom, 95\% half-width
+$4.30\,s$. [\dots] The paper does not write that the effect of the step is established unless this
+second interval also excludes 0.
+\end{quote}
+
+\paragraph{The from-scratch ablation.}
+Commit 4276728, 2026-12-11 03:36, before any of its runs. One earlier pair of runs, with one seed
+on an older engine, was known and is reported apart.
+\begin{quote}\small
+1. Equal updates: for each seed, the paired difference full minus no-consequences per game, with a
+95\% bootstrap interval. Only if, once all three seeds (91002, 91003, 91004) have finished, all
+three intervals lie above 0 and the 95\% $t$ interval of the mean of the three differences (two
+degrees of freedom, factor 4.30) also lies above 0, do we write that the consequence features help
+when training starts from scratch. [\dots] 2. Equal time: [\dots] the arm without consequences is
+carried on to 256 updates; the ratio of the time per update of the two arms, each run alone,
+decides which update is compared [\dots]. Judged as in 1. [\dots] 5. Seeds are not added or removed,
+and arms are not changed, according to results.
+\end{quote}
+
+\paragraph{The search and the test split.}
+Commits 116fc79 (2026-12-09 12:53), b9fbebf (2026-12-09 15:46) and 4c93fc1 (2026-12-10 18:15).
+The first was written before any result of the search; the second before the first game of the
+acceptance run; the third before the first test game.
+\begin{quote}\small
+[12:53] Acceptance on all 9,000 games for the full arm (60000 to 60599, paired with the stored greedy
+results) [\dots]. [15:46] Because two arms are judged, an arm counts as passed only if the 97.5\%
+paired bootstrap interval of its win-rate difference against greedy play lies entirely above 0
+(Bonferroni: the chance of a wrong pass for the two arms together does not exceed 5\%). The 95\%
+interval and the exact McNemar test are reported as before. [18:15] Run once only [\dots]. Whatever
+the result, no games are added and no indices are changed to test again. [\dots] If the 95\%
+interval of the difference lies entirely above 0, write ``reproduced on the test split''; if it
+contains 0, write ``not reproduced on the test split''.
+\end{quote}
+The rule for the ledgers, which none of the parts met (Appendix~\ref{app:search}), was made exact in
+commit b4d89c8 (2026-12-09 13:10), before any ledger result. The exception that replaced it by the
+paired acceptance run is recorded in commit b9fbebf, before the first game of that run.

@@ -1,0 +1,508 @@
+{
+ "note": "The from-zero Yellow specialist: the line whose step was cut early (A, then A') against the line that kept the",
+ "cuts": {
+  "A": 2304,
+  "B": 3648
+ },
+ "series": {
+  "shared (7.5e-5)": [
+   {
+    "update": 256,
+    "games": 3000,
+    "win": 0.013,
+    "blinds": 13.034333333333333,
+    "folder": "runs/gold/deck-b_yellow-scratch-eval"
+   },
+   {
+    "update": 512,
+    "games": 3000,
+    "win": 0.04833333333333333,
+    "blinds": 14.118,
+    "folder": "runs/gold/deck-b_yellow-scratch-eval"
+   },
+   {
+    "update": 768,
+    "games": 3000,
+    "win": 0.11666666666666667,
+    "blinds": 14.591,
+    "folder": "runs/gold/deck-b_yellow-scratch-eval"
+   },
+   {
+    "update": 1024,
+    "games": 3000,
+    "win": 0.14533333333333334,
+    "blinds": 14.407666666666668,
+    "folder": "runs/gold/deck-b_yellow-scratch-eval"
+   },
+   {
+    "update": 1280,
+    "games": 3000,
+    "win": 0.18466666666666667,
+    "blinds": 14.494333333333334,
+    "folder": "runs/gold/deck-b_yellow-scratch-eval"
+   },
+   {
+    "update": 1536,
+    "games": 3000,
+    "win": 0.185,
+    "blinds": 14.836,
+    "folder": "runs/gold/deck-b_yellow-scratch-eval"
+   },
+   {
+    "update": 1792,
+    "games": 3000,
+    "win": 0.185,
+    "blinds": 14.949,
+    "folder": "runs/gold/deck-b_yellow-scratch-eval"
+   },
+   {
+    "update": 1856,
+    "games": 3000,
+    "win": 0.212,
+    "blinds": 15.327,
+    "folder": "runs/gold/deck-b_yellow-scratch-eval"
+   },
+   {
+    "update": 1920,
+    "games": 3000,
+    "win": 0.20133333333333334,
+    "blinds": 15.102333333333334,
+    "folder": "runs/gold/deck-b_yellow-scratch-eval"
+   },
+   {
+    "update": 1984,
+    "games": 3000,
+    "win": 0.21833333333333332,
+    "blinds": 15.378,
+    "folder": "runs/gold/deck-b_yellow-scratch-eval"
+   },
+   {
+    "update": 2048,
+    "games": 3000,
+    "win": 0.22066666666666668,
+    "blinds": 15.163,
+    "folder": "runs/gold/deck-b_yellow-scratch-eval"
+   },
+   {
+    "update": 2112,
+    "games": 3000,
+    "win": 0.23133333333333334,
+    "blinds": 15.284333333333333,
+    "folder": "runs/gold/deck-b_yellow-scratch-eval"
+   },
+   {
+    "update": 2176,
+    "games": 3000,
+    "win": 0.22,
+    "blinds": 15.034,
+    "folder": "runs/gold/deck-b_yellow-scratch-eval"
+   },
+   {
+    "update": 2240,
+    "games": 3000,
+    "win": 0.21133333333333335,
+    "blinds": 15.030666666666667,
+    "folder": "runs/gold/deck-b_yellow-scratch-eval"
+   },
+   {
+    "update": 2304,
+    "games": 3000,
+    "win": 0.20266666666666666,
+    "blinds": 15.213,
+    "folder": "runs/gold/deck-b_yellow-scratch-eval"
+   }
+  ],
+  "A: cut to 1.76e-5 at u2304, then A'": [
+   {
+    "update": 2336,
+    "games": 3000,
+    "win": 0.235,
+    "blinds": 15.587333333333333,
+    "folder": "runs/gold/deck-b_yellow-scratch-eval"
+   },
+   {
+    "update": 2368,
+    "games": 3000,
+    "win": 0.24566666666666667,
+    "blinds": 15.704,
+    "folder": "runs/gold/deck-b_yellow-scratch-eval"
+   },
+   {
+    "update": 2400,
+    "games": 3000,
+    "win": 0.25433333333333336,
+    "blinds": 15.847666666666667,
+    "folder": "runs/gold/deck-b_yellow-scratch-eval"
+   },
+   {
+    "update": 2432,
+    "games": 3000,
+    "win": 0.252,
+    "blinds": 15.856666666666667,
+    "folder": "runs/gold/deck-b_yellow-scratch-eval"
+   },
+   {
+    "update": 2464,
+    "games": 3000,
+    "win": 0.258,
+    "blinds": 16.019666666666666,
+    "folder": "runs/gold/deck-b_yellow-scratch-eval"
+   },
+   {
+    "update": 2496,
+    "games": 3000,
+    "win": 0.25466666666666665,
+    "blinds": 16.059333333333335,
+    "folder": "runs/gold/deck-b_yellow-scratch-eval"
+   },
+   {
+    "update": 2528,
+    "games": 3000,
+    "win": 0.259,
+    "blinds": 16.237666666666666,
+    "folder": "runs/gold/deck-b_yellow-scratch-eval"
+   },
+   {
+    "update": 2560,
+    "games": 3000,
+    "win": 0.2613333333333333,
+    "blinds": 16.065,
+    "folder": "runs/gold/deck-b_yellow-scratch-eval"
+   },
+   {
+    "update": 2592,
+    "games": 3000,
+    "win": 0.25166666666666665,
+    "blinds": 16.165666666666667,
+    "folder": "runs/gold/deck-b_yellow-scratch-stage2-eval"
+   },
+   {
+    "update": 2624,
+    "games": 3000,
+    "win": 0.2653333333333333,
+    "blinds": 16.174666666666667,
+    "folder": "runs/gold/deck-b_yellow-scratch-stage2-eval"
+   },
+   {
+    "update": 2656,
+    "games": 3000,
+    "win": 0.265,
+    "blinds": 16.206,
+    "folder": "runs/gold/deck-b_yellow-scratch-stage2-eval"
+   },
+   {
+    "update": 2688,
+    "games": 3000,
+    "win": 0.26966666666666667,
+    "blinds": 16.086333333333332,
+    "folder": "runs/gold/deck-b_yellow-scratch-stage2-eval"
+   },
+   {
+    "update": 2720,
+    "games": 3000,
+    "win": 0.2733333333333333,
+    "blinds": 16.136666666666667,
+    "folder": "runs/gold/deck-b_yellow-scratch-stage2-eval"
+   },
+   {
+    "update": 2752,
+    "games": 3000,
+    "win": 0.26,
+    "blinds": 16.278333333333332,
+    "folder": "runs/gold/deck-b_yellow-scratch-stage2-eval"
+   },
+   {
+    "update": 2784,
+    "games": 3000,
+    "win": 0.26,
+    "blinds": 16.065,
+    "folder": "runs/gold/deck-b_yellow-scratch-stage2-eval"
+   },
+   {
+    "update": 2816,
+    "games": 3000,
+    "win": 0.25366666666666665,
+    "blinds": 16.098,
+    "folder": "runs/gold/deck-b_yellow-scratch-stage2-eval"
+   },
+   {
+    "update": 2848,
+    "games": 3000,
+    "win": 0.25833333333333336,
+    "blinds": 16.218333333333334,
+    "folder": "runs/gold/deck-b_yellow-scratch-stage2-eval"
+   },
+   {
+    "update": 2880,
+    "games": 3000,
+    "win": 0.2623333333333333,
+    "blinds": 16.183,
+    "folder": "runs/gold/deck-b_yellow-scratch-stage2-eval"
+   }
+  ],
+  "B: 7.5e-5 until flat, cut at u3648": [
+   {
+    "update": 2368,
+    "games": 3000,
+    "win": 0.22033333333333333,
+    "blinds": 15.569,
+    "folder": "runs/gold/deck-b_yellow-scratch-long-eval"
+   },
+   {
+    "update": 2432,
+    "games": 3000,
+    "win": 0.215,
+    "blinds": 15.368666666666666,
+    "folder": "runs/gold/deck-b_yellow-scratch-long-eval"
+   },
+   {
+    "update": 2496,
+    "games": 3000,
+    "win": 0.233,
+    "blinds": 15.502333333333333,
+    "folder": "runs/gold/deck-b_yellow-scratch-long-eval"
+   },
+   {
+    "update": 2560,
+    "games": 3000,
+    "win": 0.22533333333333333,
+    "blinds": 15.394333333333334,
+    "folder": "runs/gold/deck-b_yellow-scratch-long-eval"
+   },
+   {
+    "update": 2624,
+    "games": 3000,
+    "win": 0.236,
+    "blinds": 15.739333333333333,
+    "folder": "runs/gold/deck-b_yellow-scratch-long-eval"
+   },
+   {
+    "update": 2688,
+    "games": 3000,
+    "win": 0.22233333333333333,
+    "blinds": 15.507,
+    "folder": "runs/gold/deck-b_yellow-scratch-long-eval"
+   },
+   {
+    "update": 2752,
+    "games": 3000,
+    "win": 0.23533333333333334,
+    "blinds": 15.694,
+    "folder": "runs/gold/deck-b_yellow-scratch-long-eval"
+   },
+   {
+    "update": 2816,
+    "games": 3000,
+    "win": 0.24233333333333335,
+    "blinds": 15.495666666666667,
+    "folder": "runs/gold/deck-b_yellow-scratch-long-eval"
+   },
+   {
+    "update": 2880,
+    "games": 3000,
+    "win": 0.239,
+    "blinds": 15.256666666666666,
+    "folder": "runs/gold/deck-b_yellow-scratch-long-eval"
+   },
+   {
+    "update": 2944,
+    "games": 3000,
+    "win": 0.25733333333333336,
+    "blinds": 15.539666666666667,
+    "folder": "runs/gold/deck-b_yellow-scratch-long-eval"
+   },
+   {
+    "update": 3008,
+    "games": 3000,
+    "win": 0.24466666666666667,
+    "blinds": 15.245666666666667,
+    "folder": "runs/gold/deck-b_yellow-scratch-long-eval"
+   },
+   {
+    "update": 3072,
+    "games": 3000,
+    "win": 0.24866666666666667,
+    "blinds": 15.591333333333333,
+    "folder": "runs/gold/deck-b_yellow-scratch-long-eval"
+   },
+   {
+    "update": 3136,
+    "games": 3000,
+    "win": 0.246,
+    "blinds": 15.456333333333333,
+    "folder": "runs/gold/deck-b_yellow-scratch-long-eval"
+   },
+   {
+    "update": 3200,
+    "games": 3000,
+    "win": 0.23266666666666666,
+    "blinds": 15.409,
+    "folder": "runs/gold/deck-b_yellow-scratch-long-eval"
+   },
+   {
+    "update": 3264,
+    "games": 3000,
+    "win": 0.23933333333333334,
+    "blinds": 15.504,
+    "folder": "runs/gold/deck-b_yellow-scratch-long-eval"
+   },
+   {
+    "update": 3328,
+    "games": 3000,
+    "win": 0.23733333333333334,
+    "blinds": 15.468333333333334,
+    "folder": "runs/gold/deck-b_yellow-scratch-long-eval"
+   },
+   {
+    "update": 3392,
+    "games": 3000,
+    "win": 0.23266666666666666,
+    "blinds": 15.248333333333333,
+    "folder": "runs/gold/deck-b_yellow-scratch-long-eval"
+   },
+   {
+    "update": 3456,
+    "games": 3000,
+    "win": 0.24166666666666667,
+    "blinds": 15.505,
+    "folder": "runs/gold/deck-b_yellow-scratch-long-eval"
+   },
+   {
+    "update": 3520,
+    "games": 3000,
+    "win": 0.25666666666666665,
+    "blinds": 15.537666666666667,
+    "folder": "runs/gold/deck-b_yellow-scratch-long-eval"
+   },
+   {
+    "update": 3584,
+    "games": 3000,
+    "win": 0.24033333333333334,
+    "blinds": 15.308,
+    "folder": "runs/gold/deck-b_yellow-scratch-long-eval"
+   },
+   {
+    "update": 3648,
+    "games": 3000,
+    "win": 0.226,
+    "blinds": 15.317666666666666,
+    "folder": "runs/gold/deck-b_yellow-scratch-long-eval"
+   },
+   {
+    "update": 3680,
+    "games": 3000,
+    "win": 0.24733333333333332,
+    "blinds": 15.727,
+    "folder": "runs/gold/deck-b_yellow-scratch-long-eval"
+   },
+   {
+    "update": 3712,
+    "games": 3000,
+    "win": 0.256,
+    "blinds": 15.898333333333333,
+    "folder": "runs/gold/deck-b_yellow-scratch-long-eval"
+   },
+   {
+    "update": 3744,
+    "games": 3000,
+    "win": 0.254,
+    "blinds": 15.806666666666667,
+    "folder": "runs/gold/deck-b_yellow-scratch-long-eval"
+   },
+   {
+    "update": 3776,
+    "games": 3000,
+    "win": 0.27166666666666667,
+    "blinds": 16.073,
+    "folder": "runs/gold/deck-b_yellow-scratch-long-eval"
+   }
+  ]
+ },
+ "groups": {
+  "A before the cut (u2112-u2304)": {
+   "folder": "runs/gold/deck-b_yellow-scratch-eval",
+   "updates": [
+    2112,
+    2176,
+    2240,
+    2304
+   ],
+   "win": 0.21633333333333332,
+   "blinds": 15.1405
+  },
+  "A after the cut (u2464-u2560)": {
+   "folder": "runs/gold/deck-b_yellow-scratch-eval",
+   "updates": [
+    2464,
+    2496,
+    2528,
+    2560
+   ],
+   "win": 0.25825,
+   "blinds": 16.095416666666665
+  },
+  "A' flat (u2720-u2816)": {
+   "folder": "runs/gold/deck-b_yellow-scratch-stage2-eval",
+   "updates": [
+    2720,
+    2752,
+    2784,
+    2816
+   ],
+   "win": 0.26175,
+   "blinds": 16.1445
+  },
+  "B flat (u3392-u3584)": {
+   "folder": "runs/gold/deck-b_yellow-scratch-long-eval",
+   "updates": [
+    3392,
+    3456,
+    3520,
+    3584
+   ],
+   "win": 0.24283333333333335,
+   "blinds": 15.39975
+  }
+ },
+ "comparisons": [
+  {
+   "first": "A before the cut (u2112-u2304)",
+   "second": "A after the cut (u2464-u2560)",
+   "games": 3000,
+   "win": 0.041916666666666665,
+   "win_half_width_95": 0.008936679342771647,
+   "blinds": 0.9549166666666666,
+   "blinds_half_width_95": 0.14870024200454166
+  },
+  {
+   "first": "A after the cut (u2464-u2560)",
+   "second": "A' flat (u2720-u2816)",
+   "games": 3000,
+   "win": 0.0035,
+   "win_half_width_95": 0.00827742021174395,
+   "blinds": 0.04908333333333333,
+   "blinds_half_width_95": 0.13901891327390203
+  },
+  {
+   "first": "A before the cut (u2112-u2304)",
+   "second": "B flat (u3392-u3584)",
+   "games": 3000,
+   "win": 0.0265,
+   "win_half_width_95": 0.008724573620620122,
+   "blinds": 0.25925,
+   "blinds_half_width_95": 0.14999941662266608
+  },
+  {
+   "first": "A' flat (u2720-u2816)",
+   "second": "B flat (u3392-u3584)",
+   "games": 3000,
+   "win": -0.018916666666666665,
+   "win_half_width_95": 0.009226363432596819,
+   "blinds": -0.74475,
+   "blinds_half_width_95": 0.16017115159905726
+  }
+ ],
+ "games_per_point": [
+  3000
+ ]
+}

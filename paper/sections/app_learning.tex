@@ -1,0 +1,395 @@
+\section{Training history and the step size in detail}
+\label{app:learning}
+
+This appendix lists the stages of the final model's lineage and gives the full account of
+Section~\ref{sec:learning}.
+
+\subsection{Lineage of the final model}
+\label{app:lineage}
+
+Table~\ref{tab:lineage} condenses the training history of the final model into stages. The full
+record has 35 segments, each a stretch trained with one recipe on one machine; a segment ends
+where the recipe, the engine build, the network or the machine changed. Restarts that changed
+nothing that affects learning are folded into their segment. The teacher and the student have
+separate update counters and separate decision counters, and the two decision counts add up to
+3.68 billion. Table~\ref{tab:segments}, at the end of this subsection, lists all 35 segments.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{llp{7.6cm}r}
+\toprule
+Network & Updates & Stage & Decisions at end \\
+\midrule
+Teacher & 0--64 & From random weights. 8{,}192 games $\times$ 32 steps per update, two passes
+per batch, learning rate $3 \times 10^{-4}$. & 16.8 M \\
+ & 64--704 & 2{,}048 games $\times$ 128 steps, value-loss weight 16, squared progress reward.
+Money columns added at update 607. & 184.5 M \\
+ & 704--1{,}255 & One pass per batch (from 704). Collection and learning overlap (from 782). &
+329.0 M \\
+ & 1{,}255--2{,}372 & Separate critic (from 1{,}255), reading hidden cards from 1{,}298 to
+1{,}653. Value head reading hidden cards from 1{,}680 to 2{,}372. & 621.8 M \\
+ & 2{,}372--4{,}309 & Plain shared network again, nothing reads hidden information. & 1{,}129.6 M \\
+ & 4{,}309--6{,}035 & Learning rate $1.5 \times 10^{-4}$. Linear progress reward from 5{,}512 to
+6{,}030, then squared again. & 1{,}582.0 M \\
+ & 6{,}035--6{,}336 & Learning rate $7.5 \times 10^{-5}$. 4{,}096 games $\times$ 128 steps from
+6{,}080. & 1{,}728.1 M \\
+\midrule
+Student & 0--363 & New random weights, same architecture. PPO with a pull towards the frozen
+teacher, whose weight reaches zero at update 362. & 157.2 M \\
+ & 363--2{,}258 & PPO alone. 2{,}048 games $\times$ 128 steps. Learning rate steered to a target
+change of the policy per update, between $1.0 \times 10^{-5}$ and $3.8 \times 10^{-5}$. & 654.0 M \\
+ & 2{,}258--2{,}375 & 1{,}048{,}576 decisions per update$^{a}$ (8{,}192 $\times$ 128, then 2{,}048
+$\times$ 512). & 774.3 M \\
+ & 2{,}375--3{,}496 & Learning rate fixed at $4.4 \times 10^{-6}$, 8{,}192 games $\times$ 128
+steps. The final model is the average of the snapshots at updates 3{,}484 to 3{,}496. &
+1{,}949.8 M \\
+\bottomrule
+\end{tabular}
+\caption{The training history of the final model in stages. Decision counts are cumulative within
+each network. $^{a}$Updates 2{,}259 to 2{,}261 still had 262{,}144 decisions each (2{,}048 games
+$\times$ 128 steps), which the decision count of the stage includes.}
+\label{tab:lineage}
+\end{table}
+
+The teacher was trained on one machine with one GPU. The student was trained on three machines,
+each with one GPU, and was moved between them six times. A move carried the saved state of the
+run, and the changes of recipe made at a move are among the 35 segments. Scores of one snapshot
+computed on two of these machines agree game by game (Section~\ref{sec:evaluation}). Three
+things are not covered by the files we hold. The engine build of the teacher's first 64 updates
+was not recorded. The teacher's restarts between its updates 2{,}858 and 6{,}336 and the start of
+the student's first run rest on the written record alone.
+
+\input{data/lineage_table}
+
+\subsection{The two plateaus and the control}
+\label{app:stepsize}
+
+Twice on the path to the final model the score stopped rising, and both times it rose again
+after the step of the optimiser was made smaller. This appendix reports the two episodes in the
+order in which they happened, the measurements that led to the second change, and a control
+that separates the step size from what changed with it. In that control the lines that kept the
+old step rose as well, and the lines at the smaller step scored about a point higher from their
+first scored point on. Only the control and the one-deck
+comparison at the end are designed experiments. The rest is the history of one lineage, and we mark it as
+such.
+
+\paragraph{The teacher: lost plasticity, and a new input taken up slowly.}
+The teacher was trained at a learning rate of $3 \times 10^{-4}$ for its first 4{,}309 updates.
+On 3{,}072 game states we measured, for six of its saved snapshots, three quantities that the
+literature on loss of plasticity uses~\citep{lyle2023plasticity,juliani2024plasticity,
+sokar2023dormant,kumar2021implicit}. Between
+updates 607 and 6{,}288 the share of feed-forward units that are nearly silent rose from between
+0.4\% and 5.5\% per block to between 18\% and 31\%, the effective rank of the final features fell
+from 231 to 112 of 256, and the norm of the weights of the six blocks rose from 178 to 364. Most
+of this happened between updates 1{,}024 and 3{,}840. A direct test of whether the network could
+still fit a new random target showed only a mild decline. The money columns, added at update 607
+with zero weights (Appendix~\ref{sec:widening}), give a second reading. Setting them to zero
+changed the preferred move in 0.6\% of states 33 updates after they were added, in 1.6\% after
+417 updates, in 3.6\% at update 3{,}840 and in 4.9\% at update 6{,}288. The new input was taken
+up, over thousands of updates. When the teacher's score on its 600 fixed games had stopped
+rising near 10\%, the learning rate was halved at update 4{,}309; the score rose to about 13\%
+and was flat again from about update 4{,}600. These are readings of one run on states of its latest policy,
+and they have no control.
+
+\paragraph{A fresh network.}
+At update 6{,}336 the teacher scored 14.0\% on 600 games. The student, a new network of the same
+architecture trained by PPO with a pull towards the teacher's outputs, scored 13.0\%, 13.8\%,
+13.8\% and 14.2\% on the same games at its updates 64, 96, 128 and 160. It had reached the level
+of its teacher within 84 million decisions, where the teacher had taken 1.73 billion. After the
+pull was withdrawn the student kept rising on PPO alone: 17.3\% on the 9{,}000 validation games
+at update 491, 18.3\% at update 619, 20.2\% at update 1{,}259 and 20.7\% at update 1{,}643. We do
+not attribute this rise to the fresh weights alone. At update 363 the engine's ordering of jokers
+was corrected, and from the withdrawal on the learning rate was steered to a small target change
+of the policy per update, which held it between $1 \times 10^{-5}$ and $4 \times 10^{-5}$, below
+every rate the teacher had used. An unplanned run adds an observation on the step. A copy of the student was continued
+from update 96 without the teacher, at the teacher's learning rate of $7.5 \times 10^{-5}$. Its
+policy changed by 0.008 to 0.027 per update, measured as a KL divergence, where the old network
+had changed by 0.002 to 0.003 at the same rate, and the win rate of its training games fell from
+7.2\% to 5.2\%. A learning rate that the long-trained network tolerated was a far larger step for
+the new one, as expected when the effective step falls with the growth of the weight
+norm~\citep{lyle2024normalization}.
+
+\paragraph{The student's plateau, and what one update does.}
+From update 1{,}643 to update 2{,}352 the student did not improve: its six scored points were
+20.7\%, 19.6\%, 20.3\%, 19.8\%, 19.5\% and 20.4\%. The plateau was flat in updates more than in
+data: until update 2{,}261 an update held a quarter of the later batch, and two of the four points
+that stand for the plateau in the comparisons below (updates 2{,}288 and 2{,}352) come after the
+batch was quadrupled. Before changing the recipe again we measured single
+updates. One update was computed on half of the games of a batch, and the gain of the PPO
+objective was measured on the other half, in units of the standard deviation of the advantages
+(Table~\ref{tab:probe}). At no step size was the gain distinguishable from zero. The movement of
+the policy grew with the step, and so did the damage to the value function, whose error on the
+unseen games rose by 5\% in one update at the step in use and stayed unchanged only at an eighth
+of it. On the larger student of Section~\ref{sec:negative}, which had stalled in the same way,
+the gain was the same at every step from twice to a quarter of the one in use (0.0003 to 0.0004),
+while the policy moved three to four times as far at the largest step as at the smallest, and
+the value error on unseen games fell only at the quarter step. On that network we also switched
+the policy loss off. Trained on the value and win losses alone, the policy still moved about 70\% as
+far in KL divergence as with every loss on (0.0022 against 0.0032 for the plays) and changed its
+preferred play in about 90\% as many decisions (7.0\% against 7.9\%). Much of the measured movement
+of the policy therefore came from the value and win losses moving the shared trunk rather than from
+the policy loss, an interference that phasic policy gradient avoids by training policy and value in separate
+phases~\citep{cobbe2021phasic}. These
+probes use one update from one save each and games started afresh, and we treat them as
+exploratory.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Step & Gain on unseen games & KL, plays & KL, shop & Value error on unseen games \\
+\midrule
+$2\times$ & $0.00001 \pm 0.00017$ & 0.0026 & 0.0036 & 0.1008 \\
+$1\times$ & $0.00020 \pm 0.00013$ & 0.0016 & 0.0019 & 0.1010 \\
+$1/2$ & $0.00001 \pm 0.00009$ & 0.0011 & 0.0008 & 0.0991 \\
+$1/4$ & $0.00003 \pm 0.00008$ & 0.0007 & 0.0005 & 0.0969 \\
+$1/8$ & $0.00000 \pm 0.00007$ & 0.0004 & 0.0004 & 0.0960 \\
+\bottomrule
+\end{tabular}
+\caption{One update of the student from its save at update 2{,}375, at five step sizes
+($1\times$ is a learning rate of $1.77 \times 10^{-5}$). The update is computed on half of
+262{,}144 decisions and measured on the games of the other half. The gain is that of the PPO
+objective in units of the standard deviation of the advantages, with its standard error. The
+value error on the unseen games was 0.0959 before the update.}
+\label{tab:probe}
+\end{table}
+
+\paragraph{A quarter of the step.}
+At update 2{,}375 the learning rate was fixed at $4.4 \times 10^{-6}$. Until then a controller had
+steered it towards a target change of the policy per update, so the old step was not one value: over
+updates 363 to 2{,}258 it lay between $1.0 \times 10^{-5}$ and $3.8 \times 10^{-5}$ and ended at
+$1.77 \times 10^{-5}$; after the move to a new machine at update 2{,}258, with the larger batch
+from update 2{,}262, it rose for about 20 updates, to as much as $2.59 \times 10^{-5}$, and was set back to $1.77 \times 10^{-5}$ at update
+2{,}281; a restart at update 2{,}326 then made the controller raise it by a factor of 1.1 to
+$1.95 \times 10^{-5}$, the value it kept until update 2{,}375. The new rate is a quarter of $1.77 \times 10^{-5}$,
+and $1.95 \times 10^{-5}$ is 4.4 times the new rate.
+ Figure~\ref{fig:curve} shows what followed, and
+Table~\ref{tab:step} gives the paired comparisons. The first four points after the change were
+already above the four points of the plateau, by 0.89 points of win rate. The line then kept
+rising over the 1{,}121 updates to its last scored point, and its last four scored points (updates
+3{,}400 to 3{,}496) stand 2.51 points and 0.45 blinds above the plateau, with 14 of the 15 decks
+higher. By the rule of Section~\ref{sec:results} it was still rising when it stopped, on the
+strength of its blinds; its win rate over the last 512 updates rose by $0.39 \pm 0.44$ points.
+
+\begin{table}[t]
+\centering
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Points (updates) & Win rate & Blinds & $\Delta$ win rate & $\Delta$ blinds & Decks up \\
+\midrule
+Plateau (2{,}032--2{,}352) & 19.98\% & 14.16 & & & \\
+First four after the change (2{,}408--2{,}504) & 20.87\% & 14.30 & $+0.89 \pm 0.44$ &
+$+0.14 \pm 0.08$ & 13 \\
+Last four (3{,}400--3{,}496) & 22.49\% & 14.62 & $+2.51 \pm 0.48$ & $+0.45 \pm 0.09$ & 14 \\
+\bottomrule
+\end{tabular}}
+\caption{The student before and after its learning rate was cut to a quarter at update 2{,}375.
+Each row pools four scored points on the same 9{,}000 validation games. Differences are against
+the plateau, paired by game, with 95\% intervals; the last four points are also above the first
+four, by $1.62 \pm 0.49$ points and $0.32 \pm 0.09$ blinds on all 15 decks.}
+\label{tab:step}
+\end{table}
+
+This comparison alone does not isolate the step size. The shape of the batch changed at the same
+update, from 2{,}048 games of 512 steps to 8{,}192 games of 128 steps, and no line was continued at the old step, so the rise could also belong to the batch or to time.
+Updates 363 to 2{,}261, which include most of the plateau, were trained with 262{,}144 decisions per update
+(2{,}048 games of 128 steps); from update 2{,}262 an update held 1{,}048{,}576 decisions (8{,}192
+games of 128 steps, then 2{,}048 games of 512 steps), and from update 2{,}375 the same number as
+8{,}192 games of 128 steps. Each update made one pass over its batch in minibatches of 2{,}048
+decisions, so it took 128 optimiser steps with the batch of most of the plateau and 512 with the
+later batch. The learning rate sets the size of one optimiser step, so the same rate can move the
+network further per update after the batch was quadrupled: the old step of the control below is the
+old learning rate, not the old change of the policy per update.
+
+\paragraph{The control.}
+We therefore went back to the save of update 2{,}375 and continued it again with the same
+batch, the same code and the same settings, and with the learning rate fixed at the controller's last value stored in that save, $1.95 \times
+10^{-5}$, which is 4.4 times the small step. The batch is that of the small-step line, 8{,}192 games
+of 128 steps. Both step sizes thus have the same batch, four times as many decisions per update as
+on most of the plateau, so the control separates the step from the batch but does not repeat the
+conditions of the plateau. Each step size was run
+twice: the small-step line of Table~\ref{tab:step} and one old-step line share a seed, and a
+second line at each step size shares another. The lines are compared at the four scored points
+from update 2{,}792 to 2{,}984, on the validation games. For one small-step and one old-step
+line the criterion is that the small-step line is above on both win rate and blinds, with both
+95\% intervals clear of zero; this was fixed before the first control update. For the four
+lines, an effect of the step is stated only if all four such pairs meet the criterion, which was
+fixed before the second seeds were started, and if the mean of the four differences also exceeds
+the difference between the two runs of each recipe on both measures. That last condition was
+added after the first pair had been scored and before any score of the second seeds. The
+old-step lines are also compared with the plateau, since they may have risen as well.
+
+A resume restores the weights and the state of the optimiser, and the games start afresh; with the
+learning rate fixed, no controller acts in the control. The verdict window, segment 2 of the scoring
+grid (updates 2{,}792 to 2{,}984), was fixed for the small-step line on 7 December, a few updates
+after that line had been restarted from its save of update 2{,}504 and well before it had trained
+the window (Appendix~\ref{app:rules}). The line was scored there and judged under its own plateau
+rule the same day. The control's rule, written on 11 December before any old-step update, took this
+window as its verdict, so the scores of the first small-step line in the window were known when the
+rule was written, while those of the old-step lines did not yet exist. The rule of the second seeds
+was written before any old-step update, and its supplement before any score of the second seeds had
+been read. The second small-step line, started after these rules, scored 22.24\% in the window
+against 22.12\% for the first, and the verdict holds against either small-step line.
+
+Table~\ref{tab:control} and Figure~\ref{fig:control} give the result. All four pairs met the
+criterion. At the verdict points the small-step lines were above the old-step lines by 0.84 to
+1.40 points of win rate and by 0.11 to 0.12 blinds, and every interval is clear of zero, those
+for blinds by little (they end at $+0.02$ and $+0.03$). The two runs of one recipe differed by
+less: by 0.12 points and 0.02 blinds at the small step, and by 0.44 points and less than 0.01
+blinds at the old step. The mean of the four differences is 1.12 points and 0.11 blinds. By the
+control's written rules, the step size had an effect: from this save and with this batch, the small
+step scored higher in the verdict window.
+
+The intervals of Table~\ref{tab:control} measure only the luck of the scoring games, and two
+trainings of one recipe differ as well. We therefore also treat the four lines as four
+observations, two for each step size, and estimate the spread between runs from the two
+same-recipe differences; this way of reporting was fixed before the verdict points of the last
+line were scored. For win rate it gives a 95\% interval of $+0.14$ to $+2.11$ points around the
+1.12, with two degrees of freedom. The spread of training that Section~\ref{sec:luck} estimated
+within one recipe at an earlier stage and on fewer games, a standard deviation of 0.32 points for one
+run, gives $+0.39$ to $+1.86$ points once the paired luck of the scoring games is added, and its check
+on fewer runs (0.44 points) $+0.17$ to $+2.08$. A check chosen after the results, and not part of
+the rules, pairs the lines by training seed, which the two step sizes share (20261201 for the first
+runs, 20261213 for the second): the small step led by 0.84 points on the first seed and by 1.40 on
+the second, a mean of 1.12, and with one degree of freedom the 95\% interval is $-2.42$ to $+4.67$
+points; for blinds it is $+0.01$ to $+0.22$. Both seeds point the same way, but two seed pairs
+cannot bound the effect on win rate away from zero. By the rules the direction of the effect is
+supported, and its size is poorly determined.
+For blinds the two estimates of the spread disagree. The two same-recipe
+differences happened to lie near zero, and the interval they give, $\pm 0.04$, is narrower than
+the luck of the scoring games alone allows ($\pm 0.07$), so it cannot be trusted. With the
+spread estimated at the earlier stage, 0.125 blinds for one run, the interval is $-0.14$ to
+$+0.37$, and with its check (0.14 blinds) $-0.17$ to $+0.40$; both contain zero.
+We state the effect for win rate and leave it open for blinds.
+
+The old-step lines had risen too. At the verdict points they stood $1.30 \pm 0.47$ and
+$0.86 \pm 0.46$ points above the plateau, each with $0.16 \pm 0.08$ blinds, and 1.08 points on
+average. The small-step lines stood 2.20 points above it on average. About half of their rise
+thus goes with the step. The other half is shared by all four lines and belongs to what they
+have in common, which is the new shape of the batch and some 600 further updates of a million
+decisions each. Most of the plateau had been trained with a quarter as many decisions per update,
+so that its 700 updates hold about 260 million decisions, against 640 million for each line of
+the control.
+
+The gap was present throughout the window. At the first scored point, 33 updates after the save,
+it was 0.81 points; over the first four scored points, 33 to 129 updates after the save, the mean of
+the small-step lines was $0.67 \pm 0.32$ points above the mean of the old-step lines, and the
+difference was positive at each of the twelve points that all four lines have, between 0.08 and
+1.47 points. Pooled over the twelve points it is $1.02 \pm 0.25$ points and $0.10 \pm 0.05$ blinds,
+and over this whole window the two runs of each recipe agree closely: they differ by 0.15 points at
+the small step and by 0.02 at the old step. The twelve points are not twelve independent
+confirmations, since neighbouring points of one line share most of their training. Whether the gap
+widened is not settled: it was larger at the verdict points than over the first four by
+$0.46 \pm 0.46$ points. These readings were not fixed in advance.
+
+\paragraph{What the gap can mean.}
+The control shows a higher level at the small step, from one save and with one batch. It does not
+show that the small step keeps the network learning faster. The gap appeared within 33 updates and
+did not clearly widen, and the old-step lines were stopped at update 2{,}984. At that point, the
+last that all four lines have, the old-step runs stood at 20.41\% and 22.19\% and the small-step runs
+at 22.04\% and 22.39\%: the second old-step run was level with the small-step runs, and the first,
+restarted at update 2{,}922, was well below them. Single points of the old-step lines move by more
+than half a point from one to the next, so these last points show neither the gap closing nor the
+gap lasting, and whether it would have lasted is unknown. The live weights
+show the same gap without the averaging of snapshots: over the 256 updates that lead to the verdict
+points, the small-step lines won 15.99\% and 16.13\% of about 1.74 million training games each, with
+sampled actions, and the old-step lines 14.23\% and 14.27\% of about 1.80 and 1.84 million, a gap
+in the same direction as in the greedy scores and larger. Per update, the old-step lines moved the
+policy by a KL divergence of 0.0055 and 0.0057 and the small-step lines by 0.0013 and 0.0014; the
+share of samples at the clip limit was 0.053 and 0.055 against 0.011 and 0.012, and the entropy of
+the policy was similar (1.170 and 1.139 against 1.125 and 1.134). All four took 512 optimiser steps
+per update. On the plateau, with a quarter of the optimiser steps for most of it, the controller had
+changed the rate only when this divergence left a band from 0.0027 to 0.006 around its target of
+0.004, so the old step, near the top of that band, was a step the controller would have kept.
+The snapshots that each scored point averages were not kept, so greedy scores of single snapshots
+cannot be obtained without training again.
+Two readings fit
+these data. In the first, the small step lets the network keep learning faster. In the second, a
+fixed step keeps stochastic gradient methods moving around what has been learned with a spread that
+grows with the step and with the noise of the gradient~\citep{mandt2017sgd}; lowering the step
+reduces this noise as a larger minibatch would~\citep{smith2018dont,mccandlish2018empirical}, and in
+PPO the step and the batch interact~\citep{hilton2022batch}. The second reading predicts a gain that
+appears soon after the cut and then stays as a difference in level, which fits the control. In our
+runs the minibatch stayed at 2{,}048 decisions, so the larger batch per update did not lower the
+noise of a single optimiser step; it gave four times as many steps per update. The readings from the
+literature on plasticity that we used for the teacher above~\citep{lyle2023plasticity,
+juliani2024plasticity,dohare2024loss}, and the decay of the effective learning rate with the growth
+of the weights~\citep{lyle2024normalization}, describe a network that learns too little per step;
+they predict no gain from a smaller step and do not explain the control. Lowering the learning rate
+late in training is standard practice: PPO anneals its step to zero on Atari~\citep{schulman2017ppo},
+and studies of PPO's implementation count the learning rate and its decay among the choices that
+matter~\citep{engstrom2020implementation,andrychowicz2021matters}. What the control adds is a
+measured split of one before-and-after rise into the share of the step and the share of what came
+with it, and the observation that a reading of before and after would have given the step about
+twice its share.
+
+Four things limit this result. First, each step size has two runs. Two same-recipe differences
+are a weak estimate of the spread between runs, which is why the interval above is wide, and the control shows the direction of the effect better than its size. Its effect, 1.12 points, is
+also close to the smallest change that two runs a side detect reliably with the noise of training
+measured at an earlier stage (Appendix~\ref{app:luck}): 1.6 points on 2{,}400 games and 0.90 points
+without any scoring luck, or 1.8 and 1.25 points by a check on fewer runs. The effect met the
+control's written criteria and its four-run interval excludes zero, but a design of this size has low power for an effect of this size, so a repetition could miss
+the criteria, and an estimate that passes such a test tends to overstate the effect. Second, the old-step lines are
+less steady from one scored point to the next. Between adjacent points their win rate moved by
+0.60 and 0.75 points (root mean square) where the luck of the scoring games alone would give
+0.39, and their blinds by 0.15 and 0.16 where it would give 0.06. For the small-step lines the
+figures are 0.39 and 0.49 points against 0.36, and 0.06 and 0.07 blinds against 0.05. A
+comparison over a few points is therefore unreliable at the old step. On the first three verdict
+points alone the two old-step runs differ from each other by $1.18 \pm 0.52$ points, and the
+small-step lines are 0.6 points above one of them and 1.8 above the other. The verdict pools
+four points that the rule named before any old-step line had reached them, and the twelve points
+together agree with it. Third, the
+first run at each step size was interrupted and resumed from its own save, the old-step run at
+updates 2{,}411 and 2{,}922 and the small-step run at updates 2{,}504 and 2{,}508; the second
+runs were not interrupted. After its second restart the first old-step run lost
+$1.27 \pm 0.79$ points and $0.24 \pm 0.13$ blinds from one scored point to the next. The
+uninterrupted old-step run moved as much without a restart, by $+1.38$, $-1.01$ and $+1.66$
+points between adjacent points, so that fall is no evidence that a restart costs score, and the
+criterion is met against either old-step run. Fourth, the old-step lines were not continued
+beyond update 2{,}984, and the control says nothing about the later rise of the small-step line.
+
+
+\paragraph{One deck from scratch.}
+A second comparison comes from a model trained on the Yellow deck alone from random weights, at a
+learning rate of $7.5 \times 10^{-5}$ (Figure~\ref{fig:yellow}). At update 2{,}304 the run was
+split. One line cut the learning rate to $1.76 \times 10^{-5}$. Within 256 updates it stood 4.19
+points ($\pm 0.89$) and 0.95 blinds ($\pm 0.15$) above its four points before the cut, on the
+same 3{,}000 Yellow games, and then it was flat ($+0.35 \pm 0.83$ points over the next 256
+updates). The other line kept the large step until it was flat by the same rule. Its plateau
+was 2.65 points ($\pm 0.87$) above the common starting level, and 1.89 points ($\pm 0.92$) and
+0.74 blinds ($\pm 0.16$) below the plateau of the line that had cut, although it had seen more
+decisions (1.88 billion against 1.75 billion). When its step was cut as well it rose again, by
+$0.96 \pm 0.87$ points and $0.41 \pm 0.15$ blinds on its first three scored points, and was
+then stopped. This is one seed on
+one deck. The rule written before the comparison counts a gap in win rate of less than 2 points as
+no practical difference (Appendix~\ref{app:rules}), so by its own rule this comparison found none,
+although the interval excludes zero. It shows that keeping the large step did not lead to a better
+plateau. It cannot
+separate two readings, that an early cut helps or that a line scores higher at any time while its
+step is small, because the two plateaus were scored at different step sizes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/yellow_curves}
+\caption{A Yellow-deck model trained from random weights, scored on 3{,}000 Yellow games. One
+line cut its learning rate at update 2{,}304; the other kept the large step until its score was
+flat and cut it at update 3{,}648.}
+\label{fig:yellow}
+\end{figure}
+
+\paragraph{The short forks.}
+Before any of this, forks of the teacher with a half and a quarter of its learning rate had been
+compared with controls for 64 updates, on two seeds each, by the two-round rule of
+Section~\ref{sec:luck}. They gave $+0.75 \pm 0.58$ and $+1.00 \pm 0.58$ points of win rate and
+$+0.20 \pm 0.17$ and $+0.09 \pm 0.17$ blinds (standard errors; row 46 of Table~\ref{tab:negative}):
+the direction that the control later found, on a network at another stage. The rule returned
+``second round'', and the second round was not run; the record then judged that 64 updates could
+not show whether the learning rate caused the plateau. These forks were too small to decide and
+were not followed up. They do not show that the benefit of a smaller step needs more than 64
+updates to appear: the control's gap was there 33 updates after the save. The probe of
+Table~\ref{tab:probe} measures what one update gains, not the level at which a line scores, so it
+does not speak against a difference in level. In the other direction, doubling the target change
+of the student's policy per update lowered the win rate of its training games within 60 updates.
+It was the measurement of single updates that led us to test the step size again.

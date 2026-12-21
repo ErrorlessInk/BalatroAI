@@ -1,0 +1,354 @@
+{
+ "note": "The general model's scored points from u1771 to the final model u3496, and the step-size comparison.",
+ "cut_at": 2375,
+ "sources": [
+  "runs/gold/deck-mainpts-eval",
+  "runs/gold/deck-general-quarter-all-eval"
+ ],
+ "points": [
+  {
+   "update": 1771,
+   "games": 9000,
+   "win": 0.19566666666666666,
+   "blinds": 14.038444444444444,
+   "file": "runs\\gold\\deck-mainpts-eval\\u1771.episodes.jsonl"
+  },
+  {
+   "update": 2032,
+   "games": 9000,
+   "win": 0.20266666666666666,
+   "blinds": 14.060555555555556,
+   "file": "runs\\gold\\deck-mainpts-eval\\u2032.episodes.jsonl"
+  },
+  {
+   "update": 2160,
+   "games": 9000,
+   "win": 0.1978888888888889,
+   "blinds": 14.190666666666667,
+   "file": "runs\\gold\\deck-mainpts-eval\\u2160.episodes.jsonl"
+  },
+  {
+   "update": 2288,
+   "games": 9000,
+   "win": 0.195,
+   "blinds": 14.213222222222223,
+   "file": "runs\\gold\\deck-mainpts-eval\\u2288.episodes.jsonl"
+  },
+  {
+   "update": 2352,
+   "games": 9000,
+   "win": 0.20355555555555555,
+   "blinds": 14.191555555555556,
+   "file": "runs\\gold\\deck-mainpts-eval\\u2352.episodes.jsonl"
+  },
+  {
+   "update": 2408,
+   "games": 9000,
+   "win": 0.20622222222222222,
+   "blinds": 14.216222222222223,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u2408.episodes.jsonl"
+  },
+  {
+   "update": 2440,
+   "games": 9000,
+   "win": 0.20722222222222222,
+   "blinds": 14.314,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u2440.episodes.jsonl"
+  },
+  {
+   "update": 2472,
+   "games": 9000,
+   "win": 0.21288888888888888,
+   "blinds": 14.303333333333333,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u2472.episodes.jsonl"
+  },
+  {
+   "update": 2504,
+   "games": 9000,
+   "win": 0.20844444444444443,
+   "blinds": 14.365666666666666,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u2504.episodes.jsonl"
+  },
+  {
+   "update": 2536,
+   "games": 9000,
+   "win": 0.21611111111111111,
+   "blinds": 14.44,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u2536.episodes.jsonl"
+  },
+  {
+   "update": 2568,
+   "games": 9000,
+   "win": 0.2137777777777778,
+   "blinds": 14.331666666666667,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u2568.episodes.jsonl"
+  },
+  {
+   "update": 2600,
+   "games": 9000,
+   "win": 0.21188888888888888,
+   "blinds": 14.318,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u2600.episodes.jsonl"
+  },
+  {
+   "update": 2632,
+   "games": 9000,
+   "win": 0.21844444444444444,
+   "blinds": 14.367888888888888,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u2632.episodes.jsonl"
+  },
+  {
+   "update": 2664,
+   "games": 9000,
+   "win": 0.216,
+   "blinds": 14.346333333333334,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u2664.episodes.jsonl"
+  },
+  {
+   "update": 2696,
+   "games": 9000,
+   "win": 0.21744444444444444,
+   "blinds": 14.357555555555555,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u2696.episodes.jsonl"
+  },
+  {
+   "update": 2728,
+   "games": 9000,
+   "win": 0.21766666666666667,
+   "blinds": 14.349444444444444,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u2728.episodes.jsonl"
+  },
+  {
+   "update": 2760,
+   "games": 9000,
+   "win": 0.22088888888888888,
+   "blinds": 14.370333333333333,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u2760.episodes.jsonl"
+  },
+  {
+   "update": 2792,
+   "games": 9000,
+   "win": 0.21966666666666668,
+   "blinds": 14.398666666666667,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u2792.episodes.jsonl"
+  },
+  {
+   "update": 2824,
+   "games": 9000,
+   "win": 0.21866666666666668,
+   "blinds": 14.476,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u2824.episodes.jsonl"
+  },
+  {
+   "update": 2856,
+   "games": 9000,
+   "win": 0.22255555555555556,
+   "blinds": 14.467222222222222,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u2856.episodes.jsonl"
+  },
+  {
+   "update": 2888,
+   "games": 9000,
+   "win": 0.21644444444444444,
+   "blinds": 14.50688888888889,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u2888.episodes.jsonl"
+  },
+  {
+   "update": 2920,
+   "games": 9000,
+   "win": 0.2222222222222222,
+   "blinds": 14.428888888888888,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u2920.episodes.jsonl"
+  },
+  {
+   "update": 2952,
+   "games": 9000,
+   "win": 0.223,
+   "blinds": 14.444555555555555,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u2952.episodes.jsonl"
+  },
+  {
+   "update": 2984,
+   "games": 9000,
+   "win": 0.22044444444444444,
+   "blinds": 14.430888888888889,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u2984.episodes.jsonl"
+  },
+  {
+   "update": 3016,
+   "games": 9000,
+   "win": 0.22077777777777777,
+   "blinds": 14.408111111111111,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u3016.episodes.jsonl"
+  },
+  {
+   "update": 3048,
+   "games": 9000,
+   "win": 0.21988888888888888,
+   "blinds": 14.349666666666666,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u3048.episodes.jsonl"
+  },
+  {
+   "update": 3080,
+   "games": 9000,
+   "win": 0.22011111111111112,
+   "blinds": 14.411333333333333,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u3080.episodes.jsonl"
+  },
+  {
+   "update": 3112,
+   "games": 9000,
+   "win": 0.2222222222222222,
+   "blinds": 14.489888888888888,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u3112.episodes.jsonl"
+  },
+  {
+   "update": 3144,
+   "games": 9000,
+   "win": 0.22011111111111112,
+   "blinds": 14.403666666666666,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u3144.episodes.jsonl"
+  },
+  {
+   "update": 3176,
+   "games": 9000,
+   "win": 0.22511111111111112,
+   "blinds": 14.417333333333334,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u3176.episodes.jsonl"
+  },
+  {
+   "update": 3208,
+   "games": 9000,
+   "win": 0.2242222222222222,
+   "blinds": 14.537888888888888,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u3208.episodes.jsonl"
+  },
+  {
+   "update": 3240,
+   "games": 9000,
+   "win": 0.22377777777777777,
+   "blinds": 14.542222222222222,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u3240.episodes.jsonl"
+  },
+  {
+   "update": 3272,
+   "games": 9000,
+   "win": 0.22366666666666668,
+   "blinds": 14.557777777777778,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u3272.episodes.jsonl"
+  },
+  {
+   "update": 3304,
+   "games": 9000,
+   "win": 0.22477777777777777,
+   "blinds": 14.539666666666667,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u3304.episodes.jsonl"
+  },
+  {
+   "update": 3336,
+   "games": 9000,
+   "win": 0.21833333333333332,
+   "blinds": 14.450777777777779,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u3336.episodes.jsonl"
+  },
+  {
+   "update": 3368,
+   "games": 9000,
+   "win": 0.225,
+   "blinds": 14.524888888888889,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u3368.episodes.jsonl"
+  },
+  {
+   "update": 3400,
+   "games": 9000,
+   "win": 0.22377777777777777,
+   "blinds": 14.644,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u3400.episodes.jsonl"
+  },
+  {
+   "update": 3432,
+   "games": 9000,
+   "win": 0.22611111111111112,
+   "blinds": 14.579444444444444,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u3432.episodes.jsonl"
+  },
+  {
+   "update": 3464,
+   "games": 9000,
+   "win": 0.225,
+   "blinds": 14.590555555555556,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u3464.episodes.jsonl"
+  },
+  {
+   "update": 3496,
+   "games": 9000,
+   "win": 0.22466666666666665,
+   "blinds": 14.646,
+   "file": "runs\\gold\\deck-general-quarter-all-eval\\u3496.episodes.jsonl"
+  }
+ ],
+ "groups": {
+  "full step, plateau": {
+   "updates": [
+    2032,
+    2160,
+    2288,
+    2352
+   ],
+   "win": 0.19977777777777778,
+   "blinds": 14.164
+  },
+  "quarter step, first four": {
+   "updates": [
+    2408,
+    2440,
+    2472,
+    2504
+   ],
+   "win": 0.20869444444444443,
+   "blinds": 14.299805555555556
+  },
+  "quarter step, last four": {
+   "updates": [
+    3400,
+    3432,
+    3464,
+    3496
+   ],
+   "win": 0.2248888888888889,
+   "blinds": 14.615
+  }
+ },
+ "comparisons": [
+  {
+   "first": "full step, plateau",
+   "second": "quarter step, first four",
+   "decks_up": 13,
+   "games": 9000,
+   "win": 0.008916666666666666,
+   "win_half_width_95": 0.004441909513396136,
+   "blinds": 0.13580555555555557,
+   "blinds_half_width_95": 0.07942117045197014
+  },
+  {
+   "first": "quarter step, first four",
+   "second": "quarter step, last four",
+   "decks_up": 15,
+   "games": 9000,
+   "win": 0.016194444444444445,
+   "win_half_width_95": 0.004910918637361635,
+   "blinds": 0.31519444444444444,
+   "blinds_half_width_95": 0.09153753107805603
+  },
+  {
+   "first": "full step, plateau",
+   "second": "quarter step, last four",
+   "decks_up": 14,
+   "games": 9000,
+   "win": 0.025111111111111112,
+   "win_half_width_95": 0.004774393693873281,
+   "blinds": 0.451,
+   "blinds_half_width_95": 0.08880938491915766
+  }
+ ]
+}

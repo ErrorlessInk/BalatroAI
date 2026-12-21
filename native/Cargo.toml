@@ -1,0 +1,27 @@
+[package]
+name = "balatro-native"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[lib]
+name = "balatro_native"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+jackdaw-core = { path = "../vendor/jackdaw/crates/jackdaw-core" }
+jackdaw-data = { path = "../vendor/jackdaw/crates/jackdaw-data" }
+jackdaw-env = { path = "../vendor/jackdaw/crates/jackdaw-env" }
+pyo3 = { version = "=0.30.1", features = ["abi3-py312"] }
+serde_json = { version = "1.0.154", features = ["float_roundtrip"] }
+rayon = "1.11"
+bytemuck = "1"
+mimalloc = { version = "0.1.52", default-features = false }
+
+[features]
+# Wall-clock counters for the environment hot path (see src/prof.rs). Off in training builds.
+profile = []
+
+[profile.release]
+lto = "thin"
+codegen-units = 4

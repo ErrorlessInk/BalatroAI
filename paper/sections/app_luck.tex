@@ -1,0 +1,108 @@
+\section{Luck in detail}
+\label{app:luck}
+
+Most of what decides a game of Balatro at gold stake is not chosen by the player. This appendix
+measures how large that part is, at each level at which two models are compared, and reports how
+the measurements changed the way we judged training changes. The variance shares of the first
+paragraph are given at two stages; the measurements of the next two paragraphs were made on an
+earlier model of the same lineage, at a stage when about 12\% of games were won.
+
+\paragraph{The game decides much of the outcome.}
+Let $y_{gm}$ be the outcome of game $g$ for model $m$ (won or lost, or the number of blinds
+cleared), for $M$ models that played the same games. We remove each model's mean and split the
+rest, as in a two-way analysis of variance without replication, into a game component and a
+residual, with mean squares $\mathrm{MS}_{\mathrm{game}}$ and $\mathrm{MS}_{\mathrm{res}}$. The
+variance of the game component is estimated as $s^2_{\mathrm{game}} = (\mathrm{MS}_{\mathrm{game}} -
+\mathrm{MS}_{\mathrm{res}})/M$ and that of the residual as $s^2_{\mathrm{res}} =
+\mathrm{MS}_{\mathrm{res}}$, and the share of the game is $s^2_{\mathrm{game}} / (s^2_{\mathrm{game}}
++ s^2_{\mathrm{res}})$, the intraclass correlation of the games; with equal variances for the models
+it is the mean correlation between two models over the games. The 95\% interval resamples games
+(percentile bootstrap, 2{,}000 draws). Eight models that were forked from one parent and trained
+separately, scored on the same 2{,}400 games when 3.4\% of them were won, give the game 39.8\%
+(34.3\% to 44.5\%) of the variance of the outcome (won or lost) and 59.0\% (56.9\% to 61.2\%) of the
+variance of the number of blinds cleared. The four lines of the step-size control
+(Appendix~\ref{app:stepsize}), scored on the 9{,}000 validation games at update 2{,}984, when
+21.8\% were won, give 53.5\% (52.1\% to 55.0\%) and 62.5\% (61.3\% to 63.6\%). Both sets are close
+relatives of one parent. The share depends on how alike the models are: models less alike would
+leave more in the residual. Nor is it a pure measure of luck. What all models have in common on a
+game includes how hard that game is for players of this kind, and the residual mixes models that
+suit different games with play that diverges after one different decision and then meets
+different luck, which a design with one play per model and game cannot separate. Two later models
+of the lineage won the same 164 games of such a set, where independent results at their win rates
+would give 34.
+
+\paragraph{After a decision, most of the outcome is still luck.}
+To separate a decision from the luck that follows it we played twin games. A frozen model played
+240 validation games to a build decision chosen at random (reached in 188 games). From that
+decision eight worlds were created by drawing the hidden state again, and in each world two lines
+were played greedily to the end, one after the model's preferred choice and one after its second
+choice. With the decision fixed, luck accounts for 78\% of the variance of the outcome and 63\% of
+the variance of blinds cleared. The decisions matter nevertheless: the true difference between the
+two choices has a standard deviation of 1.24 blinds and 6 points of win probability once the noise
+of the estimate is subtracted. Comparing the two choices in the same world rather than in different
+worlds reduces the variance of the comparison by a factor of 3.0 for the outcome and 2.8 for
+blinds, as much as three times the number of games would. The factor is smaller when the decision
+comes early in the game (2.4 after at most three blinds, 3.6 after eight to eleven). Giving the
+two lines the same random stream again after every blind did not help (3.2 and 2.4). The lines
+diverge because their states differ, with one more card or one joker fewer, and not because their
+draws fall out of step.
+
+\paragraph{How much of the luck the value output sees.}
+A value function can remove luck from a return: the luck of a chance event is the value after the
+event minus its expectation, and the expectation can be estimated without knowing the truth, by
+re-drawing the hidden state from the public state and averaging the value over the draws
+(Section~\ref{sec:related}). We computed this term at every step of the twin games with three
+re-drawn worlds per step. Its mean is zero within the error ($0.0005 \pm 0.011$ in units of
+return), as it must be. Subtracting it leaves 74\% of the variance of the return and 97\% of the
+variance of the outcome. Part of the remainder is the noise of three draws; corrected for it, the
+figures are 66\% and 82\%. The value output thus sees about a third of the luck in a return, and
+the win-probability output about a fifth. At a cost of at least four times the computation per
+decision, the correction was worth less than playing more games, and we did not use it for
+training or for scoring.
+
+\paragraph{Noise between scores, snapshots and runs.}
+Table~\ref{tab:noise} in Section~\ref{sec:luck} sets the levels side by side. Scoring on fixed
+games and averaging snapshots make neighbouring points of one line agree closely: on the last stretch of the final line they
+differ by 0.21 points on average, well inside the interval of a single paired comparison. A second
+machine reproduces a run of the same recipe and seed within the noise of the games. Of six pairs
+of runs that differ only in the training seed, the first four agree within that noise. The fifth
+does not: its two runs differ by 0.36 blinds, with an interval from 0.12 to 0.60, and by 19 wins.
+The sixth differs by 0.19 blinds with an interval that includes zero. The two largest differences
+thus belong to the two latest stages of training. With six pairs and two measures, one interval
+that excludes zero could also arise by chance; the clearer evidence that runs of one recipe differ
+by more than the luck of the games comes from forks of one change on two seeds, in the last
+paragraph. We estimated the two sources separately within pairs of runs that share a recipe, as the
+two-round rule does. From six such pairs, forked from one save at the stage of pair 5, when about
+12\% of games were won, and scored on 2{,}400 games, the randomness of training moves the mean
+result of a run by $\pm 0.32$ points of win rate and $\pm 0.125$ blinds (one standard deviation, six
+degrees of freedom), and the luck that remains after 2{,}400 paired games by $\pm 0.45$ points and
+$\pm 0.08$ blinds. More scoring games cannot remove the first source. The three pairs of the round
+of pair 5 alone, a check on fewer runs with three degrees of freedom, give $\pm 0.44$ points and
+$\pm 0.14$ blinds for training. We call a change detectable when a two-sided test at the 5\% level
+finds it with probability 0.8, which takes a true difference of 2.8 standard errors of the
+difference between the two means. With two seeds on each side the smallest detectable change on
+2{,}400 games is 1.6 points or 0.42 blinds, and with no scoring luck at all 0.90 points or 0.35
+blinds; the check gives 1.8 and 0.46, and 1.25 and 0.40. These figures hold at that stage and on
+2{,}400 games, not at the 22\% of the final model, and they use the normal approximation; with a
+spread estimated on three to six degrees of freedom the power of a $t$ test is lower, so the
+detectable change is larger. The effect of the step in Section~\ref{sec:learning}
+(Appendix~\ref{app:stepsize}), 1.12 points, is below the detectable change once scoring luck is
+counted; without scoring luck it lies between the two estimates.
+
+
+\paragraph{What this did to our decisions.}
+A paired interval on fixed games measures the luck of the games and nothing else. One fork showed
+this plainly: halving the learning rate gave $+0.47$ blinds over its control on one training seed,
+with a 95\% interval from $+0.22$ to $+0.71$, and $-0.06$ on the other seed; a cubic progress
+reward gave $-0.76$ blinds ($-1.00$ to $-0.51$) on one seed and $-0.15$ on the other (row 44 of
+Table~\ref{tab:negative}). We therefore stopped
+reading a single fork against a single control. A change was judged in two rounds: two seeds on
+each side and 2{,}400 games first, with the spread between runs of one recipe pooled into the
+error; then, for changes that were neither clearly good nor clearly useless, two more seeds on each
+side and 9{,}600 games. Appendix~\ref{app:forks} lists the fork comparisons of the teacher's training
+with their paired intervals. None of
+this is new advice~\citep{henderson2018matters,colas2018seeds,agarwal2021precipice}; the numbers
+above show how much each part of it matters in this game. The
+same lesson returned in the search of Section~\ref{sec:search}, where ledgers of single decisions
+were not precise enough for the rule we had written for them and a direct paired run on complete
+games had to decide.

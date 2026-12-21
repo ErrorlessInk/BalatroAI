@@ -1,0 +1,86 @@
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Agents for roguelike deck-builders.}
+The closest prior system is AlphaDefect~\citep{chen2026alphadefect}, an agent for Slay the
+Spire~2 trained by PPO on complete games, from which our agent adopts entity inputs, a shared
+transformer, candidates that point to entities, and consequences that the exact engine computes
+on public information for effects already determined (Section~\ref{sec:system}). Of two further
+studies of that game, one trains without search and allocates restarts to where runs are
+lost~\citep{chen2026zerosearch}, the other with very small policy steps~\citep{wang2026spirezero}. For Balatro, the one published study we found trains two PPO
+policies on a fast simulator, and its abstract reports a mean highest ante of about three of
+eight~\citep{periasami2026balatro}. Two open-source agents without papers report stronger
+results, under conditions that differ from that study's and from ours:
+AnteZero~\citep{antezero} trains one model for all fifteen decks and eight stakes, and Forkei's
+BalatroAI~\citep{forkei} one network for all stakes on the Red deck. Both report results in their
+own simulators, and Section~\ref{sec:results} sets our numbers beside theirs as references only.
+
+\paragraph{Consequences as inputs.}
+Giving a policy the computed result of each candidate action is older than these systems.
+Valuing the state that a move leads to before chance acts, its afterstate, is a classical
+device~\citep{sutton2018reinforcement}, with which TD-Gammon chose its
+moves~\citep{tesauro1995temporal}. Suphx~\citep{li2020suphx} feeds its Mahjong models look-ahead values per discard,
+PerfectDou~\citep{yang2022perfectdou} encodes a rule-computed quantity for every legal action, and
+imagination-augmented agents~\citep{racaniere2017imagination} pass rollouts of a learned model to
+the policy. For Balatro, AnteZero already computes previews of shop and pack items on hands
+sampled from the publicly known cards, and Forkei gives the exact score of every play. Our build
+features are therefore not a new mechanism. They are functions of the public state and do not
+enlarge the information available to the policy, unlike lookahead in the sense
+of~\citet{merlis2024lookahead}, where the agent observes realised outcomes before it acts.
+
+\paragraph{Testing what the policy can see.}
+The requirement that hidden state has no influence on what an observer sees is
+noninterference~\citep{goguen1982security}. OpenSpiel~\citep{lanctot2019openspiel} checks that a
+state re-sampled from a player's information state gives the same observation, and both
+open-source Balatro agents test their observations, computed previews included, in the same way.
+Our tests follow this practice.
+
+\paragraph{Step size and long training.}
+Lowering the learning rate during training is standard: PPO anneals it to zero on
+Atari~\citep{schulman2017ppo}, and studies of the implementation choices of on-policy methods count
+its schedule among the choices that change results~\citep{engstrom2020implementation,
+andrychowicz2021matters}. Steering it toward a target change of the policy per update is common in
+PPO for robotics~\citep{rudin2021walk}, and one of the studies of Slay the Spire~2 holds that change
+about twenty times below the usual target and reports that customary step sizes erode an agent that
+is already trained~\citep{wang2026spirezero}. In stochastic gradient descent the step sets the level
+of noise at which the iterates settle, so that a smaller step, or a larger batch at the same step,
+settles lower~\citep{mandt2017sgd,smith2018dont}; how far a larger batch helps depends on the noise
+of the gradient~\citep{mccandlish2018empirical}, and in PPO batch size and step
+interact~\citep{hilton2022batch}. Averaging the iterates lowers that noise as
+well~\citep{polyak1992acceleration,izmailov2018averaging}, and every point we score is an average of
+four snapshots (Section~\ref{sec:evaluation}). Long training reduces a network's ability to keep
+learning~\citep{lyle2023plasticity,juliani2024plasticity,dohare2024loss}, which shows in the share
+of dormant units~\citep{sokar2023dormant} and the rank of the features~\citep{kumar2021implicit}, and
+which resetting the network can restore~\citep{nikishin2022primacy}; growth of the weight norm acts as
+a decay of the effective learning rate~\citep{lyle2024normalization}. When policy and value share a
+network, each loss moves the other's outputs, which phasic policy gradient avoids by training them
+in separate phases~\citep{cobbe2021phasic}. Networks have also been changed during long runs, by
+surgery that preserves their function~\citep{berner2019dota,chen2016net2net}, a policy has been
+distilled into a new network~\citep{rusu2016policy}, and teachers have been used and
+withdrawn~\citep{schmitt2018kickstarting,agarwal2022reincarnating,igl2021transient}; all three occur
+in our lineage. Section~\ref{sec:learning} adds a controlled measurement: one saved network
+continued at two step sizes, each with two seeds, scored on the same fixed games.
+
+\paragraph{Evaluation when luck dominates.}
+Fixed random sequences make the comparison of policies deterministic in
+PEGASUS~\citep{ng2000pegasus}, and duplicate formats in bridge and poker give every competitor the
+same deals. Wins and losses of two policies on the same games are paired binary outcomes, which
+McNemar's test compares~\citep{mcnemar1947note}. \citet{goodman2025seeding} show how much of a
+result the game seed decides in fifteen tabletop games. Luck can also be removed with a value
+function, as the value after a chance event minus its expectation
+\citep{zinkevich2006optimal,white2009mivat,burch2018aivat}, and \citet{cloud2020variance} divide
+the variance of poker outcomes between chance and the players. Conclusions from a few training
+runs are unreliable~\citep{henderson2018matters,colas2018seeds,agarwal2021precipice}. None of
+these techniques is new here; Section~\ref{sec:luck} reports the size of the noise at each level
+in a long single-player game in which most games are lost.
+
+\paragraph{Search on sampled worlds.}
+Our search belongs to determinized search, which samples the hidden state, plays each sample out
+and averages~\citep{ginsberg2001gib,long2010pimc}. Its known defect is strategy
+fusion~\citep{frank1998search}, which information-set search avoids~\citep{cowling2012ismcts}. In
+our search one first move is fixed for all sampled worlds, the frozen policy that plays on reads
+only the public view, and the game has no opponent with private information. SPARTA searches over
+sampled hidden states on top of a fixed policy in Hanabi and leaves that policy's move in place
+unless the search expects a clear gain~\citep{lerer2020improving}; our search keeps the policy's
+move unless an alternative beats the blind in more of the sampled worlds. Forkei's agent also
+runs a search at test time and reports a small gain~\citep{forkei}.

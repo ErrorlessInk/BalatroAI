@@ -1,0 +1,357 @@
+{
+ "note": "Two-seed rows of Table 13 that pool both seeds on the same games. \"pairs\" treats the 2N game-seed pairs as independent, as the record did; \"by_game\" averages the two seeds per game first, so each game counts once. Normal 95% intervals; blinds = furthest blind position cleared; win in fractions.",
+ "rows": [
+  {
+   "row": 27,
+   "what": "Collection segment 256 steps (b1-h256)",
+   "files": [
+    [
+     "runs/gold-forks4-track/b1-h256-a/u288.episodes.jsonl",
+     "runs/gold-forks4-track/b1-ctrl-a/u288.episodes.jsonl"
+    ],
+    [
+     "runs/gold-forks4-track/b1-h256-b/u288.episodes.jsonl",
+     "runs/gold-forks4-track/b1-ctrl-b/u288.episodes.jsonl"
+    ]
+   ],
+   "blinds": {
+    "pairs": {
+     "mean": 0.09770833333333333,
+     "half_width": 0.12214410780349355,
+     "low": -0.024435774470160224,
+     "high": 0.2198524411368269
+    },
+    "by_game": {
+     "mean": 0.09770833333333333,
+     "half_width": 0.12123724078368125,
+     "low": -0.023528907450347927,
+     "high": 0.2189455741170146
+    }
+   },
+   "games": 2400,
+   "pairs": 4800,
+   "win": {
+    "pairs": {
+     "mean": 0.00020833333333333335,
+     "half_width": 0.0013544167237241104,
+     "low": -0.001146083390390777,
+     "high": 0.0015627500570574437
+    },
+    "by_game": {
+     "mean": 0.00020833333333333335,
+     "half_width": 0.0013545450326997613,
+     "low": -0.001146211699366428,
+     "high": 0.0015628783660330946
+    }
+   }
+  },
+  {
+   "row": 28,
+   "what": "Entropy coefficient 0.003 (p1-ent)",
+   "files": [
+    [
+     "runs/gold-forks4-track/p1-ent-a/u288.episodes.jsonl",
+     "runs/gold-forks4-track/b1-ctrl-a/u288.episodes.jsonl"
+    ],
+    [
+     "runs/gold-forks4-track/p1-ent-b/u288.episodes.jsonl",
+     "runs/gold-forks4-track/b1-ctrl-b/u288.episodes.jsonl"
+    ]
+   ],
+   "blinds": {
+    "pairs": {
+     "mean": 0.1275,
+     "half_width": 0.12222518009632781,
+     "low": 0.005274819903672193,
+     "high": 0.24972518009632783
+    },
+    "by_game": {
+     "mean": 0.1275,
+     "half_width": 0.12321378207897817,
+     "low": 0.004286217921021837,
+     "high": 0.25071378207897815
+    }
+   },
+   "games": 2400,
+   "pairs": 4800,
+   "win": {
+    "pairs": {
+     "mean": 0.0,
+     "half_width": 0.0012913979055242588,
+     "low": -0.0012913979055242588,
+     "high": 0.0012913979055242588
+    },
+    "by_game": {
+     "mean": 0.0,
+     "half_width": 0.0012915324752016445,
+     "low": -0.0012915324752016445,
+     "high": 0.0012915324752016445
+    }
+   }
+  },
+  {
+   "row": 29,
+   "what": "Entropy coefficient 0.003 on the 1-epoch recipe (c5-ent)",
+   "files": [
+    [
+     "runs/takeover/win-check-1128/c5-ent-a-7200.jsonl",
+     "runs/takeover/win-check-1127/c5-ctrl-a-7200.jsonl"
+    ],
+    [
+     "runs/takeover/win-check-1128/c5-ent-b-7200.jsonl",
+     "runs/takeover/win-check-1128/c5-ctrl-b-7200.jsonl"
+    ]
+   ],
+   "blinds": {
+    "pairs": {
+     "mean": -0.06527777777777778,
+     "half_width": 0.07939983892400226,
+     "low": -0.14467761670178003,
+     "high": 0.014122061146224482
+    },
+    "by_game": {
+     "mean": -0.06527777777777778,
+     "half_width": 0.07742440028469917,
+     "low": -0.14270217806247695,
+     "high": 0.01214662250692139
+    }
+   },
+   "games": 7200,
+   "pairs": 14400,
+   "win": {
+    "pairs": {
+     "mean": 0.0006944444444444445,
+     "half_width": 0.0032325521332534873,
+     "low": -0.0025381076888090427,
+     "high": 0.0039269965776979315
+    },
+    "by_game": {
+     "mean": 0.0006944444444444445,
+     "half_width": 0.0032894629554539923,
+     "low": -0.0025950185110095478,
+     "high": 0.0039839073998984365
+    }
+   }
+  },
+  {
+   "row": 39,
+   "what": "Separate critic (c5-crit)",
+   "files": [
+    [
+     "runs/gold-forks4-track/c5-crit-a/u1088.episodes.jsonl",
+     "runs/gold-forks4-track/c5-ctrl-a/u1088.episodes.jsonl"
+    ],
+    [
+     "runs/gold-forks4-track/c5-crit-b/u1088.episodes.jsonl",
+     "runs/gold-forks4-track/c5-ctrl-b/u1088.episodes.jsonl"
+    ]
+   ],
+   "blinds": {
+    "pairs": {
+     "mean": 0.0008333333333333334,
+     "half_width": 0.13667846773421605,
+     "low": -0.13584513440088272,
+     "high": 0.13751180106754937
+    },
+    "by_game": {
+     "mean": 0.0008333333333333334,
+     "half_width": 0.13436407273854215,
+     "low": -0.13353073940520882,
+     "high": 0.13519740607187547
+    }
+   },
+   "games": 2400,
+   "pairs": 4800,
+   "win": {
+    "pairs": {
+     "mean": 0.005,
+     "half_width": 0.005627295083328375,
+     "low": -0.0006272950833283745,
+     "high": 0.010627295083328374
+    },
+    "by_game": {
+     "mean": 0.005,
+     "half_width": 0.0057434726530106875,
+     "low": -0.0007434726530106874,
+     "high": 0.010743472653010688
+    }
+   }
+  },
+  {
+   "row": 40,
+   "what": "Privileged value head (c5-pv)",
+   "files": [
+    [
+     "runs/takeover/win-check-1128/c5-pv-a-7200.jsonl",
+     "runs/takeover/win-check-1127/c5-ctrl-a-7200.jsonl"
+    ],
+    [
+     "runs/takeover/win-check-1128/c5-pv-b-7200.jsonl",
+     "runs/takeover/win-check-1128/c5-ctrl-b-7200.jsonl"
+    ]
+   ],
+   "blinds": {
+    "pairs": {
+     "mean": -0.18875,
+     "half_width": 0.08055608239862215,
+     "low": -0.26930608239862214,
+     "high": -0.10819391760137785
+    },
+    "by_game": {
+     "mean": -0.18875,
+     "half_width": 0.08155427696151049,
+     "low": -0.2703042769615105,
+     "high": -0.10719572303848951
+    }
+   },
+   "games": 7200,
+   "pairs": 14400,
+   "win": {
+    "pairs": {
+     "mean": 0.0024305555555555556,
+     "half_width": 0.0032806879906553477,
+     "low": -0.0008501324350997921,
+     "high": 0.005711243546210903
+    },
+    "by_game": {
+     "mean": 0.0024305555555555556,
+     "half_width": 0.003336564272613493,
+     "low": -0.0009060087170579376,
+     "high": 0.005767119828169048
+    }
+   }
+  },
+  {
+   "row": 43,
+   "what": "Three times the games on six weak decks (d1-hard)",
+   "files": [
+    [
+     "runs/gold-forks4-track/d1-hard-a/u1088.episodes.jsonl",
+     "runs/gold-forks4-track/c5-ctrl-a/u1088.episodes.jsonl"
+    ],
+    [
+     "runs/gold-forks4-track/d1-hard-b/u1088.episodes.jsonl",
+     "runs/gold-forks4-track/c5-ctrl-b/u1088.episodes.jsonl"
+    ]
+   ],
+   "blinds": {
+    "pairs": {
+     "mean": -0.21645833333333334,
+     "half_width": 0.13588187917142028,
+     "low": -0.3523402125047536,
+     "high": -0.08057645416191306
+    },
+    "by_game": {
+     "mean": -0.21645833333333334,
+     "half_width": 0.13713326126934117,
+     "low": -0.35359159460267453,
+     "high": -0.07932507206399217
+    }
+   },
+   "games": 2400,
+   "pairs": 4800,
+   "win": {
+    "pairs": {
+     "mean": 0.00375,
+     "half_width": 0.00532351278048211,
+     "low": -0.0015735127804821104,
+     "high": 0.00907351278048211
+    },
+    "by_game": {
+     "mean": 0.00375,
+     "half_width": 0.005354255014060557,
+     "low": -0.0016042550140605571,
+     "high": 0.009104255014060557
+    }
+   }
+  },
+  {
+   "row": 44,
+   "what": "Cubic progress reward, first round (w1-cub)",
+   "files": [
+    [
+     "runs/gold-forks4-track/w1-cub-a/u1088.episodes.jsonl",
+     "runs/gold-forks4-track/c5-ctrl-a/u1088.episodes.jsonl"
+    ],
+    [
+     "runs/gold-forks4-track/w1-cub-b/u1088.episodes.jsonl",
+     "runs/gold-forks4-track/c5-ctrl-b/u1088.episodes.jsonl"
+    ]
+   ],
+   "blinds": {
+    "pairs": {
+     "mean": -0.16395833333333334,
+     "half_width": 0.13991386862814104,
+     "low": -0.30387220196147435,
+     "high": -0.02404446470519231
+    },
+    "by_game": {
+     "mean": -0.16395833333333334,
+     "half_width": 0.13835377271894342,
+     "low": -0.30231210605227676,
+     "high": -0.025604560614389926
+    }
+   },
+   "games": 2400,
+   "pairs": 4800,
+   "win": {
+    "pairs": {
+     "mean": 0.0077083333333333335,
+     "half_width": 0.005459342324347357,
+     "low": 0.0022489910089859766,
+     "high": 0.013167675657680691
+    },
+    "by_game": {
+     "mean": 0.0077083333333333335,
+     "half_width": 0.005810885545969254,
+     "low": 0.0018974477873640793,
+     "high": 0.013519218879302589
+    }
+   }
+  },
+  {
+   "row": 45,
+   "what": "Linear progress reward, first round (w1-lin)",
+   "files": [
+    [
+     "runs/gold-forks4-track/w1-lin-a/u1088.episodes.jsonl",
+     "runs/gold-forks4-track/c5-ctrl-a/u1088.episodes.jsonl"
+    ],
+    [
+     "runs/gold-forks4-track/w1-lin-b/u1088.episodes.jsonl",
+     "runs/gold-forks4-track/c5-ctrl-b/u1088.episodes.jsonl"
+    ]
+   ],
+   "blinds": {
+    "pairs": {
+     "mean": -0.0425,
+     "half_width": 0.1375016367150815,
+     "low": -0.18000163671508151,
+     "high": 0.0950016367150815
+    },
+    "by_game": {
+     "mean": -0.0425,
+     "half_width": 0.1342489828733493,
+     "low": -0.1767489828733493,
+     "high": 0.09174898287334929
+    }
+   },
+   "games": 2400,
+   "pairs": 4800,
+   "win": {
+    "pairs": {
+     "mean": 0.004375,
+     "half_width": 0.005902523750981042,
+     "low": -0.0015275237509810415,
+     "high": 0.010277523750981041
+    },
+    "by_game": {
+     "mean": 0.004375,
+     "half_width": 0.005787683281934865,
+     "low": -0.0014126832819348649,
+     "high": 0.010162683281934867
+    }
+   }
+  }
+ ]
+}

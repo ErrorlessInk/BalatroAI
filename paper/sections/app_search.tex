@@ -1,0 +1,131 @@
+\section{Decision-time search in detail}
+\label{app:search}
+
+This appendix gives the full account of Section~\ref{sec:search}.
+
+Training was stopped while the blinds cleared were still rising (Section~\ref{sec:results}). We therefore
+asked how much additional strength computation at decision time can supply when the weights stay
+frozen, and at which decisions it supplies it. The search below changes no weight and reads the game
+only through the public state that the policy itself reads.
+
+\subsection{Rollouts in re-sampled worlds}
+
+At a searched decision we take the policy's most probable move together with its strongest
+alternatives, at most three candidates in all. One of the two searches described below, the early
+build search, also requires an alternative to have probability at least $0.02$.
+Every candidate is played in the same set of imagined worlds. A world is the current game rebuilt
+from its public state with everything hidden drawn again, including the order of the draw pile and
+the random streams that will fill later shops and packs. After the candidate move the frozen policy
+plays on greedily until the game next enters a shop, immediately after a cash-out. We stop there
+for two reasons. The luck of the blind just played has landed and is visible in the state, and
+every candidate is read at the same kind of state. Because all candidates meet the same worlds,
+they are compared through paired differences, which removes the variance the worlds share. The
+policy's own move is kept unless a challenger leads it. A lead below $10^{-4}$ counts as a tie:
+moves that commute reach the same state, and the network's outputs for one state differ in their
+last bits with the batch they are computed in, so without this floor rounding would decide such
+ties and a run would not be repeatable.
+
+The procedure is rollout-based policy improvement \citep{tesauro1996online} applied to sampled
+completions of the hidden state, as in determinized search for card games
+\citep{ginsberg2001gib,long2010pimc}.
+
+\subsection{Which decisions are searched}
+
+A game has 184 decisions on average, and searching all of them costs far more than it returns. A gate
+selects the decisions to search. The accepted configuration has two gates.
+
+\paragraph{Early build search.}
+Decisions outside a blind (buying, selling, using a consumable, picking from a pack, rerolling,
+and choosing to play or skip a blind) are searched in antes 1 and 2 when the policy's top
+probability is below $0.9$. Each candidate plays two worlds, challengers that are not ahead of the
+policy's move are dropped, and the remaining ones play two more. A world's score is the reward
+collected on the way plus the value head's estimate at the shop entry; a game that ends on the way
+scores its actual result. A challenger is played only if its mean paired lead over the policy's
+move is positive.
+
+\paragraph{Safety search inside a blind.}
+At play and discard decisions the policy's own move is first rolled out alone in four worlds to
+the end of the blind. If it beats the blind in all four, it is played and nothing more is spent.
+Otherwise the alternatives are rolled out in the same four worlds, and all candidates in eight
+more. An alternative replaces the policy's move only if it beats the blind in strictly more of the
+twelve worlds; alternatives level with each other are separated by the value head at the shop
+entry. The decision to deviate therefore rests on an observable event, whether the blind was
+beaten, and needs no value estimate.
+
+\subsection{From single-decision ledgers to a paired comparison}
+
+We first tried to select and justify each part from \emph{ledgers}: samples of single decisions at
+which the candidates were rolled out in many worlds, so that the gain from replacing one decision
+could be estimated without playing complete games under search. The acceptance rule was written
+before the ledgers were collected: a part is installed if the 95\% bootstrap interval over games of
+its gain in blinds per game lies above zero. The ledgers were played on validation games with
+indices 63{,}000 to 63{,}999; the paired comparison below used indices 60{,}000 to 60{,}599 of each
+deck, so no game of the comparison was in a ledger.
+
+No part met this rule. The early build search gained $+0.20$ blinds per game in ante 1 (interval
+$-0.17$ to $+0.60$), the safety search $+0.82$ ($-0.02$ to $+1.68$), and a build search for later
+antes $+0.16$ on held-out games ($-2.13$ to $+1.83$). The cause lay in the instrument. In a ledger
+one sampled decision stands for all decisions of its kind in its game, 37 in-round decisions on
+average and up to 148, so a few heavily weighted games dominate the estimate and the interval per
+game is $\pm 0.85$ to $\pm 1.5$ blinds with 1{,}800 to 2{,}400 games. A ledger precise enough for
+the written rule would have needed more than 25 times as many games, whereas a paired comparison on
+9{,}000 complete games resolves $\pm 0.8$ win points and $\pm 0.1$ blinds at lower cost. We
+recorded the outcome under the written rule and, before any further game was played, replaced the
+instrument by one direct paired comparison on the 9{,}000 validation games of two configurations:
+the early build search alone, and the early build search together with the safety search (the
+full plug-in). Because two arms were judged, each had to keep a 97.5\% interval of its win-rate
+difference above zero.
+
+\subsection{Results}
+
+Table~\ref{tab:search} gives the outcome. On the validation games the full plug-in raised the win
+rate from 22.47\% to 24.56\% and passed its criterion. The early build search alone gained $0.81$
+points and did not pass. The safety search was never played without the early search;
+added on top of it, it raised the win rate by a further $1.28$ points (95\% interval
+$+0.71$ to $+1.86$; 404 games gained and 289 lost). What it would gain alone was not measured. Blinds cleared per game rose from 14.65 to 15.18 under the full plug-in
+($+0.53$; $+0.39$ to $+0.67$).
+
+With the configuration frozen, we played the sealed test split once: 9{,}000 games that no model
+had played, greedily and with the full plug-in. The gain reproduced. The win rate rose from 22.59\%
+to 24.46\% and blinds cleared from 14.61 to 15.20 ($+0.59$; $+0.44$ to $+0.73$). The validation
+and test gains differ by $0.22$ points, with a standard error of $0.58$. On the test split 13 of
+the 15 decks won more games under the plug-in; the two that did not, Black ($-4$ wins of 600) and
+Erratic ($-5$), lie within the standard error of a single deck's difference, 7 to 11 wins.
+
+\paragraph{Where the games are gained.}
+On the test split the share of games lost in antes 1 to 3 fell from 26.5\% to 23.1\%. Losses in
+antes 4 and 5 were nearly unchanged (24.6\% and 24.4\%), losses in antes 6 to 8 rose from 26.4\%
+to 28.1\%, and wins rose by 1.9 points. These shares are consistent with the search carrying weak
+early positions further into the game, and a part of them to the end.
+
+\paragraph{Gains of single decisions do not add.}
+The ledgers' point estimates, $+0.73$ blinds per game for the early build search over antes 1 and
+2 and $+1.05$ for the safety search, were about three times the gains measured in complete games
+on the validation split ($+0.21$ and $+0.32$ blinds). A ledger measures the gain from changing one
+decision while the unchanged policy plays the rest of the game. A possible reason, which we did
+not test, is that when the search acts at every gated decision a later searched decision may recover
+part of what an earlier one would have gained, so that the single-decision gains overlap and their
+sum overstates the effect. The safety setting was
+in addition the best of 60 variants on the same ledger, which biases its estimate upwards.
+
+\paragraph{Where search did not help.}
+A build search for antes 3 to 8 was not installed: under the written rule its gain on held-out
+games was indistinguishable from zero ($+0.16$ blinds per game, $-2.13$ to $+1.83$). An
+exploratory reading of the same ledger, made after the fact and over several ways of cutting the
+data, points the same way. Per searched build decision the gain was $+0.111$ blinds in antes 1 and
+2 (95\% interval $+0.015$ to $+0.216$), $+0.002$ in antes 3 and 4 ($-0.050$ to $+0.049$) and
+$+0.013$ in antes 5 to 8 ($+0.001$ to $+0.028$). When the best candidate was picked with the
+complete-game results of half of the worlds and scored on the other half, it added $+0.028$ and
+$+0.004$ blinds per decision in the two later ranges: among the policy's top candidates at late
+build decisions there is little left to choose.
+
+\paragraph{Cost.}
+The full plug-in searches 7.8 build decisions and 7.1 in-round decisions per game and changes 2.9
+and 2.6 of them. It spends 2{,}234 simulated moves and 2{,}256 network evaluations per game,
+against 184 evaluations for greedy play, about twelve times as many. On the CPU of a shared laptop
+a game took 9.8 seconds with the plug-in and 0.78 seconds without.
+
+\paragraph{Information boundary.}
+The search reads the game being played only through its public state and through the inputs the
+policy receives. A test replaces the hidden state of the game being played and checks that the
+search's choice does not change (Section~\ref{sec:boundary}).

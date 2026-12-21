@@ -1,0 +1,1055 @@
+{
+ "note": "Changes that were tried and did not help, for the negative-results table. One row per tried change. Every number is copied from paper/data/forks.json (as printed by paper/scripts/fork_table.py) or from the takeover record docs/TAKEOVER-2026-11-25.zh-CN.md, with the record line. 'points' means percentage points of win rate; 'blinds' means the mean furthest blind cleared per game; intervals are 95% unless stated. White-stake rows (2026-11-25) used 1,005 paired games with an exact McNemar test on wins; 'stage' there is the paired difference in furthest stage reached. Gold forks used 2,400 paired games (160 per deck) scored on a four-snapshot weight average unless stated; frozen-policy tests change only a rule or switch on a fixed model and do not train. rule_written_first is true only when the record shows the deciding rule was written before the deciding result; 'unknown' when the record does not say or the rule was written part-way through (explained in the row note). Seeds are kept separate unless the record combined them. Final states that the record revised later are given in the verdict and note. Changes kept in the final model (general line u3496) are left out except where a variant of them failed; they and runs that never produced a result are listed under 'excluded'.",
+ "rows": [
+  {
+   "change": "Separate credit chain for shop (macro) decisions",
+   "when": "2026-11-25",
+   "from": "white-stake line s1 at update 256",
+   "measure": "white stake, 1,005 paired games",
+   "result": "154/1005 wins; stage -0.56 (-0.98 to -0.13)",
+   "seeds": "1",
+   "verdict": "negative, not adopted",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:254"
+   ],
+   "note": ""
+  },
+  {
+   "change": "Entropy coefficient 0.05 on shop decisions, added mid-training",
+   "when": "2026-11-25",
+   "from": "white-stake line s1 at update 256",
+   "measure": "white stake, 1,005 paired games",
+   "result": "93/1005 wins; stage -1.70",
+   "seeds": "1",
+   "verdict": "clearly negative, not adopted",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:255"
+   ],
+   "note": "No interval given in the record."
+  },
+  {
+   "change": "Interface hygiene: no 'sell' for usable consumables, no 'buy only' for buy-and-use cards",
+   "when": "2026-11-25",
+   "from": "white-stake line s1 at update 256",
+   "measure": "white stake, 1,005 paired games",
+   "result": "193/1005 = 19.2% wins; stage +0.24 (-0.17 to +0.66); wins +96/-75, p = 0.13",
+   "seeds": "1",
+   "verdict": "small positive, not significant, not merged",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:253"
+   ],
+   "note": ""
+  },
+  {
+   "change": "Minibatch 8,192 instead of 2,048 (both with 2,048 environments)",
+   "when": "2026-11-25",
+   "from": "white-stake scale step",
+   "measure": "white stake, 1,005 paired games",
+   "result": "wins +105/-150, p = 0.006",
+   "seeds": "1",
+   "verdict": "worse: cutting gradient steps to a quarter did not pay",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:271"
+   ],
+   "note": "The minibatch stayed at 2,048 in every later recipe, including the final model's."
+  },
+  {
+   "change": "Practice restarts: half of the starts from the run's own saved Ante >= 6 blind-select states",
+   "when": "2026-11-25",
+   "from": "white-stake scale-n2048 at update 640, compared with the plain continuation",
+   "measure": "white stake, 1,005 paired games",
+   "result": "340/1005 = 33.8% wins; wins +100/-145 vs continuation, p = 0.005; stage no difference",
+   "seeds": "1",
+   "verdict": "negative, not adopted",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:317"
+   ],
+   "note": "The gold-stake version (gold-practice) also failed; see its row."
+  },
+  {
+   "change": "Economy arithmetic features (interest tier after buying, budget that keeps the tier), zero-initialised",
+   "when": "2026-11-25",
+   "from": "white-stake scale-n2048 at update 640",
+   "measure": "white stake, 1,005 paired games",
+   "result": "381/1005 = 37.9% wins; wins +138/-142, p = 0.86; stage +0.34 (-0.09 to +0.79)",
+   "seeds": "1",
+   "verdict": "flat, not added",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:318"
+   ],
+   "note": "Different from the money columns (m1-money) that were kept from gold update u607."
+  },
+  {
+   "change": "Learning rate halved, 3e-4 to 1.5e-4 (white stake)",
+   "when": "2026-11-25",
+   "from": "white-stake scale-n2048 at update 640",
+   "measure": "white stake, 1,005 paired games",
+   "result": "391/1005 = 38.9% wins; wins +131/-125, p = 0.75; stage +0.36 (-0.08 to +0.79)",
+   "seeds": "1",
+   "verdict": "flat",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:319"
+   ],
+   "note": "Final state: smaller steps were later adopted on gold and judged the main cause of the 12-05 rise (see the lr1 row). This early white-stake test showed nothing."
+  },
+  {
+   "change": "4,096 environments (32 updates), minibatch kept at 2,048",
+   "when": "2026-11-25",
+   "from": "white-stake scale-n2048 at update 640",
+   "measure": "white stake, 1,005 paired games",
+   "result": "375/1005 = 37.3% wins; wins +117/-127, p = 0.56; stage +0.48 (+0.07 to +0.89)",
+   "seeds": "1",
+   "verdict": "cannot tell: stage significant, wins not",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:320"
+   ],
+   "note": "Not a clear failure; kept here because it was not adopted at the time. More data per update was adopted much later (8,192 x 128 on the cloud, 2026-12-04)."
+  },
+  {
+   "change": "Deeper trunk, 4 to 8 layers (identity init), white stake",
+   "when": "2026-11-25",
+   "from": "white-stake scale-n2048 at update 640",
+   "measure": "white stake, 1,005 paired games",
+   "result": "353/1005 = 35.1% wins; wins +113/-145, p = 0.053; stage no difference",
+   "seeds": "1",
+   "verdict": "slightly negative in the short term, not adopted",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:321"
+   ],
+   "note": "Gold repeat (dp1, 6 to 8 layers) also dropped; see its row."
+  },
+  {
+   "change": "4 epochs per batch",
+   "when": "2026-11-25",
+   "from": "white-stake scale-n2048 at update 640",
+   "measure": "white stake, 1,005 paired games",
+   "result": "381/1005 = 37.9% wins; wins +123/-127, p = 0.85; stage +0.35 (-0.07 to +0.78)",
+   "seeds": "1",
+   "verdict": "cannot tell; twice the learning on the same data bought nothing",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:322"
+   ],
+   "note": "The final recipe uses 1 epoch."
+  },
+  {
+   "change": "Entropy coefficient lowered, 0.01 to 0.003 (white stake)",
+   "when": "2026-11-25",
+   "from": "white-stake scale-n2048 at update 640",
+   "measure": "white stake, 1,005 paired games",
+   "result": "362/1005 = 36.0% wins; wins +129/-152, p = 0.19",
+   "seeds": "1",
+   "verdict": "slightly negative, not significant, not adopted",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:324"
+   ],
+   "note": "The same change on gold (p1-ent, c5-ent) also failed; see those rows."
+  },
+  {
+   "change": "Train on all 8 stakes mixed",
+   "when": "2026-11-25",
+   "from": "white-stake line (fork m4-stakes-all)",
+   "measure": "white stake, 1,005 paired games",
+   "result": "white 360 = 35.8% vs main line u960 436 = 43.4%; wins +105/-181, p < 0.0001; did not beat its own start (385; +118/-143, p = 0.14)",
+   "seeds": "1",
+   "verdict": "negative; no gain at the high stakes either; not worth it",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:345"
+   ],
+   "note": ""
+  },
+  {
+   "change": "Train on white and red stakes, half each",
+   "when": "2026-11-25",
+   "from": "white-stake line; control is the white-only main line u2048 at the same number of decisions",
+   "measure": "white stake, 1,005 paired games",
+   "result": "555 vs 579 wins; +136/-160, p = 0.18; stage -0.45 (-0.87 to -0.02)",
+   "seeds": "1",
+   "verdict": "no gain",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:362"
+   ],
+   "note": ""
+  },
+  {
+   "change": "Frozen-policy money rules (F4): reroll before leaving the shop if >= $30 (or >= $50) would remain; buy the best positive-lookahead card if >= $30 remains; both",
+   "when": "2026-11-25",
+   "from": "frozen white main line; rule overrides the policy only when it fires",
+   "measure": "frozen-policy test, white stake, 1,005 paired games",
+   "result": "reroll at $30: stage -0.19 (-0.37 to -0.01), wins +73/-85, p = 0.38; reroll at $50: -0.12 (-0.23 to +0.00), +49/-60, p = 0.34; buy best lookahead: -0.19 (-0.37 to -0.01), +52/-64, p = 0.31; both: -0.43 (-0.65 to -0.22), +73/-98, p = 0.07",
+   "seeds": "n/a (no training)",
+   "verdict": "none of the four rules positive; the planned reroll-consequence feature was shelved",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:552",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:553",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:554",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:555",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:557"
+   ],
+   "note": ""
+  },
+  {
+   "change": "Frozen-policy rule: feed the Ceremonial Dagger (start every game with a Dagger; feed the biggest joker when the lookahead is positive) vs never feed",
+   "when": "2026-11-25, redone 2026-11-26",
+   "from": "frozen white model u2176 and gold long run u224",
+   "measure": "frozen-policy test; first 1,005 white games, redone on 600 paired games per stake",
+   "result": "first version: never feed 656 wins vs rule-feed 643, +12/-25, p = 0.047. Redone with corrected lookahead numbers: white u2176 -0.030 +- 0.048 blinds; gold u224 +0.062 +- 0.098 blinds",
+   "seeds": "n/a (no training)",
+   "verdict": "both redone differences within error; the approved Dagger training fork (b2-dagger) was not run",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:505",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1788",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1946",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1947",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1949"
+   ],
+   "note": "The first version was later discounted because it used wrong lookahead numbers (line 1788). A learned Dagger choice head was switched on in the old main line on 2026-12-01 without a paired test (line 4392); whether it matters in the final model is not settled in the record. The learned Dagger choice (order_choices) is on in the final line (runs/gold/deck-general-quarter/config-u2504.json: order_choices true), but the final model u3496 fed the Dagger in 0 of its 9,000 validation games (dagger_fed in runs/gold/deck-general-quarter-all-eval/u3496.episodes.jsonl); checked by the main session 12-13."
+  },
+  {
+   "change": "Speed switch sell_what_if_shop_only: compute sell-joker lookahead only in the shop",
+   "when": "2026-11-25",
+   "from": "frozen white main line u2432",
+   "measure": "frozen-policy test, white stake, 1,005 paired games",
+   "result": "615 wins -> 460 wins; +58/-213, p < 0.0001",
+   "seeds": "n/a (no training)",
+   "verdict": "not adopted; the model read 'no number' as 'free to sell'",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:865",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:906"
+   ],
+   "note": "Speed change, not a learning change."
+  },
+  {
+   "change": "Bigger network, 8 x 384 (white stake)",
+   "when": "2026-11-25",
+   "from": "from scratch, white stake",
+   "measure": "white stake, 1,005 games, half-run snapshot",
+   "result": "at 4.19M steps 2.2% (22/1,005), same as 4 x 192 (2.6%), far below 6 x 256 at 9.7% (+7/-82)",
+   "seeds": "1",
+   "verdict": "stopped at update 319; bigger was not faster to learn",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:951"
+   ],
+   "note": "Stopped partly because GPU memory was full and both runs slowed by about half."
+  },
+  {
+   "change": "More data per update (8,192 environments, P1), white stake",
+   "when": "2026-11-25",
+   "from": "white main line u2944",
+   "measure": "white stake, 1,005 paired games at two points",
+   "result": "+8.39M steps: 68.0% vs 72.5%, +139/-93, p = 0.003; +16.78M steps: 70.5% vs 72.1%, +131/-115, p = 0.34",
+   "seeds": "1",
+   "verdict": "faster early, but the advantage was not kept; plateau not shown higher",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1183",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1184",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1186",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1187"
+   ],
+   "note": "Not a failure in the early phase. More data per update was used later on gold (8,192 x 128 from 2026-12-04, also in the final model's line)."
+  },
+  {
+   "change": "Joker effects table as an extra input (zero-initialised)",
+   "when": "2026-11-25",
+   "from": "white main line u2176, compared with the main line's own u2432 after the same 16.78M steps",
+   "measure": "white stake, 1,005 paired games",
+   "result": "603 (60.0%) vs 615 (61.2%) wins; +128/-140, p = 0.50; blinds -0.26 (-0.65 to +0.12)",
+   "seeds": "1",
+   "verdict": "no gain; not added",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1202",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1210",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1214"
+   ],
+   "note": "Likely duplicates the consequence lookahead already in the observation (record's explanation)."
+  },
+  {
+   "change": "White-stake pre-training before gold",
+   "when": "2026-11-25",
+   "from": "white main line, then gold training",
+   "measure": "gold, 300 paired games",
+   "result": "white start + gold vs zero-start gold (small recipe): +0.27 blinds (-0.11 to +0.66). Later, same gold steps: new from-zero recipe beats white start + 16.78M gold steps by +1.07 blinds (+0.67 to +1.46)",
+   "seeds": "1",
+   "verdict": "white start saved only about 3M steps; from-zero gold training is clearly better",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1029",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1030",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1227"
+   ],
+   "note": "The white start also dropped the white win rate."
+  },
+  {
+   "change": "Frozen-policy rules on gold: keep at least $5 / $10 / $20 after spending; never skip a blind",
+   "when": "2026-11-25",
+   "from": "frozen gold models (from-zero line; white-start line)",
+   "measure": "frozen-policy test, gold, 300 games each",
+   "result": "keep $5: -1.77 / -1.40 blinds; $10: -3.30 / -2.99; $20: -5.01 / -5.24; no skip: -0.52 (-0.79 to -0.26) / -0.03",
+   "seeds": "n/a (no training)",
+   "verdict": "all worse",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1110",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1111",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1112",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1113"
+   ],
+   "note": "Pairs are (from-zero model / white-start model). The white-start model never skips, hence -0.03."
+  },
+  {
+   "change": "Lower learning rate on gold, 3e-4 to 1e-4 (gold-lr)",
+   "when": "2026-11-25/26",
+   "from": "gold long run u64",
+   "measure": "gold, 600 paired games",
+   "result": "u96 +0.03 blinds (-0.25 to +0.30); four-snapshot average 9.84, -0.19 (-0.45 to +0.07)",
+   "seeds": "1",
+   "verdict": "no use",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1295",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1305",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1470",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1523"
+   ],
+   "note": "The batch standard (line 1305) was written after the u96 point was seen and before the final result. Final state: smaller steps were adopted much later (see the lr1 row)."
+  },
+  {
+   "change": "More shop exploration: shop entropy x3 (gold-explore)",
+   "when": "2026-11-26",
+   "from": "gold long run u64",
+   "measure": "gold, 600 paired games",
+   "result": "four-snapshot average 10.20, +0.18 blinds (-0.07 to +0.43)",
+   "seeds": "1",
+   "verdict": "too small, not significant",
+   "rule_written_first": true,
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1305",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1471",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1525"
+   ],
+   "note": "Standard at line 1305: clearly better than control, both comparison points in the same direction, larger than a control rerun."
+  },
+  {
+   "change": "Practice restarts on gold: a quarter of starts from saved Ante >= 4 states (gold-practice)",
+   "when": "2026-11-26",
+   "from": "gold long run u64",
+   "measure": "gold, 600 paired games",
+   "result": "u128 single snapshot -0.44 blinds (-0.74 to -0.15); four-snapshot average 9.91, -0.11 (-0.37 to +0.14)",
+   "seeds": "1",
+   "verdict": "no use; the single snapshot was significantly worse",
+   "rule_written_first": true,
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1305",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1515",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1526"
+   ],
+   "note": ""
+  },
+  {
+   "change": "Stacking critic weight 16 + squared reward + speed-ups (gold-c16-p2-fast)",
+   "when": "2026-11-26",
+   "from": "gold recipe of the time",
+   "measure": "gold, 600 paired games, four-snapshot average",
+   "result": "vs weight 4 + speed-ups +0.04 blinds (-0.24 to +0.31); vs weight 16 alone -0.19 (-0.47 to +0.08); vs squared reward alone -0.18 (-0.45 to +0.10)",
+   "seeds": "1",
+   "verdict": "the two separate +0.23 gains did not add up",
+   "rule_written_first": true,
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1305",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1661",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1662",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1663"
+   ],
+   "note": "Variant of kept parts: critic weight 16 (three repeats) and the squared reward stayed in the recipe."
+  },
+  {
+   "change": "GAE lambda 0.98 to 0.995 (b1-lam)",
+   "when": "2026-11-26",
+   "from": "gold long run u224",
+   "measure": "gold, 2,400 paired games",
+   "result": "seed 88101: 11.57 vs 11.55 blinds, -0.018 (-0.196 to +0.155); wins 2 vs 2",
+   "seeds": "1 (second seed b1-lam-b deleted from the queue, never run)",
+   "verdict": "no difference",
+   "rule_written_first": "unknown",
+   "sources": [
+    "paper/data/forks.json: b1-lam-a",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2030",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2710"
+   ],
+   "note": "Record line 2030 gives -0.018 +- 0.090 (-0.19 to +0.16)."
+  },
+  {
+   "change": "Collection segment 256 steps instead of 128 (b1-h256)",
+   "when": "2026-11-26/28",
+   "from": "gold long run u224",
+   "measure": "gold, 2,400 paired games per seed",
+   "result": "seed a +0.105 blinds (-0.065 to +0.276), wins 4 vs 2; seed b +0.090 (-0.082 to +0.266), wins 3 vs 4; record's combined 4,800 games +0.10 (-0.02 to +0.22), wins +6/-5, p = 1.00",
+   "seeds": "2",
+   "verdict": "both slightly positive, combined interval includes zero; long run kept 128 steps x 2,048",
+   "rule_written_first": true,
+   "sources": [
+    "paper/data/forks.json: b1-h256-a",
+    "paper/data/forks.json: b1-h256-b",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1708",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2094",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3068",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3070"
+   ],
+   "note": "Rule written first = the general two-seed requirement (line 1708), no numeric threshold. A 512-step shape was tried on 2026-12-04 without a usable result (excluded)."
+  },
+  {
+   "change": "Entropy coefficient 0.003 instead of 0.01 (p1-ent)",
+   "when": "2026-11-26/27",
+   "from": "gold long run u224",
+   "measure": "gold, 2,400 paired games per seed",
+   "result": "seed a +0.179 blinds (+0.013 to +0.344); seed b +0.076 (-0.100 to +0.257); record's combined 4,800 games +0.128 (-0.002 to +0.249)",
+   "seeds": "2",
+   "verdict": "second seed shrank; combined just touches zero; not adopted",
+   "rule_written_first": true,
+   "sources": [
+    "paper/data/forks.json: p1-ent-a",
+    "paper/data/forks.json: p1-ent-b",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1708",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2706",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2708"
+   ],
+   "note": "Rule = general two-seed requirement (line 1708)."
+  },
+  {
+   "change": "Entropy coefficient 0.003 on the 1-epoch long-run recipe (c5-ent)",
+   "when": "2026-11-28",
+   "from": "gold long run u1024",
+   "measure": "gold, 7,200 paired games per seed (14,400 combined)",
+   "result": "combined: 490 vs 500 wins (3.40% vs 3.47%), +287/-277, p = 0.70; blinds -0.07 (-0.15 to +0.01)",
+   "seeds": "2 (combined by the record, pairs matched within seed)",
+   "verdict": "no benefit; long run keeps entropy 0.01",
+   "rule_written_first": true,
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2954",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3050",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3056",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3059"
+   ],
+   "note": "Blinds went in opposite directions on the two seeds (line 3059). Rule = general two-seed requirement (line 1708)."
+  },
+  {
+   "change": "Twice the data per update (r1-x2)",
+   "when": "2026-11-27",
+   "from": "gold long run u704",
+   "measure": "gold, 2,400 paired games per seed",
+   "result": "seed a vs r1-ctrl-a +0.131 blinds (-0.056 to +0.314), vs main line u704 +0.102 (-0.084 to +0.290); seed b vs c2-ctrl-b +0.035 (-0.155 to +0.223), vs main line +0.010 (-0.177 to +0.193)",
+   "seeds": "2",
+   "verdict": "first seed's gain not repeated; no effect",
+   "rule_written_first": true,
+   "sources": [
+    "paper/data/forks.json: r1-x2-a",
+    "paper/data/forks.json: r1-x2-b",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2466"
+   ],
+   "note": "r1-x2-b has no own-machine control (r1-ctrl-b pending in forks.json). Rule = general two-seed requirement (line 1708)."
+  },
+  {
+   "change": "Four times the data per update on top of 1 epoch per batch (r2-ep1x4)",
+   "when": "2026-11-27",
+   "from": "gold long run u704",
+   "measure": "gold, 2,400 paired games",
+   "result": "vs 1 epoch alone (c2-ep1-a) -0.376 blinds (-0.550 to -0.205); wins 13 vs 22",
+   "seeds": "1",
+   "verdict": "clearly worse; the long-run restart took 1 epoch without data x4",
+   "rule_written_first": "unknown",
+   "sources": [
+    "paper/data/forks.json: r2-ep1x4-a",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2501",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2505"
+   ],
+   "note": "Final state: on 2026-12-04 the cloud recipe moved to 8,192 x 128 per update with minibatch 2,048 and 1 epoch (line 4820), at a KL target of 0.004, and that shape is in the final model's line. It was never re-tested in a paired fork. Data x4 alone (r1-x4) was slightly positive on both seeds; see excluded."
+  },
+  {
+   "change": "PPO clip 0.1 on top of 1 epoch per batch (r2-ep1clip)",
+   "when": "2026-11-27",
+   "from": "gold long run u704",
+   "measure": "gold, 2,400 paired games",
+   "result": "vs 1 epoch alone (c2-ep1-a) -0.184 blinds (-0.350 to -0.015), wins 21 vs 22; vs clip 0.1 alone (c2-clip-a) -0.007 (-0.177 to +0.163)",
+   "seeds": "1",
+   "verdict": "stacking lost points; long run took 1 epoch only, clip 0.1 not adopted",
+   "rule_written_first": "unknown",
+   "sources": [
+    "paper/data/forks.json: r2-ep1clip-a",
+    "paper/data/forks.json: c2-clip-a",
+    "paper/data/forks.json: c2-clip-b",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2513",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2542"
+   ],
+   "note": "Clip 0.1 alone helped on two seeds (c2-clip-a +0.233, +0.050 to +0.416; c2-clip-b +0.238, +0.050 to +0.432) but was smaller than 1 epoch and did not stack with it."
+  },
+  {
+   "change": "Frozen-policy switch card_order (play order of cards)",
+   "when": "2026-11-26",
+   "from": "frozen gold model",
+   "measure": "frozen-policy test, gold, 600 paired games",
+   "result": "11.857 vs 11.850 blinds, +0.007 +- 0.024; 576 games identical, 7 up, 4 down",
+   "seeds": "n/a (no training)",
+   "verdict": "no effect; switch left off",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2151"
+   ],
+   "note": ""
+  },
+  {
+   "change": "Frozen-policy switch: sell-joker lookahead kept only for beating the Boss",
+   "when": "2026-11-26",
+   "from": "frozen gold model",
+   "measure": "frozen-policy test, gold, 600 paired games",
+   "result": "play and pack phases removed: -0.167 +- 0.063 blinds (43 up, 81 down); only the play phase: -0.077 +- 0.045 (3 up, 24 down)",
+   "seeds": "n/a (no training)",
+   "verdict": "worse; not turned on",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2152",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2153"
+   ],
+   "note": "Speed switch."
+  },
+  {
+   "change": "Frozen-policy rule: force buying strong vouchers",
+   "when": "2026-11-27",
+   "from": "frozen gold long run u928",
+   "measure": "frozen-policy test, gold, 1,200 paired games",
+   "result": "buy whenever affordable: -1.11 blinds (-1.34 to -0.89); keep $10: -0.32 (-0.48 to -0.17)",
+   "seeds": "n/a (no training)",
+   "verdict": "worse; the model buys vouchers selectively and is right; no long-term-value voucher feature",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2712",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2717",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2718",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2722"
+   ],
+   "note": ""
+  },
+  {
+   "change": "Frozen-policy rule: force buying growth or economy jokers",
+   "when": "2026-11-27",
+   "from": "frozen gold long run u928",
+   "measure": "frozen-policy test, gold, 1,200 paired games",
+   "result": "growth, buy whenever affordable: -0.47 blinds (-0.63 to -0.31); growth, keep $10: -0.21 (-0.34 to -0.09); economy, buy whenever affordable: -0.69 (-0.88 to -0.51)",
+   "seeds": "n/a (no training)",
+   "verdict": "worse; the long-term-value feature line was closed",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2729",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2735",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2736",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2737",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2742"
+   ],
+   "note": "Measures what the current model does if forced to buy more, not what the cards are worth once learned (record's caveat, line 2741)."
+  },
+  {
+   "change": "Separate critic that also sees hidden information (draw order) (c5-hid)",
+   "when": "2026-11-27",
+   "from": "gold long run (c5 forks)",
+   "measure": "gold, 2,400 paired games, then a 7,200-game check",
+   "result": "2,400 games: wins +48/-39, p = 0.39; blinds -0.23 (-0.42 to -0.04). 7,200 games: 271 wins (3.8%), +159/-130, p = 0.10; blinds -0.23 (-0.35 to -0.12)",
+   "seeds": "1",
+   "verdict": "removed from the long run (with the separate critic), restoring speed",
+   "rule_written_first": true,
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2903",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2908",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2925",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2932"
+   ],
+   "note": "The author's rule (judge by win rate; remove if the win gain is only luck) was stated after the 2,400-game result and before the 7,200-game check (line 2908). Learning time per update was 28 to 52 s with it (record)."
+  },
+  {
+   "change": "Separate critic that reads the draw order and the next blind (the main line's recipe of the time) (c5-blind)",
+   "when": "2026-11-27",
+   "from": "gold long run (c5 forks)",
+   "measure": "gold, 2,400 paired games, then a 7,200-game check",
+   "result": "2,400 games: 82 wins (3.4%), +51/-39, p = 0.25; blinds -0.15 (-0.34 to +0.04). 7,200 games: 257 wins (3.6%), +148/-133, p = 0.40; blinds -0.10 (-0.22 to +0.01)",
+   "seeds": "1",
+   "verdict": "removed together with the hidden-information critic",
+   "rule_written_first": true,
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2916",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2926",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2932",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2850"
+   ],
+   "note": "Same rule as the c5-hid row. Corrected by the main session 12-13: c5-blind-a is \"critic + draw order + next blind\" (record :2850, :2926), the most hidden information of the three critic arms, not a critic without hidden information."
+  },
+  {
+   "change": "Separate critic alone, on the later recipe (c5-crit)",
+   "when": "2026-11-28",
+   "from": "gold long run, u1088 four-snapshot average",
+   "measure": "gold, 2,400 paired games per seed (4,800 combined)",
+   "result": "combined: 143 (2.98%) vs 167 (3.48%) wins, +107/-83, p = 0.095; blinds +0.00 (-0.14 to +0.14)",
+   "seeds": "2 (combined by the record, pairs matched within seed)",
+   "verdict": "not significant; kept only as input for a later live win-rate critic, not put on the long run",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3194",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3196"
+   ],
+   "note": " p recomputed exactly (two-sided binomial on 107 vs 83): 0.0949; the record rounded it to 0.10."
+  },
+  {
+   "change": "Privileged value head that reads the draw order (c5-pv)",
+   "when": "2026-11-28",
+   "from": "gold long run",
+   "measure": "gold, 7,200 paired games per seed (14,400 combined)",
+   "result": "seed a: 262 (3.6%) wins, +155/-135, p = 0.26; blinds -0.17 (-0.28 to -0.05). Combined: 490 (3.40%) vs 525 (3.65%), +308/-273, p = 0.16; blinds -0.19 (-0.27 to -0.11)",
+   "seeds": "2 (combined by the record, pairs matched within seed)",
+   "verdict": "not clear; removed from the long run",
+   "rule_written_first": true,
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2947",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3002",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3010",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3014",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3016"
+   ],
+   "note": "Author's rule before results (line 2947): remove if the local test shows a negative or unclear gain."
+  },
+  {
+   "change": "Frozen-policy rule: no blind skipping in ante 1",
+   "when": "2026-11-28",
+   "from": "frozen gold model u2880",
+   "measure": "frozen-policy test, gold, 360 paired games",
+   "result": "wins 43 -> 35, +10/-18, p = 0.18",
+   "seeds": "n/a (no training)",
+   "verdict": "skipping is a trade the model has learned, not a mistake; not changed",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3118",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3124",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3131"
+   ],
+   "note": ""
+  },
+  {
+   "change": "Frozen-policy rule: no blind skipping in antes 1-3",
+   "when": "2026-11-30",
+   "from": "frozen gold main line u5340",
+   "measure": "frozen-policy test, gold, 720 paired games",
+   "result": "92 wins, 12.83 blinds; blinds -0.56 (-0.98 to -0.13), wins +14/-35",
+   "seeds": "n/a (no training)",
+   "verdict": "worse; skipping is not the cause of early deaths",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4129"
+   ],
+   "note": ""
+  },
+  {
+   "change": "Three times more games on the six weak decks (d1-hard)",
+   "when": "2026-11-28",
+   "from": "gold long run (control c5-ctrl)",
+   "measure": "gold, 2,400 paired games per seed (4,800 combined)",
+   "result": "all decks: 143 wins, 13.12 vs 161 wins, 12.90; +94/-76, p = 0.19; blinds -0.22 (-0.35 to -0.08). Weighted six decks (1,920 games): 36 vs 39 wins, +24/-21, p = 0.77; -0.18 (-0.38 to +0.01)",
+   "seeds": "2 (combined by the record)",
+   "verdict": "not added to the recipe",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3245",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3278",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3279"
+   ],
+   "note": "Remaining nine decks: -0.24 blinds (-0.43 to -0.05) (line 3280)."
+  },
+  {
+   "change": "Cubic progress reward instead of squared",
+   "when": "2026-11-28/29",
+   "from": "gold long run u1024 (w1), then u3840 (w2-cub)",
+   "measure": "gold, 2,400 paired games per seed",
+   "result": "w1 (u1024, two seeds pooled): wins 143 -> 180, +108/-71, p = 0.007; blinds -0.16 (-0.31 to -0.03). w2-cub-a (u3840): 276 (11.5%), +132/-135, p = 0.90; blinds -0.76 (-1.00 to -0.51). Both w2 seeds: blinds -0.76 and -0.15, mean -0.46 against a control-to-control gap of 0.36. fork_verdict: blinds -0.45 +- 0.17 (z -2.7); wins +0.56 +- 0.58 points (z +1.0)",
+   "seeds": "1 (w1) + 2 (w2)",
+   "verdict": "worse; main line kept the squared reward",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3378",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3489",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3572",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3650",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3838",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3840"
+   ],
+   "note": "The two-seed rule (line 3572) was written after w2-cub-a's result and before w2-cub-b's; fork_verdict (written line 3729) was applied afterwards to finished forks. More wins at u1024 but fewer blinds; the later w2 check decided it."
+  },
+  {
+   "change": "Linear progress reward instead of squared",
+   "when": "2026-11-28 to 2026-12-01",
+   "from": "gold long run u1024 (w1-lin); old main line from u5512; p5-lin-a from u5456",
+   "measure": "w1: gold, 2,400 paired games per seed, two seeds pooled; main line: 600-game points; p5: 2,400 games",
+   "result": "w1-lin: 143 -> 164 wins, +115/-94, p = 0.17; blinds -0.04 (-0.18 to +0.10). Main line: 8 points after the switch 12.5% vs 12.4% before. p5-lin-a: 14.3%, 13.34 blinds vs controls 14.5% / 13.05 and 13.8% / 13.25",
+   "seeds": "1 each (p5-lin-b withdrawn)",
+   "verdict": "no difference; main line reverted to squared on 2026-12-01",
+   "rule_written_first": false,
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3377",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4162",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4166",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4225",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4229",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4249"
+   ],
+   "note": "A revert rule was written first (line 4166: revert if worse); neither condition fired, and the author reverted on 'no effect' (line 4225)."
+  },
+  {
+   "change": "Smaller learning rate in short forks: half (lr1-lr50) and quarter (lr1-lr25)",
+   "when": "2026-11-29",
+   "from": "gold main line u3840, 64 updates",
+   "measure": "gold, 2,400 paired games per seed, two seeds, fork_verdict against lr1-ctrl-a/-b",
+   "result": "half: blinds +0.20 +- 0.17 (z +1.2), wins +0.75 +- 0.58 points (z +1.3). Quarter: blinds +0.09 +- 0.17 (z +0.6), wins +1.00 +- 0.58 points (z +1.7)",
+   "seeds": "2 each",
+   "verdict": "fork_verdict said 'second round'; the second round was not run; record: 64 updates cannot show that the learning rate causes the plateau",
+   "rule_written_first": false,
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3701",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3836",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3837",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3840",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4112",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4228",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:5434"
+   ],
+   "note": "Revised later: the main line halved its rate at u4309 (about 10% -> 13% win rate in training, line 4112), and on 2026-12-05 a quarter step lifted the general model +0.89 +- 0.44 points, +0.14 +- 0.08 blinds on 9,000 games (line 5434). Smaller steps are in the final model, so this row records only that the short forks could not show it. fork_verdict was written after the first seeds' results were known."
+  },
+  {
+   "change": "Lost-game replay (replay_fraction 0.3, stop after 3 wins per seed; Forkei's method) (rp1)",
+   "when": "2026-11-29",
+   "from": "gold main line u3840, 64 updates",
+   "measure": "gold, 2,400 paired games per seed, fork_verdict against two controls",
+   "result": "wins -0.50 +- 0.52 points (z -0.96); blinds -0.00 +- 0.16 (z -0.02)",
+   "seeds": "2",
+   "verdict": "drop",
+   "rule_written_first": true,
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3729",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3802",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3998"
+   ],
+   "note": "fork_verdict (line 3729, 12:36) predates rp1-a's result (14:00)."
+  },
+  {
+   "change": "Deeper network, 6 to 8 layers (identity init) (dp1)",
+   "when": "2026-11-29",
+   "from": "gold main line u3840, 64 updates",
+   "measure": "gold, 2,400 paired games per seed, fork_verdict against two controls",
+   "result": "wins +0.40 +- 0.56 points (z +0.71); blinds -0.05 +- 0.15 (z -0.31)",
+   "seeds": "2",
+   "verdict": "drop; learning about 12% slower",
+   "rule_written_first": true,
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3964",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4055"
+   ],
+   "note": ""
+  },
+  {
+   "change": "Speed shortcut exact_top 48 without looking at jokers (score only the top 48 plays by a joker-blind estimate)",
+   "when": "2026-12-01",
+   "from": "frozen gold main line",
+   "measure": "frozen-policy test, gold, 1,200 paired games",
+   "result": "about +17% speed; 172 wins (+24/-32, p 0.35); blinds -0.12 (-0.28 to +0.04)",
+   "seeds": "n/a (no training)",
+   "verdict": "reverted the same day (exact_top 48 -> 0); replaced by a joker-aware preselection that never lost the best play (0/1,797), which is kept",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4319",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4365",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4368",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4382",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4391"
+   ],
+   "note": "Failed variant of a kept component."
+  },
+  {
+   "change": "Speed shortcut lookahead_samples 1 (lookahead draws 1 hand instead of 2)",
+   "when": "2026-12-01",
+   "from": "frozen gold main line",
+   "measure": "frozen-policy test, gold, 1,200 paired games",
+   "result": "about +16% speed; 168 wins (+51/-63, p 0.30); blinds -0.22 (-0.50 to +0.07). With exact_top 48 as well: -0.33 (-0.63 to -0.04)",
+   "seeds": "n/a (no training)",
+   "verdict": "briefly on the main line, rolled back to 2 hands by the author's decision",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4320",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4321",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4397",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4399"
+   ],
+   "note": "Speed change."
+  },
+  {
+   "change": "Single-deck specialists (Blue, Red, Erratic), trained from the general model u363",
+   "when": "2026-12-02/03",
+   "from": "general model u363",
+   "measure": "gold, 600 games per deck, specialist vs the general control trained to the same update",
+   "result": "specialist u619 vs control u619: Blue 153 vs 161 (p = 0.50), Red 101 vs 104 (p = 0.83), Erratic 88 vs 104 (p = 0.11)",
+   "seeds": "1",
+   "verdict": "no extra benefit: the general model caught up on all three",
+   "rule_written_first": "unknown",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4482",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4494",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4520"
+   ],
+   "note": "Against the old u363 baseline Red rose (u491 +46/-26, p = 0.02), Blue did not (line 4494)."
+  },
+  {
+   "change": "Larger step: KL target per update 0.004 to 0.008",
+   "when": "2026-12-04",
+   "from": "general model u1771",
+   "measure": "sampled win rate in training from the same start (not greedy scoring)",
+   "result": "KL 0.008 (u1773-u1834): 112,611 games, 12.36%; same start with KL 0.004 (control k4, u1773-u1825): 96,425 games, 13.20%; before the change (u1644-u1771): 13.08%",
+   "seeds": "1",
+   "verdict": "reverted after about 60 updates; the record later confirmed the revert with a held-out probe (2x step worse on every reading)",
+   "rule_written_first": false,
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4748",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4755",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4756",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4777",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4778",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:5012"
+   ],
+   "note": "A rule was written first (9,000-game comparison at u2771; early stop if two segments were more than 1 point lower), but the revert came earlier, on the author's order, from sampled training win rates."
+  },
+  {
+   "change": "Distil the general model into a larger network (12 x 512, 28M parameters) and continue with PPO",
+   "when": "2026-12-04/05",
+   "from": "teacher: general model u2352 four-snapshot average (6 x 256)",
+   "measure": "gold, 9,000 games (15 decks x 600), greedy, paired points",
+   "result": "with the teacher target (u64, u96, u128: 20.69%, 14.13) vs teacher +0.33 +- 0.66 points, -0.06 +- 0.11 blinds. After weaning (u160, u192: 19.88%, 13.91) vs before weaning -0.81 +- 0.52 points, -0.23 +- 0.09 blinds; vs teacher -0.47 +- 0.72 points, -0.28 +- 0.12 blinds. u288: 1830/8999 = 20.3%, 14.03 blinds vs teacher 20.36%, 14.19",
+   "seeds": "1",
+   "verdict": "dropped by the author's decision; training speed fell from about 63 to about 37 updates per hour; the general 6 x 256 model was continued",
+   "rule_written_first": false,
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4855",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4865",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:5003",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:5004",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:5005",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:5008",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:5015",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:5081",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:5094"
+   ],
+   "note": "The pre-written fallback line looked at win rate only and was not crossed (line 5008); the drop came from a later review. A quarter-step continuation of the student ran only 14 updates and has no result (line 5092). The 12 x 768 student was stopped at u7 (excluded)."
+  },
+  {
+   "change": "Train on Yellow only (deck specialist converted from the general model)",
+   "when": "2026-12-05",
+   "from": "general model u2375 (same quarter step and 8,192 x 128 shape as its 15-deck control)",
+   "measure": "gold Yellow deck, 3,000 games (ids 60000-62999), greedy, four points per arm, paired",
+   "result": "specialist vs 15-deck control: +0.94 +- 0.86 points (+0.08 to +1.80), blinds 0.00 +- 0.13 (34.56% vs 33.62%). Control vs start: +1.78 +- 0.97 points, +0.31 +- 0.14 blinds. Specialist plateau (B4 - B2): +0.12 +- 0.94 points, -0.07 +- 0.15 blinds",
+   "seeds": "1",
+   "verdict": "by the pre-written table both parts count, but most of the gain is the smaller step; the deck's own part passes on one measure only, barely; specialist lines were stopped and the final model is the 15-deck general line",
+   "rule_written_first": true,
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:5301",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:5341",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:5345",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:5352",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:5353",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:5997",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:6679"
+   ],
+   "note": "Not a clear failure; included as a change not taken into the final model. The planned Plasma-only and Black-only checks were never run (excluded)."
+  },
+  {
+   "change": "Keep the large step until a plateau instead of cutting it early (from-zero Yellow line B vs A')",
+   "when": "2026-12-06/07",
+   "from": "from-zero Yellow line at u2304 (B kept 7.5e-5; A cut to 1.76e-5 there and A' continued to its plateau)",
+   "measure": "gold Yellow deck, 3,000 games, greedy, plateau segment of four points per line, paired",
+   "result": "B plateau (u3392-u3584) 24.28%, 15.40 blinds vs A' plateau (u2720-u2816) 26.18%, 16.14: -1.89 +- 0.92 points (-2.81 to -0.97), -0.74 +- 0.16 blinds (-0.90 to -0.58)",
+   "seeds": "1",
+   "verdict": "the no-cut plateau is below the early-cut plateau; by the written 2-point threshold the win-rate gap counts as 'no practical difference'; 'the cut was too early' is not supported and 'early cut is better' cannot be claimed because the two arms were scored at different step sizes",
+   "rule_written_first": true,
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:6473",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:6579",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:6580",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:6581",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:6588",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:6592",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:6690"
+   ],
+   "note": "After the result the record corrected its own pre-written reading table (it would have read the result backwards) and weakened the conclusion (lines 6588-6593). The follow-up B' (B with the step cut) stopped at u3786 without a verdict: 25.24%, 15.81 blinds, +0.96 +- 0.87 points and +0.41 +- 0.15 blinds over B's plateau (line 6690)."
+  },
+  {
+   "change": "Search plug-in, early build search only (antes 1-2), without the survival search",
+   "when": "2026-12-09/10",
+   "from": "final model u3496, weights unchanged",
+   "measure": "gold, 9,000 validation games (15 decks x 600, ids 60000-60599), paired with stored greedy results",
+   "result": "22.47% -> 23.28%, +0.81 points (95% +0.07 to +1.58; 97.5% -0.06 to +1.68); 642 / 569 games won / lost, exact McNemar p = 0.0385. Blinds 14.65 -> 14.86 (+0.213, +0.092 to +0.336)",
+   "seeds": "n/a (no training)",
+   "verdict": "not confirmed under the pre-written 97.5% rule for two arms; the full plug-in (early build search plus survival search) was accepted (+2.09 points)",
+   "rule_written_first": true,
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:7217",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:7238",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:7241",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:7243"
+   ],
+   "note": "The early build search is part of the accepted full plug-in; this row records only that it was not confirmed on its own. The 97.5% rule was added before the first acceptance game (line 7217)."
+  },
+  {
+   "change": "Search plug-in, late build search (antes 3-8, component C)",
+   "when": "2026-12-09",
+   "from": "final model u3496",
+   "measure": "ledger: one sampled decision per game (L1: 1,800 games, 973 decisions), blinds per game with 95% interval",
+   "result": "Q2 (choose settings on the even half, test on the odd half): +0.159 blinds per game [-2.133, +1.833]. Even with an oracle choice of candidate, ante 3-4 decisions gain only +0.028 blinds each and ante 5-8 +0.004",
+   "seeds": "n/a (no training)",
+   "verdict": "not installed; no exception made for it (about 26,000 simulated steps per game)",
+   "rule_written_first": true,
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:7092",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:7154",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:7170",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:7302"
+   ],
+   "note": "The ledger criteria were later judged too strict for the ledger's precision (the other two components passed the paired acceptance instead), but C was not sent to acceptance; its weak per-decision gains are the reason given."
+  }
+ ],
+ "excluded": [
+  {
+   "change": "Money columns in the input (m1-money)",
+   "reason": "kept in the main line from u607; both seeds slightly positive, combined +0.13 (+0.01 to +0.25)",
+   "sources": [
+    "paper/data/forks.json: m1-money-a",
+    "paper/data/forks.json: m1-money-b",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3044"
+   ]
+  },
+  {
+   "change": "Critic weight 16, squared progress reward, 128-step collection segment, 1 epoch per batch, lookahead of 2 hands, automatic card ordering, collecting ahead while learning",
+   "reason": "kept in the recipe; the horizon rerun (-0.48, -0.73 to -0.24) and the no-collect-ahead control (+0.26, +0.02 to +0.50, judged within seed noise) are reruns or ablations of kept parts",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1663",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1704",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:790",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2542",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3418",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3571",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3840"
+   ]
+  },
+  {
+   "change": "Four times the data per update alone (r1-x4)",
+   "reason": "about +0.14 blinds on both seeds with intervals just including zero (not a failure); more data per update (8,192 x 128) was adopted on 2026-12-04 and is in the final model's line",
+   "sources": [
+    "paper/data/forks.json: r1-x4-a",
+    "paper/data/forks.json: r1-x4-b",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2471",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4820"
+   ]
+  },
+  {
+   "change": "Remove the lookahead (la0)",
+   "reason": "ablation of a kept component: -2.23 +- 0.71 points, -0.89 +- 0.20 blinds, 'worse'; frozen check -1.63 (-1.86 to -1.41)",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3851",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3916"
+   ]
+  },
+  {
+   "change": "Remove the engine's consequence features (E1 no-consequences)",
+   "reason": "ablation of a kept component; the 2026-11-30 single seed (full 10.77 vs 8.87 blinds) is reported separately and the three-seed run from 2026-12-11 has no result yet",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:7491",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:7462"
+   ]
+  },
+  {
+   "change": "Old-step control arm C (same start as the final line, 1.9487e-5 step)",
+   "reason": "running since 2026-12-13, no result yet",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:7519",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:7684"
+   ]
+  },
+  {
+   "change": "Search plug-in components A (early build search) and B (survival search) failing the ledger criteria",
+   "reason": "both are in the accepted full plug-in (+2.09 points on validation, +1.87 on test); the ledger criteria were set beyond the ledger's precision",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:7137",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:7231"
+   ]
+  },
+  {
+   "change": "Learned Dagger choice head (order_choices) in the old main line",
+   "reason": "switched on 2026-12-01 without a paired test; only the frozen feeding probes are measured (row above)",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4392"
+   ]
+  },
+  {
+   "change": "Runs stopped or never run, so no result: r3-ep1ent-a, r3-ep1mb4096-a, b1-lam-b, b2-dagger training fork, p5-lin-b, p5-lr50-a/-b, special-joker start fork (stopped at u647), 12 x 768 student (stopped at u7), GRU-gated 12 x 320 student (not started), quarter step on the 12 x 512 student (14 updates), Plasma-only and Black-only specialist checks, from-zero vs converted Yellow comparison",
+   "reason": "no measured result",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2530",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2710",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1949",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4229",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4346",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4590",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4865",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4878",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:5092",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:6994",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:6636"
+   ]
+  },
+  {
+   "change": "Collection shape changes on the general line on 2026-12-04 (8,192 x 128, then 2,048 x 512)",
+   "reason": "one scoring point each, no conclusion possible (record's own review); 8,192 x 128 was later kept",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:5013",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:5014"
+   ]
+  },
+  {
+   "change": "Throughput-only engineering (policy_length_groups 2, compile_learner, length_groups)",
+   "reason": "do not change play; policy_length_groups gave no speed-up and was removed, the others were kept",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4910",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4963"
+   ]
+  },
+  {
+   "change": "Oracle guiding (Suphx), joker-ban probe, special-joker audits, entropy 2.40 watch line",
+   "reason": "parked idea, diagnostics, or a monitoring rule that was voided; not tried changes",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:5791",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:5618",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4523"
+   ]
+  }
+ ],
+ "checks": [
+  "Main session 12-13: every number of every row was searched for within two lines of its cited record lines or in the fork_table.py output; the 7 rows not matched by the script were read by hand and match (Chinese number forms such as 419 万 and 1,678 万 steps, and a heading two lines above the cited line).",
+  "12-13: row 38 (c5-blind) relabelled; it reads the draw order and the next blind."
+ ]
+}

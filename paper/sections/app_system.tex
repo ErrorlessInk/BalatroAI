@@ -1,0 +1,322 @@
+\section{Setting and system in detail}
+\label{app:system}
+
+This appendix gives the full account of Section~\ref{sec:system}.
+
+\subsection{The game at gold stake}
+\label{app:setting}
+
+\paragraph{The game.}
+Balatro is a single-player deck-building game played with poker hands. A run has eight antes of
+three blinds each. A blind sets a score that must be reached with a limited number of hands and
+discards, drawn from the player's own deck. A played hand of up to five cards scores its chips
+times its multiplier, both set by the poker hand it forms and by the cards in it. Jokers, of which
+five can normally be held, change the scoring and are the main way a run grows stronger. After a
+blind, a shop sells jokers, consumable cards, vouchers and booster packs for the money the blinds
+pay, and a blind other than the boss can be skipped for a tag. The third blind of each ante is a
+boss with a rule of its own. The run is lost at the first blind whose score is not reached and
+won when the boss of ante 8 is beaten.
+
+\paragraph{Gold stake.}
+The game has eight stakes, each adding a handicap to those below it. At gold, the highest, the
+small blind pays no money, the required scores grow faster from ante to ante, the player has one
+discard fewer, and jokers in the shop can carry one of three handicaps: they cannot be sold, they
+stop working after some rounds, or they charge rent every round. Fifteen decks change the starting
+conditions. In the lineage of the final model every training game drew its deck from the fifteen
+with equal probability, and every score uses 600 games of each deck; the profile is fully unlocked,
+so that every joker, consumable and voucher of the game can appear.
+
+\paragraph{What the player sees and decides.}
+The player sees the hand, the jokers and consumables held, which cards remain in the deck but not
+their order, the offer of the current shop, and the requirements and the boss of the current ante.
+Hidden are the order of the draw pile, the contents of later shops and packs, the outcomes of
+chance effects that have not happened yet, and the cards that some bosses deal face down. The
+agent takes every decision of a run: which cards to play or discard, what to buy, sell and use,
+whether to reroll the shop, what to take from a pack, and whether to skip a blind. One thing a
+person does by hand is left to the engine. The order of the jokers changes the score, and the
+engine arranges them from the same public information. The one exception is the Ceremonial
+Dagger, a joker that destroys its neighbour: at blind selection the policy may choose to feed it
+a joker, and otherwise the engine places it where it destroys nothing.
+
+\paragraph{The setting in numbers.}
+On the 9{,}000 validation games the final model takes 184 decisions per game on average and at
+most 516, and a won game takes 318. It wins 22.5\% of the games, between 7.3\% and 35.2\%
+depending on the deck (Section~\ref{sec:results}). Games are lost at every stage: about 7\% of
+all games end in the first ante and about 8\% in the last. The games from which the model learns
+are won less often than the games on which it is scored, because actions are sampled in training:
+over the last 128 updates before the line was stopped, which run 31 updates past the final model,
+16.4\% of 864{,}078 training games were won. Earlier, a win was a rare
+event. Control forks of the first of the two networks of Section~\ref{sec:system}, scored on
+2{,}400 games, won 0.6\% of them at update 704, 2.9\% at update 1{,}088 and 11.6\% at update
+3{,}904. Through most of the training almost every game the learner played was lost, and the
+outcome that separates a good build decision from a bad one arrives many decisions later, mixed
+with the luck that Section~\ref{sec:luck} measures. The
+progress term of the reward (Section~\ref{sec:system}) exists for this reason: blinds cleared are
+observed in every game, wins in few.
+
+\subsection{The agent}
+\label{app:agent}
+
+\paragraph{Simulator and public rebuild.}
+Games run in Jackdaw~\citep{jackdaw} (version 0.3.2), an open-source reimplementation of the rules of Balatro
+1.0.1o, which we patched and extended with the code that produces observations. Every environment holds two copies
+of a game. The real copy executes the chosen action. Before each decision the engine writes out
+the player's view of the real copy, which is what a person sees on the screen, and a second game is
+rebuilt from that view alone. Everything the view does not show is filled with a guess whose seed
+is independent of the real seed: the order of the draw pile, the identities of face-down cards, and
+the random streams that will decide chance effects and the contents of later shops and packs. The
+observation, the list of candidates and every consequence feature are computed on the rebuilt
+copy. Appendix~\ref{app:boundary} describes how this is tested.
+
+\paragraph{Network.}
+The inputs are a global vector, up to 96 entity rows (cards in hand, jokers, consumables, shop
+items, pack contents and pending tags), grouped counts of the cards the deck still holds, and up to
+64 candidate actions. A candidate carries its action type, pointers to the entities it acts on
+(for a play, up to five hand cards) and its consequence features. A pre-norm transformer with six
+layers, width 256 and four heads encodes the state once. Each candidate is then scored from the
+encoded entities it points to, its own features and the global context. Besides the candidate
+scores the network outputs a value and a win probability; the latter is trained on the final
+outcomes of completed games. The network has 4.1 million parameters. In the final model the policy,
+the value and the win probability all read public inputs only.
+
+\paragraph{Consequence features.}
+Three groups of numbers are computed by the engine for the candidates of a decision.
+\begin{itemize}
+\item \emph{Plays.} In the configuration of the final model the enumerated plays are first ranked
+by an estimate of their score that takes the jokers into account, built from a few probe plays that
+are scored exactly. The 48 best by this estimate, the best play of each poker hand and of each
+number of cards, and the probes are then scored on the rebuilt copy, and the other plays keep the
+estimate. In the from-scratch ablation below, every enumerated play was scored. Chance effects are
+not rolled. The engine reports two scores, one in which no chance effect triggers and one in which
+every chance effect triggers, so that the outcome of the real roll enters nothing.
+\item \emph{Build decisions} (buying, selling, using a consumable, redeeming a voucher, choosing
+from a pack, skipping a blind). The action is applied to a clone of the rebuilt copy, default moves
+lead to the next hand, and hands are sampled from the cards publicly known to remain. For each
+sampled hand the engine finds the best-scoring play. The feature is the change in the logarithm of
+that score caused by the action, together with the fraction of the blind's requirement the score
+covers. The candidates of one decision share the sampled hands, so their differences are paired.
+\item \emph{Money.} For a play, what it earns at scoring; for a build decision, how the action
+changes the income of the next round (interest, end-of-round payouts, rent).
+\end{itemize}
+The first group belongs to the adopted design. The second and third groups apply the idea to the
+decisions
+of the shop. Previews of shop items computed on hands sampled from the publicly known cards also
+exist in the open-source agent AnteZero~\citep{antezero}, and features of this kind go back to
+Suphx~\citep{li2020suphx} and PerfectDou~\citep{yang2022perfectdou}
+(Section~\ref{sec:related}). The build and money features look one hand or one round ahead and
+are not an estimate of the chance of winning.
+
+\paragraph{Training.}
+The policy is trained with proximal policy optimisation~\citep{schulman2017ppo} and generalised
+advantage estimation~\citep{schulman2016gae}, without discounting ($\gamma = 1$, $\lambda = 0.98$),
+with clip ratio 0.2 and one pass over each batch. The reward is $+1$ for a won game and $-1$ for
+a lost one, paid at the last step, plus two shaping terms. The first pays for progress: when the
+number of blinds cleared rises from $a$ to $b$, of 24 in a full game, the reward is
+$0.5\,((b/24)^2 - (a/24)^2)$, so that later blinds pay more and a won game collects 0.5 in all.
+The second is a potential-based term~\citep{ng1999shaping}. Its potential is at most 0.195 and
+grows with the number of blinds beaten and with the share of the current blind's requirement
+already scored; it is paid as it rises and taken back at the end, so that it sums to zero over a
+game. The teacher's progress term had the same weight of 0.5. It was linear in the teacher's
+first 64 updates and again for 518 updates late in its training (Appendix~\ref{app:lineage}). In
+the lineage of the final model all training games were played at gold stake, each on a deck drawn
+from the fifteen with equal probability.
+
+\paragraph{Two networks.}
+The final model was not trained in one uninterrupted run. A first network, the teacher, was
+trained from random weights for 6{,}336 updates and 1.73 billion decisions. Inputs were added to
+it along the way (Appendix~\ref{sec:widening}) and its learning rate was halved twice. Between
+updates 1{,}298 and 2{,}372 of the teacher, with a pause of 27 updates, the value estimates used
+for its advantages came from a critic or an additional value head that also read hidden
+information: the next 32 cards of the draw pile and, for part of the time, the true result of the
+next blind. These parts were removed again (Section~\ref{sec:negative}), and the policy never
+read them. A second network of the same architecture, the student, was then initialised at random
+and trained by PPO with an added loss that pulls its outputs towards those of the frozen teacher.
+The weight of this loss fell to zero by update 362 of the student, and from there the student was
+trained by PPO alone. The final model is the student after 3{,}496 updates and 1.95 billion
+decisions of its own. It inherits no weights from the teacher, and nothing in its own training
+read hidden information, though the teacher towards which it was pulled for its first 362 updates
+had been trained in part with such a value. Section~\ref{sec:learning} reports what the interventions on this
+path did, Appendix~\ref{app:lineage} lists every segment of both networks with its recipe
+(Table~\ref{tab:segments}), and Table~\ref{tab:hyperparameters} gives the training settings of the
+final model. The clean from-scratch
+comparison with and without the consequence computation is a separate experiment
+(Appendix~\ref{app:ablation}).
+
+\input{data/hyperparameters}
+
+\subsection{Information boundary}
+\label{app:boundary}
+
+The claim is that every input of the policy is a function of the player's view. Because the
+consequence features are produced by a simulator that also holds the real game, the claim is worth
+testing directly. The tests alter what is hidden in the real game and require the observation to
+stay identical bit for bit, as the re-sampling test of
+OpenSpiel~\citep{lanctot2019openspiel} and the tests of the two open-source Balatro
+agents~\citep{antezero,forkei} do.
+
+\emph{Hidden randomness.} Scripted games are played to a decision. Then everything not yet revealed
+in the real copy is replaced: the draw pile is reversed, and the random generator that decides
+lucky effects, random payouts, the contents of the next shop and packs and the results of rerolls
+is exchanged for another. The observation is produced again and compared. The lines include jokers
+whose effects depend on chance (among them Business Card, Reserved Parking, Bloodstone, Misprint
+and Space Joker), white and gold stake, and six decks. In the long version of the test all 684
+frames were identical.
+
+\emph{Random consumables.} The same test with sixteen consumables whose effect is random (for
+example The Wheel of Fortune, Judgement and Ankh) inserted into the lines, so that frames offering
+to use such a card carry its consequence features: 1{,}014 frames, all identical.
+
+\emph{Face-down cards.} Under four boss blinds that deal cards face down, every face-down card in
+the real hand was exchanged for a different card from the deck, keeping the world a possible one.
+After checking that the screen is unchanged, the observation was compared for 91 such cards with
+jokers in play that read the hand (among them Baron and Blackboard): identical in every case.
+
+\emph{Do the tests detect a leak?} Each test was run against a leak planted on purpose. Reading the
+observation from the real copy fails the face-down test in its first game. Letting the build
+features use the hand that the real draw pile deals next fails the first test at its fifth
+decision. Handing the real random generator to the rebuilt copy fails the consumable test at step
+26; the first test did not detect this leak, which is why the second was added.
+
+In addition, the engine's player-view code was read field by field against the game's screens, and
+no field was found that a player cannot see. Two limits remain. The scripted lines are mostly early
+and middle game. And the simulator is a reimplementation: its unit tests do not establish that it
+agrees with the commercial game step for step, so the results in this paper are results in the
+simulator. The search of Section~\ref{sec:search} observes the same boundary: its imagined worlds
+are rebuilt from the player's view.
+
+\subsection{Adding inputs during training}
+\label{sec:widening}
+\label{app:surgery}
+
+New inputs were added to a network several times without restarting training, in the manner of the
+surgery of OpenAI Five~\citep{berner2019dota}; the change is a function-preserving transformation
+in the sense of Net2Net~\citep{chen2016net2net}. The new columns of an input layer start with zero
+weights, and a new module is attached through a projection that starts at zero, so the network
+computes exactly what it computed before the change. Eleven changes were made to the teacher
+without restarting its training: inputs and heads added in this way, parts taken out again, and
+two changes of the reward. Table~\ref{tab:surgery} lists them with the check made at each. Six
+of them were checked on 2{,}560 real game states, five on the training line itself and one on a
+copy on which the same change had been made first; the others were checked by tests of the
+changed part. Nine of the eleven changes left the policy, value and win-probability outputs as
+they were. Two removals changed the value and nothing else. At update 1{,}686 one input was taken
+from a value head that had been trained for six updates; the size of that change was not
+measured. At update 2{,}372 the head itself was removed, and the value moved by 0.0085 on average
+and by at most 0.020. The student carries none of these changes, since
+it was built with the final inputs from its first update.
+
+The four money columns are the documented case. They were first added in forks of the teacher's
+training at update 224, where they widened the candidate table from 48 to 52 columns, and entered
+the teacher itself at update 607. On 2{,}560 states that carried money values, the outputs
+before and after the change were identical. In a trial of two updates the largest weight on a new
+column reached 0.019, against 0.92 on the old columns. Two forks with the new columns were then
+compared with two control forks that shared their seeds, each trained for 64 more updates and
+scored as a four-snapshot average on 2{,}400 games. The difference in blinds cleared was $+0.10$
+(95\% interval $-0.07$ to $+0.27$) for the first seed and $+0.15$ ($-0.02$ to $+0.33$) for the
+second, and $+0.13$ ($+0.01$ to $+0.25$) with the two seeds pooled on the same 2{,}400 games, each
+game counted once per seed. Wins were too rare at that
+stage to compare (7 for the forks with the new columns, 6 for their controls). The controls ran on an older build of the engine that differed by
+a few unrelated fixes; in comparisons with frozen weights these fixes had no measurable effect.
+
+Zero-initialised widening thus makes the change itself free: no score is lost at the moment an
+input is added. It does not make the input useful at once: the measured benefit after 64 updates
+was at the edge of what two seeds on 2{,}400 games resolve, and Section~\ref{sec:learning} shows that the
+policy came to rely on the new columns over thousands of updates.
+
+Table~\ref{tab:surgery} lists the changes that were made to the teacher's network during its
+training, with the way each kept the outputs of the network and the check made at the time.
+Updates are those of the teacher.
+
+\begin{table}[p]
+\centering
+\footnotesize
+\input{data/surgery}
+\caption{Changes made to the teacher's network without restarting its training. Dates are in
+2026 and times in UTC.}
+\label{tab:surgery}
+\end{table}
+
+\subsection{From-scratch ablation of the consequence computation}
+\label{app:ablation}
+
+The history of the final model cannot show what the consequence computation contributes,
+because it was present throughout. We therefore trained the network from random weights with
+and without it. Both arms use one recipe: gold stake, the fifteen decks, 2{,}048 games of 128
+steps in each update, a learning rate of $3 \times 10^{-4}$, and 128 updates, which is 33.6
+million decisions. The arm \emph{full} computes the three groups described above. In the arm
+\emph{no-consequences} the engine scores no play and samples no hand, so that none of the three
+groups reaches the network, and the candidates keep their other features. The same switch
+changes which plays are offered. When more plays can be formed than the list of candidates
+holds, the plays are ranked before the list is filled, in the full arm by their computed score
+and in the arm without consequences by an estimate that ignores the jokers. (The full arm of
+the ablation scored every enumerated play, without the ranking by a joker-aware estimate that the
+final configuration uses.) The ablation therefore measures
+the consequence computation as a whole: the features, and the choice of candidates that rests
+on the same scores. Each arm was run with three seeds. The weights of the last four snapshots of a run, eight updates apart, are averaged,
+and the average plays 2{,}400 fixed validation games greedily, 160 on each deck and the same
+games for every run. The measure is the number of blinds cleared, because after so little
+training almost no game is won (one of 14{,}400).
+
+The rule was fixed before the runs. For each seed the difference between the arms is paired by
+game and given a 95\% bootstrap interval. The consequence computation counts as useful only if
+all three
+intervals are above zero and the $t$ interval of the mean of the three differences, with two
+degrees of freedom, is above zero as well. Because an update is cheaper without the computation,
+a second comparison gives the arm without it at least the same time: its score is taken at the first
+scored point at or after the update it reaches in the time of 128 updates of the full arm, and
+judged by the same rule.
+
+Table~\ref{tab:ablation} gives the result. After 128 updates the full arm cleared
+0.99, 1.61 and 1.13 more blinds than the arm without consequences, each with an interval
+above zero, and the mean of 1.24 blinds has a $t$ interval of 0.44 to 2.04. The full arm was
+ahead at every scored point of every seed, by 1.3 to 2.1 blinds after 32 updates and by 0.8 to
+1.4 after 128, on 600 games for each point. The computation costs time. An update took 19.2
+seconds in the full arm and 17.1 seconds without it, measured on eight updates of each arm with
+nothing else running, a ratio of 1.12. In the time of 128 full updates the arm without
+consequences
+completes 143, and its next scored point is update 160, which gives it 32 further updates and
+so favours it. At that point it was still 0.93, 1.17 and 0.85 blinds behind the full
+arm at update 128, each with an interval above zero, and the mean of 0.98 has a $t$ interval
+of 0.57 to 1.39. By both rules the consequence computation helped a network that starts
+from random weights.
+
+The arm without consequences was then carried on to 256 updates, twice the training of the
+full arm. No rule was fixed for this comparison, and we give it as a description. Against the
+full arm at update 128, the arm without consequences was 0.86, 0.63 and 0.44 blinds behind at
+updates 192, 224 and 256, on the average of the three seeds. At update 256 each seed was still
+behind, by 0.31, 0.66 and 0.34 blinds, each with an interval above zero, but the $t$ interval
+of the mean reaches zero ($-0.04$ to $+0.91$). The gap narrows with further training, and
+twice the updates did not close it in any of the three seeds.
+
+\begin{table}[t]
+\centering
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Equal updates (128)} & \multicolumn{2}{c}{At least equal time} \\
+Seed & Full & Without & Difference & Without, update 160 & Difference \\
+\midrule
+91002 & 10.44 & 9.45 & $+0.99$ ($+0.83$, $+1.15$) & 9.51 & $+0.93$ ($+0.77$, $+1.09$) \\
+91003 & 11.05 & 9.45 & $+1.61$ ($+1.45$, $+1.76$) & 9.89 & $+1.17$ ($+1.00$, $+1.33$) \\
+91004 & 10.65 & 9.52 & $+1.13$ ($+0.96$, $+1.29$) & 9.80 & $+0.85$ ($+0.68$, $+1.02$) \\
+\midrule
+\multicolumn{3}{l}{Mean of the differences} & $+1.24$ ($+0.44$, $+2.04$) & & $+0.98$ ($+0.57$, $+1.39$) \\
+\bottomrule
+\end{tabular}}
+\caption{From-scratch ablation of the consequence computation: blinds cleared on 2{,}400 fixed
+validation games by the average of the last four snapshots, three seeds for each arm. The
+differences are full minus without, paired by game; a seed's interval is a 95\% bootstrap
+interval, and the interval of the mean is a $t$ interval over the three seeds. The comparison at
+at least equal time takes the arm without consequences at update 160, where it reaches update 143
+in the time of 128 full updates, and the full arm at update 128.}
+\label{tab:ablation}
+\end{table}
+
+Three things limit this result. It covers the first 34 million decisions of training, against
+1.95 billion for the final model, and says nothing about what the computation contributes late
+in training.
+It removes the three groups together with the ranking of the offered plays and does not
+separate them; an arm that keeps the ranking and blanks the features was not run. And the two arms were run on a
+cloud machine beside other runs of the same experiment, which changes their speed and not their
+result; the time ratio comes from the separate measurement. An earlier pair of runs with one
+seed, on an older version of the engine, gave a difference of 1.90 blinds (1.73 to 2.08) and is
+not pooled with these.

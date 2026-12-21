@@ -1,0 +1,1187 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>BalatroAI 训练面板</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0d1017; --sidebar: #10141e; --surface: #151a25; --raised: #191f2d; --edge: #272f41;
+  --text: #f1f3fa; --soft: #b3bfd4; --muted: #8693ac; --accent: #b2a0ff; --accent-bg: #292144;
+  --green: #62d8ae; --green-bg: #16312c; --blue: #76b6fa; --amber: #f0c072; --red: #f18d9b;
+  --shadow: 0 16px 40px #06091030;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f5fa; --sidebar: #fafaff; --surface: #fff; --raised: #f4f5fb; --edge: #dce1ec;
+  --text: #20263b; --soft: #495571; --muted: #65708a; --accent: #684bc8; --accent-bg: #eee9ff;
+  --green: #167352; --green-bg: #e4f6ee; --blue: #2266ac; --amber: #88590c; --red: #b63a52;
+  --shadow: 0 16px 40px #6f729414;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 14px/1.5 system-ui, "Microsoft YaHei UI", "PingFang SC", sans-serif;
+}
+button, select { font: inherit; color: inherit; }
+button, select {
+  border: 1px solid var(--edge); border-radius: 9px; background: var(--surface); padding: 8px 12px;
+}
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { cursor: default; opacity: .48; }
+button:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+a { color: inherit; text-decoration: none; }
+[hidden] { display: none !important; }
+.frame { display: grid; grid-template-columns: 218px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column;
+  border-right: 1px solid var(--edge); background: var(--sidebar); padding: 28px 17px 20px;
+}
+.brand { display: flex; align-items: center; gap: 12px; padding: 0 9px 32px; }
+.mark {
+  display: grid; place-items: center; flex: 0 0 38px; height: 38px; border-radius: 11px;
+  background: var(--accent-bg); color: var(--accent); font-size: 26px; line-height: 1;
+}
+.brand-name { display: block; font-weight: 740; font-size: 17px; letter-spacing: .01em; }
+.brand small, .side-status small { color: var(--muted); }
+.nav-label { display: block; padding: 0 11px 8px; color: var(--muted); font-size: 11px; letter-spacing: .12em; }
+nav { display: grid; gap: 4px; }
+nav a {
+  display: flex; align-items: center; gap: 11px; padding: 9px 11px; color: var(--soft);
+  border-radius: 9px; min-height: 40px;
+}
+nav a:hover, nav a[aria-current="location"] { background: var(--accent-bg); color: var(--accent); }
+.nav-icon { width: 16px; text-align: center; font-size: 15px; }
+.side-status { margin-top: auto; padding: 14px 9px 0; border-top: 1px solid var(--edge); }
+.side-state { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.dot { height: 7px; width: 7px; border-radius: 50%; background: var(--muted); flex: 0 0 7px; }
+[data-signal="live"] .dot { background: var(--green); box-shadow: 0 0 0 4px var(--green-bg); }
+[data-signal="stale"] .dot { background: var(--amber); }
+[data-signal="error"] .dot { background: var(--red); }
+main { min-width: 0; width: min(100%, 1600px); margin: 0 auto; padding: 30px 35px 48px; }
+section { scroll-margin-top: 18px; }
+.top, .section-head, .panel-head, .action-strip { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.top { align-items: flex-start; margin-bottom: 25px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(27px, 4vw, 40px); line-height: 1.19; font-weight: 770; letter-spacing: -.035em; }
+.subtitle { color: var(--muted); margin-top: 7px; }
+.run-controls { display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.run-picker { display: flex; flex-direction: column; gap: 4px; min-width: 176px; }
+.run-picker label { color: var(--muted); font-size: 11px; }
+select { min-height: 39px; max-width: min(270px, 66vw); }
+.icon-button { min-height: 39px; padding: 8px 10px; }
+.status-panel {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  padding: 13px 16px; margin-bottom: 15px; background: var(--surface); border: 1px solid var(--edge); border-radius: 13px;
+}
+.status-main { display: flex; align-items: center; gap: 12px; min-width: 0; flex-wrap: wrap; }
+.status-badge {
+  display: inline-flex; align-items: center; gap: 8px; border-radius: 20px; padding: 4px 11px;
+  font-weight: 650; color: var(--soft); background: var(--raised); white-space: nowrap;
+}
+.status-badge[data-signal="live"] { color: var(--green); background: var(--green-bg); }
+.status-badge[data-signal="stale"] { color: var(--amber); }
+.status-badge[data-signal="error"] { color: var(--red); }
+#heartbeatDetail { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.commands { display: flex; gap: 7px; flex-wrap: wrap; }
+.stop { color: var(--red); }
+.banner {
+  margin: 0 0 15px; padding: 9px 13px; background: var(--raised); border: 1px solid var(--edge);
+  border-radius: 9px; color: var(--soft); overflow-wrap: anywhere;
+}
+.banner[data-tone="error"] { color: var(--red); }
+.metrics-grid, .chart-grid, .detail-grid { display: grid; gap: 13px; }
+.metrics-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.card {
+  min-width: 0; border: 1px solid var(--edge); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow);
+}
+.model-strip { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 24px; padding: 11px 15px; margin-bottom: 13px; }
+.model-strip span, .reach-line { color: var(--muted); font-size: 12px; }
+.model-strip strong, .reach-line strong { color: var(--text); overflow-wrap: anywhere; }
+.reach-line { display: flex; flex-wrap: wrap; gap: 5px 18px; margin: 12px 0 0; }
+.metric { padding: 15px 16px 14px; }
+.metric-name { color: var(--soft); font-weight: 620; }
+.metric-value { margin: 6px 0 3px; font-size: clamp(21px, 3vw, 29px); letter-spacing: -.035em; font-variant-numeric: tabular-nums; font-weight: 745; }
+.metric-info { color: var(--muted); min-height: 18px; font-size: 11px; overflow-wrap: anywhere; }
+.metric-accent .metric-value { color: var(--accent); }
+.section-head { margin: 27px 0 12px; }
+.section-head h2 { font-size: 19px; font-weight: 730; }
+.section-head span { color: var(--muted); font-size: 12px; text-align: right; }
+.chart-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.chart-panel { padding: 15px; }
+.chart-panel.wide { grid-column: 1 / -1; }
+.chart-panel.wide .chart { height: 230px; }
+.machine { margin-top: 13px; }
+.machine td:last-child { font-variant-numeric: tabular-nums; }
+.panel-head { align-items: baseline; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.panel-head h3 { font-size: 14px; font-weight: 720; }
+.chart-note { color: var(--muted); font-size: 11px; }
+.chart { display: block; width: 100%; height: 158px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 13px; margin-top: 6px; min-height: 21px; color: var(--soft); font-size: 11px; }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.swatch { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.progress-shelf { padding: 14px 15px; margin-bottom: 13px; }
+.stakes-strip { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+.stake-chip { border: 1px solid var(--edge); border-radius: 9px; padding: 7px 8px; color: var(--muted); min-width: 0; }
+.stake-chip[data-current="true"] { color: var(--accent); background: var(--accent-bg); border-color: var(--accent); }
+.stake-chip[data-seen="true"] { color: var(--text); }
+.stake-chip strong { font-size: 12px; display: block; white-space: nowrap; }
+.stake-chip small { display: block; margin-top: 2px; color: inherit; font-size: 10px; white-space: nowrap; }
+.detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.table-card { padding: 14px 15px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12px; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 6px; border-bottom: 1px solid var(--edge); white-space: nowrap; }
+th { color: var(--soft); font-weight: 610; }
+td { color: var(--muted); }
+td:first-child { color: var(--text); }
+tr:last-child td { border-bottom: 0; }
+.matrix { margin-top: 13px; }
+.matrix td[data-covered="true"] { color: var(--accent); background: var(--accent-bg); }
+.matrix td[data-incomplete="true"], .metric-info[data-incomplete="true"] { color: var(--amber); }
+.matrix td small { display: block; color: var(--muted); font-size: 10px; }
+#evalMatrix { text-align: center; }
+#evalMatrix th:first-child, #evalMatrix td:first-child { text-align: left; }
+.small-picker { min-height: 28px; padding: 3px 7px; font-size: 11px; }
+details { margin-top: 13px; }
+summary { cursor: pointer; font-weight: 650; }
+details .table-wrap { margin-top: 8px; }
+.ante-histogram { display: flex; align-items: flex-end; gap: 5px; margin-top: 12px; }
+.ante-bucket { flex: 1; min-width: 0; text-align: center; color: var(--muted); font-size: 10px; }
+.ante-bar { height: 27px; display: flex; align-items: flex-end; background: var(--raised); border-radius: 4px; overflow: hidden; }
+.ante-fill { width: 100%; background: var(--accent); }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; margin: 2px 0 0; }
+.fact { display: flex; justify-content: space-between; gap: 10px; min-width: 0; padding: 7px 0; border-bottom: 1px solid var(--edge); }
+.fact dt { color: var(--muted); }
+.fact dd { margin: 0; text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.trace-controls { display: flex; gap: 4px; flex-wrap: wrap; }
+.trace-controls button { font-size: 12px; padding: 4px 8px; background: var(--raised); }
+.trace-controls button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+pre {
+  margin: 8px 0 0; min-height: 134px; max-height: 320px; overflow: auto; padding: 11px;
+  background: var(--raised); border: 1px solid var(--edge); border-radius: 9px;
+  color: var(--soft); white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.58 ui-monospace, Consolas, monospace;
+}
+dialog { max-width: min(420px, 90vw); border: 1px solid var(--edge); border-radius: 14px; color: var(--text); background: var(--surface); padding: 20px; }
+dialog::backdrop { background: #090b138f; }
+dialog p { color: var(--soft); margin: 8px 0 14px; }
+dialog form { display: flex; justify-content: flex-end; gap: 7px; }
+@media (max-width: 1050px) {
+  .frame { grid-template-columns: 174px minmax(0, 1fr); }
+  .sidebar { padding-inline: 11px; }
+  main { padding-inline: 21px; }
+  .stakes-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 765px) {
+  .frame { display: block; }
+  .sidebar { position: static; height: auto; padding: 12px 16px; border: 0; border-bottom: 1px solid var(--edge); }
+  .brand { padding: 0 0 9px; }
+  .brand small, .nav-label, .side-status { display: none; }
+  nav { display: flex; flex-wrap: wrap; gap: 2px; }
+  nav a { min-height: 33px; padding: 5px 7px; gap: 5px; }
+  main { padding: 20px 14px 30px; }
+  .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .top { flex-wrap: wrap; }
+  .run-controls { justify-content: flex-start; }
+}
+@media (max-width: 510px) {
+  .chart-grid, .detail-grid { grid-template-columns: minmax(0, 1fr); }
+  .chart { height: 142px; }
+  .status-panel { padding: 10px; }
+  .facts { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="frame">
+  <aside class="sidebar">
+    <a class="brand" href="#overview">
+      <span class="mark" aria-hidden="true">♠</span>
+      <span><span class="brand-name">BalatroAI</span><small>本地训练面板</small></span>
+    </a>
+    <span class="nav-label">训练监控</span>
+    <nav aria-label="页面导航">
+      <a href="#overview" aria-current="location"><span class="nav-icon" aria-hidden="true">◈</span> 概览</a>
+      <a href="#learning"><span class="nav-icon" aria-hidden="true">⌁</span> 学习曲线</a>
+      <a href="#curriculum"><span class="nav-icon" aria-hidden="true">▤</span> 底注与评估</a>
+      <a href="#diagnostics"><span class="nav-icon" aria-hidden="true">◎</span> 运行诊断</a>
+    </nav>
+    <div class="side-status">
+      <div class="side-state" id="sideSignal"><span class="dot"></span><strong id="sideState">等待连接</strong></div>
+      <small id="sideRun">本机运行</small>
+    </div>
+  </aside>
+  <main>
+    <section id="overview" aria-labelledby="overviewTitle">
+      <header class="top">
+        <div><h1 id="overviewTitle">训练概览</h1><p class="subtitle">监控策略学习、吞吐与 Ante 8 通关表现</p></div>
+        <div class="run-controls">
+          <div class="run-picker"><label for="runSelect">训练任务</label><select id="runSelect" disabled><option>等待训练任务</option></select></div>
+          <button id="themeButton" class="icon-button" type="button" aria-label="切换浅色主题">浅色</button>
+        </div>
+      </header>
+      <div class="status-panel">
+        <div class="status-main">
+          <span id="statusBadge" role="status" class="status-badge"><span class="dot"></span><span id="stateLabel">等待连接</span></span>
+          <span id="heartbeatDetail">正在读取训练目录</span>
+        </div>
+        <div class="commands" aria-label="训练控制">
+          <button id="pauseButton" type="button" disabled>暂停</button>
+          <button id="resumeButton" type="button" disabled>继续</button>
+          <button id="stopButton" class="stop" type="button" disabled>保存并停止</button>
+        </div>
+      </div>
+      <p class="banner" id="notice" role="status" hidden></p>
+      <div class="card model-strip" aria-label="模型配置">
+        <span>策略模型 <strong id="modelName">—</strong></span>
+        <span>网络规模 <strong id="modelSize">—</strong></span>
+        <span>参数量 <strong id="parameterCount">—</strong></span>
+      </div>
+      <div class="metrics-grid">
+        <article class="metric card metric-accent"><p class="metric-name">已执行决策</p><p id="stepsValue" class="metric-value">—</p><p id="stepsNote" class="metric-info">累计</p></article>
+        <article class="metric card"><p class="metric-name">策略采集吞吐</p><p id="speedValue" class="metric-value">—</p><p id="speedNote" class="metric-info">决策/秒</p></article>
+        <article class="metric card"><p class="metric-name">训练采样 · 完成局通关率</p><p id="trainValue" class="metric-value">—</p><p id="trainNote" class="metric-info">已结束的训练对局</p></article>
+        <article class="metric card"><p class="metric-name">独立评估 · 完成局通关率</p><p id="evalValue" class="metric-value">—</p><p id="evalNote" class="metric-info">独立种子评估</p></article>
+      </div>
+      <article id="machineCard" class="card table-card machine" hidden>
+        <div class="panel-head"><h3>远程机器占用</h3><span id="machineCaption" class="chart-note"></span></div>
+        <div class="table-wrap"><table><thead><tr><th>项目</th><th>当前</th><th>总量</th><th>占用</th></tr></thead><tbody id="machineTable"></tbody></table></div>
+      </article>
+    </section>
+    <section id="learning" aria-labelledby="learningTitle">
+      <div class="section-head"><h2 id="learningTitle">学习曲线</h2><span id="historyCaption">等待首个 PPO 更新</span></div>
+      <div id="chartGrid" class="chart-grid"></div>
+    </section>
+    <section id="curriculum" aria-labelledby="curriculumTitle">
+      <div class="section-head"><h2 id="curriculumTitle">底注与评估</h2><span id="curriculumCaption">等待课程配置</span></div>
+      <div class="card progress-shelf">
+        <div id="stakeStrip" class="stakes-strip"></div>
+        <p class="reach-line"><span>已完成训练局的历史最高 Ante <strong id="maxAnte">—</strong></span>
+          <span>累计后期决策 <strong id="lateSamples">—</strong></span></p>
+      </div>
+      <div class="detail-grid">
+        <article class="card table-card">
+          <div class="panel-head"><h3>训练样本</h3><span class="chart-note">按底注累计</span></div>
+          <div class="table-wrap"><table><thead><tr><th>底注</th><th>对局</th><th>胜场</th><th>通关率</th><th>平均 Ante</th><th>最高</th></tr></thead><tbody id="trainTable"></tbody></table></div>
+        </article>
+        <article class="card table-card">
+          <div class="panel-head"><h3>独立评估</h3><span id="evalCaption" class="chart-note">尚无样本</span>
+            <select id="evalSplit" class="small-picker" aria-label="评估数据集" hidden></select>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>底注</th><th>尝试</th><th>完成</th><th>删失</th><th>胜场</th><th>完成局通关率</th><th>完成局 95% 区间</th><th>质量状态</th><th>更新轮</th></tr></thead><tbody id="evalTable"></tbody></table></div>
+        </article>
+      </div>
+      <article id="matrixCard" class="card table-card matrix" hidden>
+        <div class="panel-head"><h3>牌组评估矩阵</h3><span class="chart-note">各单元格显示最近一次评估</span></div>
+        <div class="table-wrap"><table id="evalMatrix"></table></div>
+      </article>
+      <details id="trainDeckDetails" class="card table-card" hidden>
+        <summary id="trainDeckCaption">训练牌组覆盖</summary>
+        <div class="table-wrap"><table><thead><tr><th>牌组</th><th>对局</th><th>胜场</th><th>通关率</th><th>平均终局 Ante</th><th>历史最高 Ante</th></tr></thead><tbody id="trainDeckTable"></tbody></table></div>
+      </details>
+      <details id="sampleCoverageDetails" class="card table-card" hidden>
+        <summary id="sampleCoverageCaption">实际入训决策覆盖</summary>
+        <p class="chart-note">累计有效样本；每列对应底注。采样覆盖与通关评估分开记录。</p>
+        <div class="table-wrap"><table id="sampleCoverageTable"></table></div>
+        <p id="phaseCoverage" class="chart-note"></p>
+      </details>
+    </section>
+    <section id="diagnostics" aria-labelledby="diagnosticsTitle">
+      <div class="section-head"><h2 id="diagnosticsTitle">运行诊断</h2><span id="hardwareCaption"></span></div>
+      <div class="detail-grid">
+        <article class="card table-card">
+          <div class="panel-head"><h3>设备、计数与耗时</h3><span class="chart-note">每轮耗时 · 累计计数</span></div>
+          <dl class="facts" id="facts"></dl>
+          <div id="anteHistogram" class="ante-histogram" aria-label="已完成训练对局的终局 Ante 分布" hidden></div>
+        </article>
+        <article class="card table-card">
+          <div class="panel-head"><h3>最近公开对局</h3><span id="traceCaption" class="chart-note"></span></div>
+          <div class="trace-controls" id="traceButtons" aria-label="公开对局视图">
+            <button type="button" data-view="summary" aria-pressed="true">局面</button>
+            <button type="button" data-view="action" aria-pressed="false">动作与候选</button>
+            <button type="button" data-view="episode" aria-pressed="false">最近结束</button>
+          </div>
+          <pre id="trace">等待公开对局快照。</pre>
+        </article>
+      </div>
+      <article class="card table-card matrix">
+        <div class="panel-head"><h3>动作与奖励</h3><span class="chart-note">最近一次 PPO 采集</span></div>
+        <dl class="facts" id="intervalFacts"></dl>
+      </article>
+    </section>
+  </main>
+</div>
+<dialog id="stopDialog" aria-labelledby="stopTitle">
+  <h3 id="stopTitle">保存检查点并停止训练</h3>
+  <p>训练进程会在安全点保存检查点，再退出当前任务。</p>
+  <form method="dialog"><button value="cancel">取消</button><button value="stop" class="stop">保存并停止</button></form>
+</dialog>
+<script>
+"use strict";
+
+const el = id => document.getElementById(id);
+const int = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 0 });
+const decimal = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 2 });
+const tiny = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 4 });
+const percent = new Intl.NumberFormat("zh-CN", { style: "percent", maximumFractionDigits: 1 });
+const missing = "—";
+const asNumber = value => typeof value === "number" && Number.isFinite(value) ? value : null;
+const fmt = (value, formatter = int) => asNumber(value) === null ? missing : formatter.format(value);
+const asArray = value => Array.isArray(value) ? value : [];
+const setText = (id, text) => { if (el(id).textContent !== String(text)) el(id).textContent = text; };
+const stakeNames = ["白注", "红注", "绿注", "黑注", "蓝注", "紫注", "橙注", "金注"];
+const deckNames = {
+  b_red: "红色", b_blue: "蓝色", b_yellow: "黄色", b_green: "绿色", b_black: "黑色",
+  b_magic: "魔法", b_nebula: "星云", b_ghost: "幽灵", b_abandoned: "荒废", b_checkered: "方格",
+  b_zodiac: "黄道", b_painted: "彩绘", b_anaglyph: "浮雕", b_plasma: "等离子", b_erratic: "古怪",
+};
+const actionNames = [
+  "出牌", "弃牌", "选择盲注", "跳过盲注", "结算", "刷新商店", "下一回合", "跳过补充包",
+  "购买", "出售小丑", "出售消耗牌", "使用消耗牌", "兑换优惠券", "打开补充包", "选择补充包牌",
+  "小丑左移", "小丑右移", "手牌左移", "手牌右移", "按点数排序", "按花色排序", "重抽 Boss", "购买并使用",
+];
+const phases = {
+  blind_select: "选择盲注", selecting_hand: "选择手牌", round_eval: "结算", shop: "商店",
+  pack_opening: "补充包", game_over: "对局结束",
+};
+const statusNames = {
+  starting: "启动中", running: "训练中", paused: "已暂停", stopped: "已停止", completed: "已完成", error: "训练出错",
+};
+const signalNames = { waiting: "等待数据", stale: "心跳超时", error: "读取出错", disconnected: "连接中断" };
+const scheme = window.matchMedia("(prefers-color-scheme: light)");
+let requestedRun = window.location ? new URLSearchParams(window.location.search).get("run") ?? "" : "";
+let runSelection = "";
+let runData = null;
+let traceMode = "summary";
+let evalSplit = "";
+let pending = null;
+let commandError = "";
+let connectionError = "";
+let theme = "dark";
+try { theme = localStorage.getItem("balatro-theme") ?? (scheme.matches ? "light" : "dark"); } catch {}
+document.documentElement.dataset.theme = theme;
+
+function setTheme() {
+  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  document.documentElement.dataset.theme = next;
+  setText("themeButton", next === "light" ? "深色" : "浅色");
+  el("themeButton").setAttribute("aria-label", next === "light" ? "切换深色主题" : "切换浅色主题");
+  try { localStorage.setItem("balatro-theme", next); } catch {}
+  drawCharts();
+}
+if (theme === "light") {
+  setText("themeButton", "深色");
+  el("themeButton").setAttribute("aria-label", "切换深色主题");
+}
+el("themeButton").addEventListener("click", setTheme);
+
+// A line is [name, colour, value(row, index, rows), mode]; mode "points" joins sparse values with dots.
+const plotted = [
+  { title: "通关率", unit: "训练采样（近期窗口）· 固定种子贪心评估", percent: true, wide: true, lines: [
+    ["训练采样", "--accent", (row, index, rows) => trainingRate(rows, index)],
+    ["固定种子评估", "--green", (row, index, rows) => evaluationPoints(rows).get(index) ?? null, "points"],
+  ] },
+  { title: "走多远", unit: "平均到达的 Ante：训练采样（近期窗口）· 固定种子贪心评估", wide: true, lines: [
+    ["训练采样", "--accent", row => row.train_window?.mean_ante ?? null],
+    ["固定种子评估", "--green", (row, index, rows) => evaluationPoints(rows, "ante").get(index) ?? null, "points"],
+  ] },
+  { title: "决策吞吐", unit: "决策/秒", lines: [
+    ["采集", "--accent", row => row.collection_dps], ["端到端训练", "--green", row => row.train_dps],
+    ["有效决策", "--blue", row => row.meaningful_dps],
+  ] },
+  { title: "累计决策", unit: "决策", lines: [
+    ["已执行", "--accent", row => row.steps ?? row.stats?.decisions],
+    ["有效", "--green", row => row.meaningful_steps ?? row.stats?.meaningful_decisions],
+  ] },
+  { title: "PPO 损失", unit: "损失", lines: [
+    ["策略", "--accent", row => row.ppo?.policy_loss], ["价值", "--blue", row => row.ppo?.value_loss],
+  ] },
+  { title: "策略随机性与更新幅度", unit: "独立刻度", groups: true, lines: [
+    ["熵", "--green", row => row.ppo?.entropy], ["KL", "--amber", row => row.ppo?.kl],
+  ] },
+];
+const chartViews = plotted.map(spec => {
+  const article = document.createElement("article");
+  article.className = spec.wide ? "card chart-panel wide" : "card chart-panel";
+  const head = document.createElement("div");
+  head.className = "panel-head";
+  const title = document.createElement("h3");
+  title.textContent = spec.title;
+  const note = document.createElement("span");
+  note.className = "chart-note";
+  note.textContent = spec.unit;
+  head.append(title, note);
+  const canvas = document.createElement("canvas");
+  canvas.className = "chart";
+  canvas.setAttribute("aria-label", spec.title);
+  const legend = document.createElement("div");
+  legend.className = "legend";
+  article.append(head, canvas, legend);
+  el("chartGrid").append(article);
+  const view = { spec, canvas, legend, cursor: null };
+  canvas.addEventListener("pointermove", event => {
+    view.cursor = event.clientX - canvas.getBoundingClientRect().left;
+    drawChart(view);
+  });
+  canvas.addEventListener("pointerleave", () => { view.cursor = null; drawChart(view); });
+  return view;
+});
+const resizeObserver = new ResizeObserver(() => drawCharts());
+for (const view of chartViews) resizeObserver.observe(view.canvas);
+
+function bounds(numbers) {
+  let low = Math.min(...numbers, 0);
+  let high = Math.max(...numbers);
+  if (high === low) high = low + 1;
+  return [low, high];
+}
+function formatAxis(value) {
+  if (Math.abs(value) >= 1e6) return `${decimal.format(value / 1e6)}M`;
+  if (Math.abs(value) >= 1e3) return `${decimal.format(value / 1e3)}k`;
+  return tiny.format(value);
+}
+// Training win rate behind one chart point: the mirror's own window, else the last 8 rows.
+function trainingRate(rows, index) {
+  const row = rows[index];
+  if (row.train_window) return row.train_window.win_rate;
+  const now = counts(row.train);
+  const then = counts(rows[Math.max(0, index - 8)].train);
+  if (!index || [now.episodes, now.wins, then.episodes, then.wins].includes(null)) return null;
+  const episodes = now.episodes - then.episodes;
+  const wins = now.wins - then.wins;
+  return episodes > 0 && wins >= 0 && wins <= episodes ? wins / episodes : null;
+}
+// Each evaluation of the chosen split, placed on the charted row nearest to its checkpoint.
+// kind "rate" is the win rate of finished games, "ante" the mean ante the games ended on.
+let evaluationCache = {};
+function evaluationPoints(rows, kind = "rate") {
+  const evaluations = asArray(runData?.evaluations);
+  const cache = evaluationCache[kind] ?? {};
+  if (cache.rows === rows && cache.evaluations === evaluations && cache.split === evalSplit) return cache.points;
+  const points = new Map();
+  const updates = rows.map(row => asNumber(row.update));
+  const known = updates.filter(value => value !== null);
+  for (const record of known.length ? evaluations : []) {
+    const update = asNumber(record.checkpoint_update);
+    const overall = record.overall ?? record.total ?? record;
+    const rate = kind === "ante" ? asNumber(overall?.mean_ante) : evaluationCounts(overall).rate;
+    if (evalSplit && record.split !== evalSplit) continue;
+    if (update === null || rate === null || update < Math.min(...known) - 1 || update > Math.max(...known)) continue;
+    let nearest = null;
+    updates.forEach((value, index) => {
+      if (value !== null && (nearest === null || Math.abs(value - update) < Math.abs(updates[nearest] - update))) nearest = index;
+    });
+    points.set(nearest, rate);
+  }
+  evaluationCache[kind] = { rows, evaluations, split: evalSplit, points };
+  return points;
+}
+function renderLegend(view, series, cursorIndex) {
+  const children = [];
+  for (const [index, line] of view.spec.lines.entries()) {
+    const label = document.createElement("span");
+    const swatch = document.createElement("i");
+    swatch.className = "swatch";
+    swatch.style.color = `var(${line[1]})`;
+    const shown = cursorIndex === null || line[3] === "points" ? series[index].slice(0, (cursorIndex ?? series[index].length) + 1) : null;
+    const value = shown ? shown.findLast(value => value !== null) : series[index][cursorIndex];
+    label.append(swatch, `${line[0]} ${fmt(value, view.spec.percent ? percent : tiny)}`);
+    children.push(label);
+  }
+  view.legend.replaceChildren(...children);
+}
+function drawChart(view) {
+  const { spec, canvas } = view;
+  const rows = asArray(runData?.metrics);
+  const steps = rows.map(row => asNumber(row.steps ?? row.stats?.decisions));
+  const updates = rows.map(row => asNumber(row.update));
+  const xs = steps.every(value => value !== null) ? steps : updates;
+  const series = spec.lines.map(line => rows.map((row, index) => asNumber(line[2](row, index, rows))));
+  const axis = spec.percent ? value => percent.format(value) : formatAxis;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  if (width === 0 || height === 0) return;
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+  ctx.scale(ratio, ratio);
+  const tokens = getComputedStyle(document.documentElement);
+  const color = name => tokens.getPropertyValue(name).trim();
+  const all = series.flat().filter(value => value !== null);
+  const dataX = xs.filter(value => value !== null);
+  ctx.font = "10px system-ui";
+  ctx.fillStyle = color("--muted");
+  if (!all.length || !dataX.length) {
+    ctx.textAlign = "center";
+    ctx.fillText("等待训练记录", width / 2, height / 2);
+    renderLegend(view, series, null);
+    return;
+  }
+  const left = 47;
+  const right = spec.groups ? 47 : 8;
+  const top = 12;
+  const bottom = height - 22;
+  const span = Math.max(1, width - left - right);
+  const minX = Math.min(...dataX);
+  const maxX = Math.max(...dataX);
+  const x = value => maxX === minX ? left + span / 2 : left + (value - minX) / (maxX - minX) * span;
+  const ranges = spec.groups ? series.map(line => bounds(line.filter(value => value !== null).concat(0))) : [bounds(all)];
+  const y = (value, range) => bottom - (value - range[0]) / (range[1] - range[0]) * (bottom - top);
+  for (let i = 0; i <= 3; i++) {
+    const rowY = bottom - (bottom - top) * i / 3;
+    ctx.strokeStyle = color("--edge");
+    ctx.beginPath(); ctx.moveTo(left, rowY); ctx.lineTo(width - right, rowY); ctx.stroke();
+    ranges.forEach((range, index) => {
+      ctx.fillStyle = spec.groups ? color(spec.lines[index][1]) : color("--muted");
+      ctx.textAlign = index === 0 ? "right" : "left";
+      ctx.fillText(axis(range[0] + (range[1] - range[0]) * i / 3), index === 0 ? left - 6 : width - right + 5, rowY + 3);
+    });
+  }
+  ctx.fillStyle = color("--muted");
+  ctx.textAlign = minX === maxX ? "center" : "left";
+  ctx.fillText(formatAxis(minX), minX === maxX ? x(minX) : left, height - 5);
+  if (minX !== maxX) {
+    ctx.textAlign = "right";
+    ctx.fillText(formatAxis(maxX), width - right, height - 5);
+  }
+  for (const [index, values] of series.entries()) {
+    const range = ranges[spec.groups ? index : 0];
+    const points = [];
+    ctx.strokeStyle = color(spec.lines[index][1]);
+    ctx.fillStyle = ctx.strokeStyle;
+    ctx.lineWidth = 1.75;
+    ctx.beginPath();
+    const sparse = spec.lines[index][3] === "points";
+    let previous = false;
+    values.forEach((value, i) => {
+      if (value === null || xs[i] === null) { previous = previous && sparse; return; }
+      const point = [x(xs[i]), y(value, range)];
+      if (previous) ctx.lineTo(...point); else ctx.moveTo(...point);
+      points.push(point);
+      previous = true;
+    });
+    ctx.stroke();
+    for (const point of sparse || points.length === 1 ? points : []) {
+      ctx.beginPath(); ctx.arc(...point, 3, 0, 2 * Math.PI); ctx.fill();
+    }
+  }
+  let cursorIndex = null;
+  if (view.cursor !== null) {
+    let distance = Infinity;
+    for (const [index, value] of xs.entries()) {
+      if (value === null) continue;
+      const delta = Math.abs(x(value) - view.cursor);
+      if (delta <= distance) { distance = delta; cursorIndex = index; }
+    }
+    if (cursorIndex !== null) {
+      const cursorX = x(xs[cursorIndex]);
+      ctx.strokeStyle = color("--muted");
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(cursorX, top); ctx.lineTo(cursorX, bottom); ctx.stroke();
+    }
+  }
+  renderLegend(view, series, cursorIndex);
+}
+function drawCharts() { chartViews.forEach(drawChart); }
+
+function counts(row) {
+  const wins = asNumber(row?.wins);
+  const episodes = asNumber(row?.episodes ?? row?.n);
+  return { wins, episodes, rate: episodes > 0 && wins !== null ? wins / episodes : null };
+}
+function evaluationCounts(row) {
+  const sample = counts(row);
+  const censored = asNumber(row?.censored);
+  const attempts = asNumber(row?.attempts);
+  const allCensored = attempts > 0 && censored === attempts && sample.episodes === 0;
+  const incomplete = censored > 0 || row?.quality_valid === false;
+  return {
+    ...sample, censored, attempts, incomplete,
+    rate: row?.win_rate === null ? null : asNumber(row?.win_rate) ?? sample.rate,
+    quality: allCensored ? "全部删失" : incomplete ? "评估不完整" : row?.quality_valid === true ? "完整" : missing,
+  };
+}
+function evaluationDetails(sample) {
+  return `尝试 ${fmt(sample.attempts)} · 完成 ${fmt(sample.episodes)} · 删失 ${fmt(sample.censored)}`;
+}
+function stakeNumber(stake) {
+  const value = typeof stake === "string" && /^\d+(?:\.\d+)?$/.test(stake) ? Number(stake) : stake;
+  return Number.isInteger(value) && value >= 1 && value <= 8 ? value : 0;
+}
+function trainingStakes(rows) {
+  const byStake = new Map();
+  for (const [key, row] of Object.entries(rows ?? {})) {
+    const stake = stakeNumber(key);
+    if (!stake || !row) continue;
+    const previous = byStake.get(stake);
+    if (!previous) {
+      byStake.set(stake, row);
+      continue;
+    }
+    const sum = field => asNumber(previous[field]) === null || asNumber(row[field]) === null
+      ? null : previous[field] + row[field];
+    const maxAnte = asNumber(previous.max_ante) === null || asNumber(row.max_ante) === null
+      ? null : Math.max(previous.max_ante, row.max_ante);
+    byStake.set(stake, {
+      episodes: sum("episodes"), wins: sum("wins"), ante_sum: sum("ante_sum"), max_ante: maxAnte,
+    });
+  }
+  return byStake;
+}
+function curriculumStakes(latest) {
+  const curriculum = latest.curriculum ?? {};
+  return [...asArray(curriculum.active_stakes ?? curriculum.stakes ?? latest.stakes),
+    curriculum.current_stake ?? curriculum.unlocked_stake ?? curriculum.stage ?? latest.stake]
+    .map(stakeNumber).filter(stake => stake >= 1 && stake <= 8);
+}
+function updateEvaluation(data) {
+  const evaluations = asArray(data?.evaluations);
+  const splitLabels = { validation: "验证集", val: "验证集", test: "测试集" };
+  const splits = [...new Set(evaluations.map(row => row.split).filter(Boolean))];
+  if (!splits.includes(evalSplit)) evalSplit = evaluations.at(-1)?.split ?? "";
+  const splitPicker = el("evalSplit");
+  splitPicker.hidden = splits.length < 2;
+  const previousSplits = [...splitPicker.options].map(option => option.value).join("\n");
+  if (previousSplits !== splits.join("\n")) {
+    splitPicker.replaceChildren(...splits.map(split => new Option(splitLabels[split] ?? split, split)));
+  }
+  splitPicker.value = evalSplit;
+  const records = evaluations.filter(row => !evalSplit || row.split === evalSplit);
+  const current = records.at(-1);
+  const byStake = new Map();
+  const cells = new Map();
+  function setCell(row, record) {
+    const stake = stakeNumber(row.stake);
+    const deck = row.deck ?? row.back;
+    const { attempts, episodes } = evaluationCounts(row);
+    if (!stake || (attempts === null && episodes === null) || !deck || deck === "all") return;
+    cells.set(`${deck}:${stake}`, { ...row, checkpoint_update: record.checkpoint_update });
+  }
+  for (const record of records) {
+    const groups = new Map();
+    const addCell = row => {
+      setCell(row, record);
+      const stake = stakeNumber(row.stake);
+      const { attempts, episodes } = evaluationCounts(row);
+      if (!stake || (attempts === null && episodes === null)) return;
+      if (!groups.has(stake)) groups.set(stake, []);
+      groups.get(stake).push(row);
+    };
+    const matrix = record.cells ?? record.deck_matrix ?? record.results;
+    if (Array.isArray(matrix)) matrix.forEach(addCell);
+    else if (matrix && typeof matrix === "object") {
+      for (const [deck, stakes] of Object.entries(matrix)) {
+        for (const [stake, row] of Object.entries(stakes ?? {})) addCell({ ...row, deck, stake });
+      }
+    } else {
+      addCell(record);
+    }
+    for (const [stake, rows] of groups) {
+      const samples = rows.map(evaluationCounts);
+      const sum = key => samples.every(sample => sample[key] !== null)
+        ? samples.reduce((total, sample) => total + sample[key], 0) : null;
+      const combined = rows.length === 1 ? rows[0] : {
+        attempts: sum("attempts"), episodes: sum("episodes"), censored: sum("censored"), wins: sum("wins"),
+        quality_valid: samples.some(sample => sample.incomplete) ? false
+          : rows.every(row => row.quality_valid === true) ? true : null,
+      };
+      byStake.set(stake, { ...combined, checkpoint_update: record.checkpoint_update });
+    }
+    for (const [stake, row] of Object.entries(record.by_stake ?? {})) {
+      const number = stakeNumber(stake);
+      if (number) byStake.set(number, { ...row, checkpoint_update: record.checkpoint_update });
+    }
+  }
+  rowsInto("evalTable", stakeNames.map((name, index) => {
+    const row = byStake.get(index + 1);
+    const { wins, episodes, rate, attempts, censored, quality } = evaluationCounts(row);
+    const interval = row?.wilson95 ?? row?.wilson_95 ?? row?.ci95 ?? row?.interval;
+    const lower = interval?.[0] ?? row?.wilson_low ?? row?.ci_low;
+    const upper = interval?.[1] ?? row?.wilson_high ?? row?.ci_high;
+    const intervalText = episodes <= 0 || asNumber(lower) === null || asNumber(upper) === null
+      ? missing : `${fmt(lower, percent)} – ${fmt(upper, percent)}`;
+    return [name, fmt(attempts), fmt(episodes), fmt(censored), fmt(wins),
+      fmt(rate, percent), intervalText, quality, fmt(row?.checkpoint_update)];
+  }));
+  const splitName = splitLabels[evalSplit] ?? evalSplit;
+  const currentTotal = current?.overall ?? current?.total ?? current;
+  const sample = evaluationCounts(currentTotal);
+  const uniqueStakes = new Set(asArray(current?.cells).map(row => stakeNumber(row.stake)).filter(Boolean));
+  const singleStake = uniqueStakes.size > 1 ? 0 : stakeNumber(current?.stake);
+  const evaluationPolicy = current?.search_budget > 0 ? "搜索" : current?.checkpoint === "public_heuristic"
+    ? "公开启发式" : current?.checkpoint && current.search_budget === 0 ? "贪心策略" : "";
+  const summary = [splitName, evaluationPolicy, singleStake ? stakeNames[singleStake - 1] : ""];
+  if (sample.wins !== null) summary.push(`${fmt(sample.wins)} 胜`);
+  if (sample.attempts !== null || sample.episodes !== null) {
+    summary.push(evaluationDetails(sample));
+    if (sample.incomplete) summary.push(sample.quality);
+  }
+  setText("evalValue", fmt(sample.rate, percent));
+  setText("evalNote", summary.filter(Boolean).join(" · ") || "独立种子评估");
+  el("evalNote").dataset.incomplete = sample.incomplete;
+  setText("evalCaption", current ? (splitName || "最近评估记录") : "尚无样本");
+  displayMatrix(cells);
+}
+function displayMatrix(cells) {
+  el("matrixCard").hidden = !cells.size;
+  if (!cells.size) return;
+  const matrix = el("evalMatrix");
+  const header = document.createElement("thead");
+  header.append(makeRow(["牌组", ...stakeNames], "th"));
+  const body = document.createElement("tbody");
+  for (const [deck, name] of Object.entries(deckNames)) {
+    const row = makeRow([name, ...stakeNames.map(() => missing)]);
+    stakeNames.forEach((_, index) => {
+      const value = cells.get(`${deck}:${index + 1}`);
+      if (!value) return;
+      const sample = evaluationCounts(value);
+      const cell = row.children[index + 1];
+      const details = document.createElement("small");
+      details.textContent = evaluationDetails(sample);
+      cell.textContent = sample.rate === null ? sample.quality : `完成局 ${fmt(sample.rate, percent)} · ${fmt(sample.wins)} 胜`;
+      cell.append(details);
+      if ([value.mean_max_ante, value.reach_ante4, value.reach_ante8].some(x => asNumber(x) !== null)) {
+        const reach = document.createElement("small");
+        const basis = value.reach_uses_legacy_terminal_ante ? "（含终局值估算）" : "";
+        reach.textContent = `平均最高 Ante ${fmt(value.mean_max_ante, decimal)} · A4+ ${fmt(value.reach_ante4, percent)} · A8+ ${fmt(value.reach_ante8, percent)}${basis}`;
+        cell.append(reach);
+      }
+      if (sample.incomplete && sample.rate !== null) {
+        const quality = document.createElement("small");
+        quality.textContent = sample.quality;
+        cell.append(quality);
+      }
+      cell.dataset.covered = sample.episodes > 0 && !sample.incomplete;
+      cell.dataset.incomplete = sample.incomplete;
+      if (asNumber(value?.checkpoint_update) !== null) cell.title = `检查点更新 ${fmt(value.checkpoint_update)}`;
+    });
+    body.append(row);
+  }
+  matrix.replaceChildren(header, body);
+}
+function makeRow(values, tag = "td") {
+  const row = document.createElement("tr");
+  for (const value of values) {
+    const cell = document.createElement(tag);
+    cell.textContent = value;
+    row.append(cell);
+  }
+  return row;
+}
+function rowsInto(id, rows) { el(id).replaceChildren(...rows.map(row => makeRow(row))); }
+el("evalSplit").addEventListener("change", event => {
+  evalSplit = event.target.value;
+  updateEvaluation(runData);
+});
+function renderCurriculum(latest) {
+  const byStake = trainingStakes(latest.train?.by_stake);
+  const active = new Set(curriculumStakes(latest));
+  const chips = stakeNames.map((name, index) => {
+    const stake = index + 1;
+    const chip = document.createElement("div");
+    const row = byStake.get(stake);
+    const current = active.has(stake);
+    const seen = counts(row).episodes > 0;
+    chip.className = "stake-chip";
+    chip.dataset.current = current;
+    chip.dataset.seen = seen;
+    const label = document.createElement("strong");
+    label.textContent = name;
+    const caption = document.createElement("small");
+    caption.textContent = current ? "课程采样" : seen ? "已采样" : "待采样";
+    chip.append(label, caption);
+    return chip;
+  });
+  el("stakeStrip").replaceChildren(...chips);
+  const available = [...active].map(stake => stakeNames[stake - 1]);
+  setText("curriculumCaption", available.length ? `当前课程 · ${available.join("、")}` : "等待课程配置");
+  rowsInto("trainTable", stakeNames.map((name, index) => {
+    const row = byStake.get(index + 1);
+    const { wins, episodes, rate } = counts(row);
+    const avgAnte = row?.mean_ante ?? (episodes > 0 && asNumber(row?.ante_sum) !== null ? row.ante_sum / episodes : null);
+    return [name, fmt(episodes), fmt(wins), fmt(rate, percent), fmt(avgAnte, decimal), fmt(row?.max_ante)];
+  }));
+  const byDeck = latest.train?.by_deck ?? {};
+  const coveredDecks = Object.keys(deckNames).filter(key => counts(byDeck[key]).episodes > 0);
+  el("trainDeckDetails").hidden = !coveredDecks.length;
+  setText("trainDeckCaption", `训练牌组覆盖 · ${coveredDecks.length} / 15`);
+  rowsInto("trainDeckTable", Object.entries(deckNames).map(([key, name]) => {
+    const row = byDeck[key];
+    const { wins, episodes, rate } = counts(row);
+    const avgAnte = row?.mean_ante ?? (episodes > 0 && asNumber(row?.ante_sum) !== null ? row.ante_sum / episodes : null);
+    return [name, fmt(episodes), fmt(wins), fmt(rate, percent), fmt(avgAnte, decimal), fmt(row?.max_ante)];
+  }));
+  const coverage = latest.sample_coverage ?? {};
+  setText("maxAnte", fmt(highestTrainingAnte(latest.train)));
+  const anteCounts = Object.entries(coverage.by_ante ?? {});
+  const total = anteCounts.reduce((sum, [, count]) => sum + count, 0);
+  const lateSummary = total > 0 ? [4, 8].map(ante => {
+    const count = anteCounts.reduce((sum, [key, value]) => sum + (Number(key) >= ante ? value : 0), 0);
+    return `A${ante}+ ${fmt(count)}（${fmt(count / total, percent)}）`;
+  }).join(" · ") : missing;
+  setText("lateSamples", lateSummary);
+  const samples = coverage.by_deck_stake ?? {};
+  const sampled = Object.values(coverage.by_deck ?? {}).filter(value => value > 0).length;
+  el("sampleCoverageDetails").hidden = sampled === 0;
+  setText("sampleCoverageCaption", `实际入训决策覆盖 · ${sampled} / 15 牌组 · 同一个模型`);
+  const header = document.createElement("thead");
+  header.append(makeRow(["牌组", ...stakeNames], "th"));
+  const body = document.createElement("tbody");
+  for (const [key, name] of Object.entries(deckNames)) {
+    body.append(makeRow([name, ...stakeNames.map((_, index) => fmt(samples[`${key}:${index+1}`] ?? 0))]));
+  }
+  el("sampleCoverageTable").replaceChildren(header, body);
+  const phaseLabels = ["选盲", "手牌", "结算", "商店", "补充包"];
+  setText("phaseCoverage", phaseLabels.map((name, index) => `${name} ${fmt(coverage.by_phase?.[index] ?? 0)}（可选择 ${fmt(coverage.policy_by_phase?.[index] ?? 0)}）`).join(" · "));
+  updateEvaluation(runData);
+}
+function highestTrainingAnte(train) {
+  const maxima = Object.values(train?.by_stake ?? {}).filter(row => row?.episodes > 0)
+    .map(row => asNumber(row.max_ante)).filter(value => value !== null);
+  return maxima.length ? Math.max(...maxima) : null;
+}
+// Whole-machine load of the computer the mirrored run trains on (read by the mirror, see panel_mirror.py).
+function renderMachine(machine) {
+  el("machineCard").hidden = !machine;
+  if (!machine) return;
+  const gigabytes = value => asNumber(value) === null ? missing : `${decimal.format(value / 1024)} GB`;
+  const share = (used, total) => asNumber(used) === null || !(total > 0) ? missing : percent.format(used / total);
+  const points = value => asNumber(value) === null ? missing : percent.format(value / 100);
+  const averaged = value => asNumber(value) === null ? missing : `近 ${fmt(machine.average_over_reads)} 次平均 ${percent.format(value / 100)}`;
+  rowsInto("machineTable", [
+    ["CPU", points(machine.cpu_percent), asNumber(machine.cpu_threads) === null ? missing : `${fmt(machine.cpu_threads)} 线程`, averaged(machine.cpu_percent_average)],
+    ["内存", gigabytes(machine.ram_used_mb), gigabytes(machine.ram_total_mb), share(machine.ram_used_mb, machine.ram_total_mb)],
+    ["GPU", points(machine.gpu_percent), machine.gpu_name ?? missing, averaged(machine.gpu_percent_average)],
+    ["显存", gigabytes(machine.vram_used_mb), gigabytes(machine.vram_total_mb), share(machine.vram_used_mb, machine.vram_total_mb)],
+    ["GPU 温度 / 功耗", asNumber(machine.gpu_temp_c) === null ? missing : `${fmt(machine.gpu_temp_c)} °C`,
+      asNumber(machine.gpu_power_w) === null ? missing : `${fmt(machine.gpu_power_w)} W`, missing],
+  ]);
+  const age = asNumber(machine.read_at) === null ? null : Math.max(0, Date.now() / 1000 - machine.read_at);
+  const where = machine.host ? `${machine.host} · ` : "";   // set by scripts/cloud_pull.py for the cloud VM
+  setText("machineCaption", age === null ? `${where}整机占用` : `${where}整机占用 · ${fmt(age)} 秒前读取`);
+}
+function renderFacts(latest) {
+  const stats = latest.stats ?? {};
+  const hardware = latest.hardware ?? {};
+  const gpu = hardware.gpu ?? latest.gpu ?? latest.device_name;
+  setText("hardwareCaption", gpu ?? "");
+  const conversion = value => typeof value === "string" && value ? value : missing;
+  const seconds = value => asNumber(value) === null ? missing : `${fmt(value, decimal)} 秒`;
+  const perSecond = value => asNumber(value) === null ? missing : `${fmt(value)} / 秒`;
+  const rows = [
+    ["训练设备", conversion(latest.device)], ["CPU", conversion(hardware.cpu ?? latest.cpu)],
+    ["GPU", conversion(gpu)], ["并行环境", fmt(latest.num_envs ?? latest.config?.num_envs)],
+    ["CPU 逻辑线程", fmt(hardware.threads)], ["模拟线程", fmt(latest.config?.num_threads)],
+    ["预览预算", fmt(latest.config?.preview_budget)], ["策略推理吞吐", perSecond(latest.policy_dps)],
+    ["环境推进吞吐", perSecond(latest.env_dps)], ["有效训练吞吐", perSecond(latest.meaningful_train_dps)],
+    ["有效决策", fmt(latest.meaningful_steps ?? stats.meaningful_decisions)], ["模拟器步数", fmt(stats.engine_steps)],
+    ["算分预览", fmt(stats.preview_calls)], ["动作拒绝", fmt(stats.refusals)],
+    ["溢出", fmt(stats.overflows)], ["更新轮数", fmt(latest.update)],
+    ["采集耗时", seconds(latest.collect_seconds)], ["优化耗时", seconds(latest.optimize_seconds)],
+    ["梯度范数", fmt(latest.ppo?.grad_norm, tiny)], ["裁剪比例", fmt(latest.ppo?.clip_fraction, percent)],
+    ["公开状态版本", fmt(latest.schema?.schema_version)], ["计算精度", conversion(latest.config?.precision ?? "fp32")],
+    ["信用分配", latest.config?.credit_assignment === "macro" ? "手牌 + 经营决策" : "逐步回报"],
+    ["算分先验", fmt(latest.config?.score_prior, decimal)],
+    ["当前手牌学习样本", fmt(latest.ppo?.credit_hand_samples)], ["当前经营学习样本", fmt(latest.ppo?.credit_macro_samples)],
+    ["重建错误", fmt(stats.rebuild_errors)], ["删失对局", fmt(latest.train?.censored_episodes)],
+    ["最近完成评估的更新", fmt(latest.evaluation?.checkpoint_update)],
+    ["最近完成评估 SHA-256", conversion(latest.evaluation?.checkpoint_sha256)],
+    ["待验证快照的更新", fmt(latest.pending_eval)],
+    ["待验证快照 SHA-256", conversion(latest.pending_eval_sha256)],
+  ];
+  displayFacts("facts", rows);
+  const interval = latest.interval_stats ?? {};
+  const actions = Object.entries(interval.action_types ?? {});
+  const chosen = actions.reduce((sum, [, count]) => sum + count, 0);
+  const free = actions.reduce((sum, [kind, count]) => sum + (Number(kind) >= 15 && Number(kind) <= 20 ? count : 0), 0);
+  const support = interval.probability_support ?? {};
+  const reward = interval.reward_components ?? {};
+  const ratio = (n, d) => asNumber(n) !== null && d > 0 ? `${fmt(n / d, percent)}（${fmt(n)} / ${fmt(d)}）` : missing;
+  const schedule = latest.config?.progress_reward_schedule;
+  let scheduleName = asNumber(latest.effective_progress_scale) !== null ? "固定系数" : missing;
+  if (schedule?.kind === "linear") {
+    scheduleName = `第 ${fmt(schedule.start_steps)} 至 ${fmt(schedule.end_steps)} 步线性调整到 ${fmt(schedule.final_scale, tiny)}`;
+  }
+  displayFacts("intervalFacts", [
+    ["免费重排 / 全部执行动作", ratio(free, chosen)],
+    ["有摸牌概率信息 / 提供给模型的弃牌候选", ratio(support.supported_discard_actions, support.discard_actions)],
+    ["终局奖励合计", fmt(reward.terminal, tiny)], ["势能奖励合计", fmt(reward.potential, tiny)],
+    ["进度奖励合计", fmt(reward.progress, tiny)], ["终局奖励系数", fmt(latest.terminal_reward_scale, tiny)],
+    ["当前进度奖励系数", fmt(latest.effective_progress_scale, tiny)], ["进度奖励计划", scheduleName],
+  ]);
+  const histogram = latest.train?.ante_histogram ?? {};
+  const plot = el("anteHistogram");
+  const entries = Object.entries(histogram).sort((a, b) => Number(a[0]) - Number(b[0]));
+  const maximum = Math.max(...entries.map(([, count]) => asNumber(count) ?? 0), 0);
+  plot.hidden = maximum === 0;
+  plot.replaceChildren(...entries.map(([ante, count]) => {
+    const item = document.createElement("div");
+    item.className = "ante-bucket";
+    item.title = `Ante ${ante} · ${fmt(count)} 局`;
+    const bar = document.createElement("div");
+    bar.className = "ante-bar";
+    const fill = document.createElement("div");
+    fill.className = "ante-fill";
+    fill.style.height = maximum ? `${(asNumber(count) ?? 0) / maximum * 100}%` : "0%";
+    bar.append(fill);
+    item.append(bar, `A${ante}`);
+    return item;
+  }));
+}
+function displayFacts(id, rows) {
+  el(id).replaceChildren(...rows.map(([label, value]) => {
+    const line = document.createElement("div");
+    line.className = "fact";
+    const dt = document.createElement("dt");
+    const dd = document.createElement("dd");
+    dt.textContent = label;
+    dd.textContent = value;
+    line.append(dt, dd);
+    return line;
+  }));
+}
+function renderTrace() {
+  const snapshot = runData?.public_view;
+  const latest = runData?.latest;
+  const view = snapshot?.view ?? snapshot?.public_view ?? snapshot?.player_view ?? snapshot?.public ?? snapshot;
+  const episode = snapshot?.episode ?? latest?.recent_episode ?? latest?.last_episode ?? asArray(latest?.recent_episodes).at(-1);
+  const labels = [];
+  if (view?.run?.back) labels.push(deckNames[view.run.back] ?? view.run.back);
+  if (stakeNumber(view?.run?.stake)) labels.push(stakeNames[stakeNumber(view.run.stake) - 1]);
+  if (view?.game?.ante !== undefined) labels.push(`Ante ${view.game.ante}`);
+  if (asNumber(snapshot?.env) !== null) labels.push(`环境 ${snapshot.env}`);
+  setText("traceCaption", labels.join(" · "));
+  let display = "等待公开对局快照。";
+  if (traceMode === "episode") {
+    display = episode ? JSON.stringify(episode, null, 2) : "暂无结束对局记录。";
+  } else if (traceMode === "action" && (snapshot || latest)) {
+    const played = snapshot?.selected ?? snapshot?.action ?? snapshot?.last_action ?? latest?.recent_action ?? latest?.last_action;
+    const candidates = asArray(snapshot?.candidates);
+    const readable = candidate => {
+      const source = candidate?.action ?? candidate;
+      const actionId = source?.action_type ?? source?.type;
+      const name = actionNames[actionId] ?? source?.name ?? actionId ?? "动作";
+      return { ...candidate, 名称: name };
+    };
+    const lines = [];
+    if (played !== undefined) {
+      const title = snapshot?.applied === false ? "最近选择 · 引擎未执行" : "最近执行";
+      lines.push(`${title}\n${JSON.stringify(readable(played), null, 2)}`);
+    }
+    if (candidates.length) {
+      lines.push(`当前公开候选 · 共 ${fmt(candidates.length)} 项\n${JSON.stringify(candidates.slice(0, 24).map(readable), null, 2)}`);
+    }
+    display = lines.join("\n\n") || "暂无公开动作或候选记录。";
+  } else if (view) {
+    const run = view.run ?? {};
+    const game = view.game ?? {};
+    const round = view.current_round ?? {};
+    const faceNames = rows => asArray(rows).map(card => card.face_down ? "▧ 暗牌" : card.front ?? card.name ?? card.key ?? "?");
+    const summary = {
+      阶段: phases[view.phase] ?? view.phase,
+      牌组: deckNames[run.back] ?? run.back,
+      底注: stakeNames[stakeNumber(run.stake) - 1],
+      Ante: game.ante,
+      资金: game.dollars,
+      已得分: game.chips,
+      盲注: view.blind?.name ?? view.blind?.key,
+      目标分: view.blind?.chips,
+      剩余出牌: round.hands_left,
+      剩余弃牌: round.discards_left,
+      手牌: view.hand ? faceNames(view.hand) : undefined,
+      小丑: view.jokers ? faceNames(view.jokers) : undefined,
+      消耗牌: view.consumables ? faceNames(view.consumables) : undefined,
+    };
+    display = JSON.stringify(Object.values(summary).some(value => value !== undefined) ? summary : view, null, 2);
+  }
+  setText("trace", display);
+}
+el("traceButtons").addEventListener("click", event => {
+  const button = event.target.closest("button[data-view]");
+  if (!button) return;
+  traceMode = button.dataset.view;
+  for (const target of el("traceButtons").querySelectorAll("button")) {
+    target.setAttribute("aria-pressed", target === button);
+  }
+  renderTrace();
+});
+
+function render() {
+  const latest = runData?.latest ?? {};
+  const signal = connectionError ? "disconnected" : runData?.heartbeat?.state ?? "waiting";
+  const age = runData?.heartbeat?.age_seconds;
+  const ageText = asNumber(age) === null ? "" : `心跳 ${fmt(age, decimal)} 秒前`;
+  const state = latest.status;
+  let stateText = signalNames[signal] ?? statusNames[state] ?? "等待训练";
+  if (state === "error" && signal !== "disconnected") stateText = statusNames.error;
+  const signalStyle = signal === "disconnected" ? "error" : signal;
+  el("statusBadge").dataset.signal = signalStyle;
+  el("sideSignal").dataset.signal = signalStyle;
+  setText("stateLabel", stateText);
+  setText("sideState", stateText);
+  setText("sideRun", runSelection || "本机运行");
+  const mirror = latest.read_only_mirror === true;
+  const detail = [latest.mirror_source, latest.device, ageText, latest.update !== undefined ? `更新 ${fmt(latest.update)}` : ""].filter(Boolean);
+  setText("heartbeatDetail", detail.join(" · ") || (runSelection ? "正在等待训练状态" : "训练进程启动后将显示任务"));
+  if (pending && pending.run === runSelection) {
+    const done = pending.command === "pause" ? state === "paused"
+      : pending.command === "resume" ? state === "running" : ["stopped", "completed"].includes(state);
+    if (done || state === "error") pending = null;
+  }
+  const warnings = [connectionError, commandError, latest.error ?? latest.message,
+    asArray(runData?.errors).length ? `部分日志暂不可读：${runData.errors.join("、")}` : "",
+    pending?.run === runSelection ? ({ pause: "暂停请求已发送", resume: "继续请求已发送", stop: "已请求保存检查点并停止" })[pending.command] : "",
+  ].filter(Boolean);
+  el("notice").hidden = !warnings.length;
+  el("notice").dataset.tone = commandError || connectionError || latest.error ? "error" : "";
+  setText("notice", warnings.join(" · "));
+  const controllable = Boolean(runSelection && !mirror && signal === "live" && (!pending || pending.run !== runSelection));
+  document.querySelector(".commands").hidden = mirror;
+  el("pauseButton").disabled = !(controllable && state === "running");
+  el("resumeButton").disabled = !(controllable && state === "paused");
+  el("stopButton").disabled = !(controllable && ["running", "paused"].includes(state));
+  const config = latest.config ?? {};
+  setText("modelName", config.architecture ?? (config.layers && config.width ? "entity_transformer_v1" : missing));
+  setText("modelSize", asNumber(config.layers) !== null && asNumber(config.width) !== null
+    ? `${fmt(config.layers)} 层 × ${fmt(config.width)} 宽 · ${fmt(config.heads)} 头` : missing);
+  setText("parameterCount", fmt(latest.model_parameters));
+  setText("stepsValue", fmt(latest.steps ?? latest.stats?.decisions));
+  const meaningful = latest.meaningful_steps ?? latest.stats?.meaningful_decisions;
+  setText("stepsNote", `PPO 更新 ${fmt(latest.update)} · 有效决策 ${fmt(meaningful)}`);
+  setText("speedValue", fmt(latest.collection_dps));
+  setText("speedNote", asNumber(latest.train_dps) === null ? "决策/秒" : `决策/秒 · 端到端 ${fmt(latest.train_dps)}`);
+  const train = counts(latest.train);
+  setText("trainValue", fmt(train.rate, percent));
+  setText("trainNote", train.episodes > 0 ? `${fmt(train.wins)} 胜 / ${fmt(train.episodes)} 局` : "已结束的训练对局");
+  const historyCount = asArray(runData?.metrics).length;
+  const whole = latest.mirror_history;
+  setText("historyCaption", !historyCount ? "等待首个 PPO 更新"
+    : whole ? `全程 ${fmt(whole.rows)} 次更新 · 显示 ${fmt(historyCount)} 个点 · 训练通关率取近 ${fmt(whole.window_updates)} 次更新`
+    : `最近 ${fmt(historyCount)} 条记录`);
+  drawCharts();
+  renderCurriculum(latest);
+  renderFacts(latest);
+  renderMachine(latest.machine);
+  renderTrace();
+}
+async function request(route, options) {
+  const response = await fetch(route, { ...options, cache: "no-store", signal: AbortSignal.timeout(7000) });
+  const json = await response.json();
+  if (!response.ok) throw new Error(json.error ?? `HTTP ${response.status}`);
+  return json;
+}
+function refreshRunOptions(runs) {
+  const select = el("runSelect");
+  const ids = runs.map(run => run.id);
+  const waiting = requestedRun && !ids.includes(requestedRun);
+  const options = waiting ? ["", ...ids] : ids;
+  const currentOptions = [...select.options].map(option => option.value);
+  if (!options.length) {
+    runSelection = "";
+    if (!select.disabled) select.replaceChildren(new Option("等待训练任务", ""));
+    select.disabled = true;
+    return;
+  }
+  // Without a choice the gold long run comes first, then the (stopped) white main line; otherwise the run with the newest heartbeat.
+  // 12-02: a deck specialist (or its control) that is training comes first; runs arrive newest first.
+  // 12-04: the bigger network distilled on the cloud VM comes first while it trains.
+  const runningBig = runs.find(run => run.id === "big-distill" && run.status === "running")?.id;
+  const runningDeck = runs.find(run => run.id.startsWith("deck-") && run.status === "running")?.id;
+  const preferred = runningBig ?? runningDeck ?? ["gold-distill-laptop", "gold-distill", "gold-main", "gold", "mainline"].find(id => ids.includes(id)) ?? ids[0];
+  const next = requestedRun || (ids.includes(runSelection) ? runSelection : preferred);
+  const selected = waiting ? "" : next;
+  if (runSelection !== selected) {
+    runSelection = selected;
+    runData = null;
+    evalSplit = "";
+  }
+  if (options.length !== currentOptions.length || options.some((option, i) => option !== currentOptions[i])) {
+    select.replaceChildren(...options.map(run => new Option(run || `等待 ${requestedRun}`, run)));
+  }
+  select.value = runSelection;
+  select.disabled = false;
+}
+let activePoll = false;
+let pollTimer;
+async function poll() {
+  if (activePoll) return;
+  activePoll = true;
+  clearTimeout(pollTimer);
+  try {
+    const { runs } = await request("/api/runs");
+    refreshRunOptions(asArray(runs));
+    const run = runSelection;
+    const data = run ? await request(`/api/run?run=${encodeURIComponent(run)}`) : null;
+    if (run === runSelection) runData = data;
+    connectionError = "";
+  } catch (error) {
+    connectionError = `无法读取训练状态。 ${error.message}`;
+  } finally {
+    activePoll = false;
+    if (pending && Date.now() - pending.sentAt > 90000) {
+      pending = null;
+      commandError = "训练进程尚未确认控制请求，请检查心跳。";
+    }
+    render();
+    pollTimer = setTimeout(poll, 1200);
+  }
+}
+async function command(requested) {
+  if (!runSelection || (pending && pending.run === runSelection)) return;
+  const run = runSelection;
+  const commandRequest = { command: requested, run, sentAt: Date.now() };
+  pending = commandRequest;
+  commandError = "";
+  render();
+  try {
+    await request("/api/control", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ run, command: requested }),
+    });
+  } catch (error) {
+    if (pending === commandRequest) pending = null;
+    commandError = error.message;
+  } finally {
+    await poll();
+  }
+}
+el("runSelect").addEventListener("change", event => {
+  runSelection = event.target.value;
+  requestedRun = runSelection;
+  const link = new URL(window.location.href);
+  link.searchParams.set("run", runSelection);
+  window.history.replaceState(null, "", link);
+  runData = null;
+  evalSplit = "";
+  commandError = "";
+  render();
+  poll();
+});
+el("pauseButton").addEventListener("click", () => command("pause"));
+el("resumeButton").addEventListener("click", () => command("resume"));
+el("stopButton").addEventListener("click", () => {
+  const dialog = el("stopDialog");
+  dialog.returnValue = "";
+  dialog.showModal();
+});
+el("stopDialog").addEventListener("close", event => {
+  if (event.target.returnValue === "stop") command("stop");
+});
+document.querySelector("nav").addEventListener("click", event => {
+  const link = event.target.closest("a");
+  if (!link) return;
+  for (const item of document.querySelectorAll("nav a")) item.removeAttribute("aria-current");
+  link.setAttribute("aria-current", "location");
+});
+render();
+poll();
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+--- a/crates/jackdaw-core/src/rng.rs
++++ b/crates/jackdaw-core/src/rng.rs
+@@ -493,6 +493,25 @@
+     /// Every chance check succeeds, harmful ones included (a Glass Card shatters): a chance
+     /// roll is `0.0`, a range roll its maximum.
+     High,
++    /// Stratum `k` of `of` (BalatroAI patch, 12-02): every roll is a fixed quantile,
++    /// `(s + 0.5) / of`, with `s = (k + offset) mod of` and an offset that depends on the
++    /// stream key and on how many rolls that key has made in this mode. Over `k = 0..of` each
++    /// roll takes every stratum once, so the mean of a play's score over the `of` strata is its
++    /// expected score with every chance at its true frequency (a one-in-five chance succeeds in
++    /// exactly `of / 5` strata when `of` is a multiple of five), with the rolls of different
++    /// keys and calls spread apart. For comparing two orders of the same play: both meet the
++    /// same rolls. Streams are not touched.
++    Stratum { k: u16, of: u16 },
++}
++
++/// FNV-1a of a stream key, for [`RollBound::Stratum`].
++fn key_hash(key: &[u8]) -> u64 {
++    let mut h: u64 = 0xcbf2_9ce4_8422_2325;
++    for b in key {
++        h ^= u64::from(*b);
++        h = h.wrapping_mul(0x0000_0100_0000_01b3);
++    }
++    h
+ }
+ 
+ /// `G.GAME.pseudorandom`: the run seed and one state per named stream.
+@@ -511,6 +530,9 @@
+     primed: Vec<(StreamKey, f64)>,
+     /// The roll-bound mode, if set ([`RollBound`]). Not part of the state.
+     bound: Option<RollBound>,
++    /// Under [`RollBound::Stratum`]: each key's hash and how many rolls it has made in that
++    /// mode. Not part of the state; cleared when the mode is set.
++    drawn: Vec<(u64, u32)>,
+ }
+ 
+ impl Clone for Rng {
+@@ -523,6 +545,7 @@
+             tails_known: self.tails_known,
+             primed: self.primed.clone(),
+             bound: self.bound,
++            drawn: self.drawn.clone(),
+         }
+     }
+ 
+@@ -535,6 +558,7 @@
+         self.tails_known = source.tails_known;
+         self.primed.clone_from(&source.primed);
+         self.bound = source.bound;
++        self.drawn.clone_from(&source.drawn);
+     }
+ }
+ 
+@@ -558,6 +582,7 @@
+             tails_known: 0,
+             primed: Vec::new(),
+             bound: None,
++            drawn: Vec::new(),
+         }
+     }
+ 
+@@ -574,6 +599,7 @@
+             tails_known: 0,
+             primed: Vec::new(),
+             bound: None,
++            drawn: Vec::new(),
+         }
+     }
+ 
+@@ -632,6 +658,7 @@
+             tails_known: 0,
+             primed: Vec::new(),
+             bound: None,
++            drawn: Vec::new(),
+         };
+         rng.prime_with(keys, true);
+         rng
+@@ -738,26 +765,56 @@
+     /// Set or clear the roll-bound mode ([`RollBound`]).
+     pub fn set_bound(&mut self, bound: Option<RollBound>) {
+         self.bound = bound;
++        self.drawn.clear();
++    }
++
++    /// The roll of stratum `k` of `of` for the next roll of stream `key` ([`RollBound::Stratum`]).
++    fn stratum(&mut self, key: &[u8], k: u16, of: u16) -> f64 {
++        let of = u64::from(of.max(1));
++        let h = key_hash(key);
++        let calls = match self.drawn.iter_mut().find(|(known, _)| *known == h) {
++            Some((_, n)) => {
++                *n += 1;
++                *n - 1
++            }
++            None => {
++                self.drawn.push((h, 1));
++                0
++            }
++        };
++        // splitmix64 of the key and the call: where this roll's strata start.
++        let mut z = h ^ u64::from(calls).wrapping_mul(0x9e37_79b9_7f4a_7c15);
++        z = (z ^ (z >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
++        z = (z ^ (z >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
++        z ^= z >> 31;
++        let s = (u64::from(k) + z % of) % of;
++        (s as f64 + 0.5) / of as f64
+     }
+ 
+     /// [`Rng::random`] for a chance check, `roll < G.GAME.probabilities.normal / odds`. Under a
+-    /// [`RollBound`] it is the extreme roll ([`LOW_ROLL`] or `0.0`) and stream `key` is not
+-    /// touched. Rolls that choose a card, a pack or an edition use [`Rng::random`].
++    /// [`RollBound`] it is the extreme roll ([`LOW_ROLL`] or `0.0`), or a stratum's roll, and
++    /// stream `key` is not touched. Rolls that choose a card, a pack or an edition use
++    /// [`Rng::random`].
+     pub fn chance<K: AsRef<[u8]> + ?Sized>(&mut self, key: &K) -> f64 {
+         match self.bound {
+             None => self.random(key),
+             Some(RollBound::Low) => LOW_ROLL,
+             Some(RollBound::High) => 0.0,
++            Some(RollBound::Stratum { k, of }) => self.stratum(key.as_ref(), k, of),
+         }
+     }
+ 
+     /// [`Rng::random_range`] for a value roll (Misprint). Under a [`RollBound`] it is `min`
+-    /// (low) or `max` (high) and stream `key` is not touched.
++    /// (low), `max` (high) or the stratum's share of the range, and stream `key` is not touched.
+     pub fn chance_range<K: AsRef<[u8]> + ?Sized>(&mut self, key: &K, min: i64, max: i64) -> i64 {
+         match self.bound {
+             None => self.random_range(key, min, max),
+             Some(RollBound::Low) => min,
+             Some(RollBound::High) => max,
++            Some(RollBound::Stratum { k, of }) => {
++                let roll = self.stratum(key.as_ref(), k, of);
++                (min + (roll * (max - min + 1) as f64).floor() as i64).min(max)
++            }
+         }
+     }
+ }

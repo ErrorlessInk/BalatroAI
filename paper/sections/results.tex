@@ -1,0 +1,84 @@
+\section{Final results and decision-time search}
+\label{sec:results}
+
+The final model is the scored point at update 3{,}496 of the small-step line, an average of four
+snapshots trained on 1.95 billion decisions of its own; the point was fixed by the time at which
+training stopped and was not chosen by its score. On the 9{,}000 validation games it wins 2{,}022
+games, 22.47\% (95\% interval $\pm 0.86$ points), with greedy play, and clears 14.65 blinds per
+game on average. On the 9{,}000 test games it wins 22.59\% and clears 14.61 blinds. The decks
+differ widely: the greedy validation win rate ranges from 7.3\% on the Black deck to 35.2\% on the
+Yellow deck, Black, Plasma and Painted are the three weakest decks on both splits, and Blue and
+Yellow the two strongest (Table~\ref{tab:decks}). Ante~5 ends one fifth of the lost games, and a
+game that reaches ante~8 is won 73\% of the time (Table~\ref{tab:deaths}). When training stopped,
+the last four points of the line's scoring grid of one point per 64 updates (updates 3{,}304 to
+3{,}496) were $+0.14 \pm 0.07$ blinds above the four grid points 512 updates earlier, and
+$+0.39 \pm 0.44$ points of win rate, an interval that contains zero. A rule written before this
+stretch of training declares a plateau when neither interval lies above zero and the win rate of
+the training games has risen by less than 0.2 points, or when neither interval lies above zero at
+two consecutive segment ends. Neither held, so the line had not reached a plateau
+(Figure~\ref{fig:curve}), and the ceiling of the recipe was not measured. As reference points only, Forkei's BalatroAI~\citep{forkei} reports
+22.8\% of 30{,}000 gold-stake games won on the Red deck, where our model wins 23.5\% of the
+validation and 18.7\% of the test games, and AnteZero~\citep{antezero} reports 12\% at gold stake
+over fifteen decks for one model that also plays the lower stakes. Simulators, unlock conditions
+and games differ, so these numbers place our result and do not rank the systems
+(Appendix~\ref{app:results}).
+
+\subsection{Decision-time search on re-sampled public worlds}
+\label{sec:search}
+
+A search at decision time asks how much strength computation can add while the weights stay
+frozen. At a searched decision the policy's most probable move and at most two of its strongest
+alternatives are played in the same imagined worlds, each rebuilt from the public state with
+everything hidden drawn again. After the candidate move the frozen policy plays on greedily until
+the game next enters a shop, and the candidates are compared through paired differences; the
+policy's own move is kept unless a challenger leads it. This is rollout-based policy
+improvement~\citep{tesauro1996online} on sampled completions of the hidden
+state~\citep{ginsberg2001gib,long2010pimc}. Two gates select the decisions. The early build search
+takes decisions outside a blind in antes 1 and 2 when the policy's top probability is below 0.9
+and scores a world by the reward collected plus the value at the shop entry. The safety search
+takes play and discard decisions and replaces the policy's move only if an alternative beats the
+blind in strictly more of twelve worlds, an observable event that needs no value estimate
+(Appendix~\ref{app:search}).
+
+We first tried to accept each part from ledgers of single decisions, under a rule written before
+they were collected: a part is installed if the 95\% interval of its gain in blinds per game lies
+above zero. No part met the rule, and the cause lay in the instrument. In a ledger one sampled
+decision stands for all decisions of its kind in its game, so the interval per game was $\pm 0.85$
+to $\pm 1.5$ blinds with 1{,}800 to 2{,}400 games, and a ledger precise enough would have needed
+more than 25 times as many games. Before any further game was played, we replaced the instrument by
+one paired comparison on the 9{,}000 validation games of two configurations, each of which had to
+keep a 97.5\% interval of its win-rate difference above zero: the early build search alone, and
+both searches together (the full plug-in).
+
+\begin{table}[t]
+\centering
+\caption{The search plug-in against greedy play of the same frozen model on the same games (15
+decks, 600 games each, gold stake). Differences are paired; intervals are bootstrap intervals over
+games at the stated level; $p$ is the exact McNemar test \citep{mcnemar1947note}.}
+\label{tab:search}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccc}
+\toprule
+Split & Arm & Win rate & Difference (points) & Gained / lost & $p$ \\
+\midrule
+Validation & Greedy & 22.47\% & & & \\
+ & Early build search & 23.28\% & $+0.81$ \; [$-0.06$, $+1.68$] (97.5\%) & 642 / 569 & $0.039$ \\
+ & Full plug-in & 24.56\% & $+2.09$ \; [$+1.19$, $+2.99$] (97.5\%) & 756 / 568 & $2.6\times10^{-7}$ \\
+\midrule
+Test & Greedy & 22.59\% & & & \\
+ & Full plug-in & 24.46\% & $+1.87$ \; [$+1.06$, $+2.68$] (95\%) & 778 / 610 & $7.2\times10^{-6}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The full plug-in raised the validation win rate from 22.47\% to 24.56\% and passed its criterion;
+the early build search alone gained 0.81 points and did not (Table~\ref{tab:search}). The safety
+search was never played alone; on top of the early search it added a further 1.28 points. With the configuration frozen, we played the sealed test split once, greedily and
+with the full plug-in. The gain reproduced: the win rate rose from 22.59\% to 24.46\% and blinds
+cleared from 14.61 to 15.20. The gains that the ledgers estimated for single decisions were about
+three times those measured in complete games; when the search acts at every gated decision, a
+later searched decision may recover part of what an earlier one would have gained. A build
+search for antes 3 to 8 showed no gain distinguishable from zero and was not installed. The full
+plug-in spends 2{,}256 network evaluations per game against 184 for greedy play, and it reads the
+game only through the public state; a test that replaces the hidden state of the game being played
+checks that the search's choice does not change.

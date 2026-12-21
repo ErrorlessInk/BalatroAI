@@ -1,0 +1,5 @@
+{
+ "build": [{"p_top": 0.9, "max_ante": 2, "top_k": 3, "p_min": 0.02, "shops": 1, "leaf": "value", "rounds": [2, 2], "z": 0, "keep_z": 0}],
+ "round": {"p_top": 1.01, "p_min": 0, "top_k": 3, "shops": 1, "leaf": "clear", "tie": "value", "risk_worlds": 4, "rounds": [8], "drop": false, "z": 0},
+ "seed": 0
+}

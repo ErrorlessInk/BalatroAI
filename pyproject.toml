@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "balatro-ai"
+version = "0.1.0"
+description = "Public-information Balatro Transformer training, evaluation and live monitoring"
+requires-python = ">=3.12"
+dependencies = ["numpy>=2,<3", "torch>=2.8,<3", "jackdaw==0.3.2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "maturin>=1.9"]
+
+[tool.setuptools.packages.find]
+include = ["balatro_ai*"]
+
+[tool.setuptools.package-data]
+balatro_ai = ["static/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

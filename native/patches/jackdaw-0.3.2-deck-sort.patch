@@ -1,0 +1,38 @@
+--- a/crates/jackdaw-core/src/player_view.rs
++++ b/crates/jackdaw-core/src/player_view.rs
+@@ -148,7 +148,7 @@
+             _ => 3,
+         }),
+         rank: std::cmp::Reverse(base.map_or(0, |b| b.value.id())),
+-        rest: entry.to_string(),
++        rest: String::new(),
+     };
+     (order, entry)
+ }
+@@ -170,7 +170,25 @@
+             entries.push(deck_entry(c, a == AreaId::Deck || c.wheel_flipped));
+         }
+     }
+-    entries.sort_by(|x, y| x.0.cmp(&y.0));
++    // The order of `DeckKey` (suit, rank, then the entry's text). The text breaks ties only,
++    // so it is written out only for cards that share their suit and rank with another (a
++    // copied card, Stone Cards): the same order, without serialising every entry.
++    entries.sort_by(|x, y| (x.0.suit, x.0.rank).cmp(&(y.0.suit, y.0.rank)));
++    let mut start = 0;
++    while start < entries.len() {
++        let mut end = start + 1;
++        while end < entries.len() && (entries[end].0.suit, entries[end].0.rank) == (entries[start].0.suit, entries[start].0.rank) {
++            end += 1;
++        }
++        if end - start > 1 {
++            let run = &mut entries[start..end];
++            for e in run.iter_mut() {
++                e.0.rest = e.1.to_string();
++            }
++            run.sort_by(|x, y| x.0.rest.cmp(&y.0.rest));
++        }
++        start = end;
++    }
+     Value::Array(entries.into_iter().map(|(_, v)| v).collect())
+ }
+ 

@@ -1,0 +1,240 @@
+{
+ "note": "How large the noise is at each level, from stored game rows: the luck of the games, the jitter of a training",
+ "luck": [
+  {
+   "what": "one point of the general line, 9,000 games (u3496)",
+   "rows": "runs/gold/deck-general-quarter-all-eval/u3496",
+   "games": 9000,
+   "win": 0.22466666666666665,
+   "win_half_width": 0.008623280123417263,
+   "blinds": 14.646,
+   "blinds_half_width": 0.15666771359153497
+  },
+  {
+   "what": "one fork point, 2,400 games (c2 control, u704)",
+   "rows": "runs/gold-forks4-track/c2-ctrl-a/u704",
+   "games": 2400,
+   "win": 0.005833333333333334,
+   "win_half_width": 0.003047396350899519,
+   "blinds": 12.307916666666667,
+   "blinds_half_width": 0.18836096716921
+  }
+ ],
+ "jitter": [
+  {
+   "what": "quarter step, flat stretch, 32 updates apart",
+   "folder": "runs/gold/deck-general-quarter-all-eval",
+   "updates": [
+    3176,
+    3208,
+    3240,
+    3272,
+    3304,
+    3336,
+    3368,
+    3400,
+    3432,
+    3464,
+    3496
+   ],
+   "points": 11,
+   "win_sd": 0.0020271446361772166,
+   "blinds_sd": 0.06998561500422526,
+   "neighbour_win_abs": 0.0020666666666666667,
+   "neighbour_blinds_abs": 0.057177777777777786,
+   "neighbour_win_half_width": 0.007008140754632538,
+   "neighbour_blinds_half_width": 0.10042020614983382
+  },
+  {
+   "what": "quarter step, flat stretch, 128 updates apart",
+   "folder": "runs/gold/deck-general-quarter-all-eval",
+   "updates": [
+    3112,
+    3240,
+    3368,
+    3496
+   ],
+   "points": 4,
+   "win_sd": 0.0012418458317999298,
+   "blinds_sd": 0.06712713660760367,
+   "neighbour_win_abs": 0.001037037037037037,
+   "neighbour_blinds_abs": 0.06359259259259259,
+   "neighbour_win_half_width": 0.007279771972351522,
+   "neighbour_blinds_half_width": 0.11214533335137918
+  },
+  {
+   "what": "full step, plateau, about 128 updates apart",
+   "folder": "runs/gold/deck-mainpts-eval",
+   "updates": [
+    2032,
+    2160,
+    2288,
+    2352
+   ],
+   "points": 4,
+   "win_sd": 0.004041960979483934,
+   "blinds_sd": 0.06974716242734659,
+   "neighbour_win_abs": 0.005407407407407407,
+   "neighbour_blinds_abs": 0.05811111111111111,
+   "neighbour_win_half_width": 0.007585042432156165,
+   "neighbour_blinds_half_width": 0.12654145381407306
+  }
+ ],
+ "pairs": [
+  {
+   "level": "same recipe and seed, other machine",
+   "what": "c2 control (laptop) vs r1 control (remote machine), seed 88101, from u640",
+   "first": "runs/gold-forks4-track/c2-ctrl-a/u704",
+   "second": "runs/remote-forks-track/r1-ctrl-a/u704",
+   "games": 2400,
+   "win": 0.0016666666666666668,
+   "win_half_width": 0.00416453306495615,
+   "blinds": -0.0175,
+   "blinds_half_width": 0.18632703172791587
+  },
+  {
+   "level": "same recipe, other seed",
+   "what": "b1 controls, seed 88101 vs 88102, 64 updates from u224",
+   "first": "runs/gold-forks4-track/b1-ctrl-a/u288",
+   "second": "runs/gold-forks4-track/b1-ctrl-b/u288",
+   "games": 2400,
+   "win": 0.0008333333333333334,
+   "win_half_width": 0.00200055559417332,
+   "blinds": 0.03375,
+   "blinds_half_width": 0.17918776902944936
+  },
+  {
+   "level": "same recipe, other seed",
+   "what": "c2 controls, seed 88101 vs 88102, 64 updates from u640",
+   "first": "runs/gold-forks4-track/c2-ctrl-a/u704",
+   "second": "runs/gold-forks4-track/c2-ctrl-b/u704",
+   "games": 2400,
+   "win": -0.0004166666666666667,
+   "win_half_width": 0.003917376472596006,
+   "blinds": -0.01375,
+   "blinds_half_width": 0.19317552087778272
+  },
+  {
+   "level": "same recipe, other seed",
+   "what": "c5 controls, seed 88101 vs 88102, to u1088",
+   "first": "runs/gold-forks4-track/c5-ctrl-a/u1088",
+   "second": "runs/gold-forks4-track/c5-ctrl-b/u1088",
+   "games": 2400,
+   "win": 0.00125,
+   "win_half_width": 0.007441569833120858,
+   "blinds": -0.15708333333333332,
+   "blinds_half_width": 0.19606089090225928
+  },
+  {
+   "level": "same recipe, other seed",
+   "what": "lr1 controls, seed 88101 vs 88102, 64 updates from u3840",
+   "first": "runs/gold-forks4-track/lr1-ctrl-a/u3904",
+   "second": "runs/gold-forks4-track/lr1-ctrl-b/u3904",
+   "games": 2400,
+   "win": -0.007916666666666667,
+   "win_half_width": 0.012729284932627654,
+   "blinds": -0.3575,
+   "blinds_half_width": 0.23819061543863268
+  },
+  {
+   "level": "same recipe, other seed",
+   "what": "p5 controls, seed 88101 vs 88102, to u5520",
+   "first": "runs/gold-forks4-track/p5-ctrl-a/u5520",
+   "second": "runs/gold-forks4-track/p5-ctrl-b/u5520",
+   "games": 2400,
+   "win": -0.007083333333333333,
+   "win_half_width": 0.01324383481645854,
+   "blinds": 0.19416666666666665,
+   "blinds_half_width": 0.24693549496575926
+  },
+  {
+   "level": "same recipe, other seed",
+   "what": "main line u640-u704 (seed 88008) vs c2 control (seed 88101), from u640",
+   "first": "runs/gold-main-avg2400-track/u704",
+   "second": "runs/gold-forks4-track/c2-ctrl-a/u704",
+   "games": 2400,
+   "win": -0.0016666666666666668,
+   "win_half_width": 0.00416453306495615,
+   "blinds": -0.01125,
+   "blinds_half_width": 0.18706223274817088
+  }
+ ],
+ "training": [
+  {
+   "what": "six same-recipe pairs forked from the save of update 3,840, scored at u3904",
+   "groups": [
+    [
+     "lr1-ctrl-a",
+     "lr1-ctrl-b"
+    ],
+    [
+     "lr1-lr50-a",
+     "lr1-lr50-b"
+    ],
+    [
+     "lr1-lr25-a",
+     "lr1-lr25-b"
+    ],
+    [
+     "w2-cub-a",
+     "w2-cub-b"
+    ],
+    [
+     "dp1-a",
+     "dp1-b"
+    ],
+    [
+     "rp1-a",
+     "rp1-b"
+    ]
+   ],
+   "games": 2400,
+   "win": {
+    "training_sd": 0.0032236720532817006,
+    "scoring_sd": 0.004541635939990025,
+    "df": 6,
+    "detectable": 0.015594395954482665,
+    "detectable_training_only": 0.00902628174918876
+   },
+   "blinds": {
+    "training_sd": 0.1247702951722158,
+    "scoring_sd": 0.08389874611724268,
+    "df": 6,
+    "detectable": 0.42099400123288455,
+    "detectable_training_only": 0.34935682648220423
+   }
+  },
+  {
+   "what": "the three pairs of the step-size round (lr1) alone",
+   "groups": [
+    [
+     "lr1-ctrl-a",
+     "lr1-ctrl-b"
+    ],
+    [
+     "lr1-lr50-a",
+     "lr1-lr50-b"
+    ],
+    [
+     "lr1-lr25-a",
+     "lr1-lr25-b"
+    ]
+   ],
+   "games": 2400,
+   "win": {
+    "training_sd": 0.004449709724457317,
+    "scoring_sd": 0.004457602747773619,
+    "df": 3,
+    "detectable": 0.017635585867469473,
+    "detectable_training_only": 0.012459187228480486
+   },
+   "blinds": {
+    "training_sd": 0.14180483090857746,
+    "scoring_sd": 0.08010110726259324,
+    "df": 3,
+    "detectable": 0.4560201881902128,
+    "detectable_training_only": 0.3970535265440169
+   }
+  }
+ ]
+}

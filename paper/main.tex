@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage[round]{natbib}
+\usepackage{hyperref}
+
+\title{What Keeps Reinforcement Learning Improving in a Luck-Dominated Game That Is Almost Always
+Lost? An Empirical Study on Balatro at Gold Stake}
+\author{Xinrui Huang \\ \texttt{jh1924@ic.ac.uk}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In Balatro at gold stake a game takes our agent 184 decisions on average, future cards and shops
+are hidden, and most games are lost. We report an empirical study of reinforcement learning here,
+on one system whose design follows earlier work: an entity transformer chooses among legal actions
+whose immediate consequences the simulator computes from public information, trained with PPO on
+fifteen decks without human data or search in training. In a three-seed ablation from random
+weights, removing this computation, which also ranks the plays offered, cost 1.2 blinds after 128
+updates; the gap narrowed with twice the training. Two findings follow. First, after a plateau of
+some 700 updates, most with a quarter of the later batch, cutting the learning rate to a quarter
+was followed by a new rise. A control from the same save, with the later batch and two runs per
+step size, shows that runs at the old step rose too, by 1.1 points of win rate, and small-step runs
+another 1.1 points (0.1 to 2.1 over four runs). Both seeds favoured the small step, but an interval
+over the two seed pairs includes zero; the gap appeared within 33 updates, so the control shows a
+higher level, not faster learning. Second, much of the outcome belongs to the game: among related
+models on the same games, the game held 54\% of the variance of winning and 62\% of that of blinds
+cleared at about 22\% won (40\% and 59\% at 3\%), and a change's result on one seed could lie
+outside its paired interval on another. As is advised for deep reinforcement learning in general,
+we recommend judging changes on fixed games with pooled snapshots, more than one training seed and
+a rule written before the result. The final model wins 22.6\% of 9{,}000 test games opened once,
+and 24.5\% with a decision-time search on the public state. We list 57 changes tried and not kept.
+\end{abstract}
+
+\input{sections/intro}
+\input{sections/related}
+\input{sections/system}
+\input{sections/evaluation}
+\input{sections/learning}
+\input{sections/luck}
+\input{sections/results}
+\input{sections/analysis}
+\input{sections/limitations}
+\input{sections/conclusion}
+\input{sections/statements}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\input{sections/appendix}
+
+\end{document}

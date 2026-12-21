@@ -1,0 +1,99 @@
+\section{Evaluation protocol in detail}
+\label{app:evaluation}
+
+This appendix gives the full account of Section~\ref{sec:evaluation}.
+
+At gold stake the agent loses about four games in five, and which games it loses depends heavily on
+the seed. The differences that decided our training choices were between half a percentage point
+and two points of win rate. A protocol that can resolve differences of that size has to remove
+every source of variation it can. Ours fixes the games, compares models game by game, scores an
+average of snapshots instead of a single one, and fixes the decision rule before the numbers exist.
+
+\paragraph{Fixed games.}
+A game is identified by a split (validation or test), a deck, a stake and an index. Its hidden seed
+is a hash of that identity under a fixed scheme name. The seed is passed to the simulator only and
+is never an input of the policy. Evaluation seeds are strings with their own prefix, whereas
+training seeds are sixteen hexadecimal digits drawn by the simulator, so no evaluation game can
+occur in training. The consequence features draw samples of their own
+(Section~\ref{sec:system}); in evaluation these draws come from a second stream that is keyed by
+the game's identity and not by its hidden seed.
+
+Unless stated otherwise, a score is the result of greedy play on 9{,}000 validation games at gold
+stake: 600 identities for each of the fifteen decks, the same 9{,}000 for every model. We report
+the win rate (the game is won when the boss blind of ante~8 is beaten) and the mean number of
+blinds cleared, which separates models that almost never win. Blinds cleared is the position of the
+furthest blind beaten, from 0 to 24; the small and big blind of an ante can be skipped, and skipped
+blinds before the furthest one beaten count as passed. A game that reaches the step limit without
+ending counts as a loss. So does a game that the simulator ends as stuck, at the blind it had
+reached: the game itself can leave a run without a legal move, for example when an Arcana pack
+cannot be skipped and its cards need a hand that Immolate has destroyed. One greedy validation
+game of the final model ended this way, two in each arm of the search's acceptance run, and two of
+the 9{,}000 test games in each arm.
+
+\paragraph{Averaged snapshots.}
+Early in the project we scored single snapshots on 600 games and found that consecutive snapshots
+of one run moved by about 0.3 blinds in either direction, no less than the interval that 600 paired
+games give. Since then a scored point is the average of the weights of four consecutive snapshots,
+and a single snapshot is never compared with another. The final model is such an average.
+
+\paragraph{Paired differences.}
+Two models are compared on the games both have played. For each game we take the difference in the
+outcome (won or lost) and in the blinds cleared, and report the mean difference with a 95\%
+interval from the spread across games, or from a bootstrap over games. For wins we also report the
+numbers of games that only one of the two models won and the exact McNemar
+test~\citep{mcnemar1947note} on them. Both models play a game from the same hidden seed and so
+start from the same deal, but their actions change what follows: a discard changes which cards are
+drawn next, and a reroll or an opened pack takes from the random streams, so later draws and shops
+can differ. The difference cancels the luck that the two games share, not all of it.
+
+\paragraph{How far a single point moves.}
+Even on 9{,}000 paired games one point is a noisy reading of a training run. Four successive points
+of the general model, taken over 320 updates in which training made no progress, scored 20.27\%,
+19.79\%, 19.50\% and 20.36\%. A decision that compared the last of these with the next point after
+a change would have been decided by this scatter. Decisions about the main training run therefore
+read four points on each side of a change, pooled per game before the difference is taken; the
+comparison in Section~\ref{sec:learning} of the points before and after the change of step
+size had a half-width of 0.44 points of win rate and 0.08 blinds.
+
+\paragraph{The score does not depend on the machine.}
+Points were scored on three machines and in different batch layouts. When the same averaged model
+was scored on two of them, once deck by deck beside a running trainer and once as a single batch of
+9{,}000 games, every game ended with the same outcome, the same number of blinds cleared and the
+same number of decisions. The check was repeated before the step-size control of
+Section~\ref{sec:learning}, whose points are not scored on the machine that scored the final
+line: one point of the final line (update 2{,}984) was scored again on the machine of the control,
+and all 9{,}000 games agreed with the earlier scoring
+in outcome, blinds cleared and number of decisions. Points from different machines are therefore
+compared directly.
+
+\paragraph{Validation and test.}
+Test games come from the same seed scheme under the split name \emph{test}, so a test game shares
+nothing with the validation game of the same index. Validation games use indices 60{,}000 to
+60{,}599 of each deck and test games 70{,}000 to 70{,}599. The regular scoring program can only produce
+validation seeds; the one program that can play test games refuses to unless two separate options
+are given. The test split was opened once, after the final model and the
+search configuration were frozen, for the single comparison of Section~\ref{sec:search}; nothing
+was chosen on its result, and no test game has been played since. Every other number in this paper
+is a validation number. Validation games did guide decisions during training. The final model,
+however, was not selected by its score: it is the last point of the regular scoring grid before
+training was stopped.
+
+\paragraph{Rules and when they were written.}
+For the comparisons from which this paper draws conclusions (the plateau rule of the final line,
+the step-size control, the one-deck comparison, the from-scratch ablation and the acceptance of the
+search component), the criterion was written into a dated project record under version control:
+which points are compared, on which games, and which interval must exclude zero. For the plateau
+rule, the one-deck comparison, the ablation and the search it was written before the corresponding
+games were scored. The step-size control is the exception. Its verdict window was adopted after the
+first small-step line had been scored there, though before any old-step line existed; the
+supplement on the spread between runs was added when both lines of the first seed had been scored;
+and the way of reporting that spread was fixed when three of the four lines had been scored at the
+verdict points. Appendix~\ref{app:rules} gives these rules with their commits, their times and what
+was known when each was written. Not every change to the main training run had such a rule. The two changes of the batch
+after update 2{,}258 were made without a paired test, and the cut of the step at update 2{,}375
+entered the main line as the control arm of a one-deck experiment and was judged under that
+experiment's rule (Table~\ref{tab:negative}, row 54). Of the 57 changes that were not kept, 16 had a
+rule written before the result, 4 had none, and for the other 37 the record does not show one.
+Results that missed their criterion are reported as numbers without a conclusion. In one case the criterion
+itself turned out to be finer than the instrument could resolve; Section~\ref{sec:search} describes
+that case and the single exception it led to.

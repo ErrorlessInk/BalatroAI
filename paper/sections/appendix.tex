@@ -1,0 +1,34 @@
+\input{sections/app_system}
+\FloatBarrier
+\input{sections/app_evaluation}
+\FloatBarrier
+\input{sections/app_learning}
+\FloatBarrier
+\input{sections/app_luck}
+\FloatBarrier
+
+\section{Fork comparisons}
+\label{app:forks}
+
+Table~\ref{tab:forks} lists the fork comparisons of the teacher's training, grouped by the save
+they forked from and scored with the protocol of Section~\ref{sec:luck}: a four-snapshot average on
+2{,}400 gold games, paired by game with the no-change arm of the same save and seed. The rounds from
+updates 1{,}024, 3{,}840 and 5{,}456 were judged by the two-round rule of that section, and their
+verdicts are also rows of Table~\ref{tab:negative}. An arm appears once for every control it was
+compared with. Arms whose own run or whose control did not finish are listed without a result. Two
+runs are left out: an arm of the last round that was never compared with its control, because its
+second seed was not run, and a check that scored the teacher, without further training, with the
+input that one arm removed switched off.
+
+\input{data/fork_longtable}
+
+\FloatBarrier
+\input{sections/app_results}
+\FloatBarrier
+\input{sections/app_search}
+\FloatBarrier
+\input{sections/app_analysis}
+\FloatBarrier
+\input{sections/app_negative}
+\FloatBarrier
+\input{sections/app_rules}

@@ -1,0 +1,78 @@
+{\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{@{}lp{2.0cm}p{3.0cm}lcp{2.1cm}cc@{}}
+\caption{Fork comparisons, grouped by the save they forked from. Blinds are the mean blinds cleared by control (C) and arm (A), Difference is their paired difference with its 95\% interval, and the last two columns count games won. Seeds 88101 and 88102 are the first and second seed of a round.}\label{tab:forks}\\
+\toprule
+Arm & Paired with & Change & Seed & \begin{tabular}[b]{@{}c@{}}Blinds\\{}(C / A)\end{tabular} & \begin{tabular}[b]{@{}c@{}}Difference\\{}[95\% interval]\end{tabular} & \begin{tabular}[b]{@{}c@{}}Wins\\{}(A / C)\end{tabular} & \begin{tabular}[b]{@{}c@{}}Gained\\{}/ lost\end{tabular} \\
+\midrule
+\endfirsthead
+\toprule
+Arm & Paired with & Change & Seed & \begin{tabular}[b]{@{}c@{}}Blinds\\{}(C / A)\end{tabular} & \begin{tabular}[b]{@{}c@{}}Difference\\{}[95\% interval]\end{tabular} & \begin{tabular}[b]{@{}c@{}}Wins\\{}(A / C)\end{tabular} & \begin{tabular}[b]{@{}c@{}}Gained\\{}/ lost\end{tabular} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{8}{@{}p{\textwidth}@{}}{\emph{From update 224, scored at update 288}} \\
+b1-lam-a & \raggedright b1-ctrl-a & \raggedright gae\_lambda 0.98 $\to$ 0.995 & 88101 & 11.57 / 11.55 & $-0.02$ \newline \mbox{[$-0.20$, $+0.15$]} & 2 / 2 & +2 / $-$2 \tabularnewline
+b1-h256-a & \raggedright b1-ctrl-a & \raggedright horizon 128 $\to$ 256 (lanes 2048 $\to$ 1024) & 88101 & 11.57 / 11.68 & $+0.11$ \newline \mbox{[$-0.06$, $+0.28$]} & 4 / 2 & +4 / $-$2 \tabularnewline
+m1-money-a & \raggedright b1-ctrl-a & \raggedright money columns (48 $\to$ 52 candidate columns) & 88101 & 11.57 / 11.67 & $+0.10$ \newline \mbox{[$-0.07$, $+0.27$]} & 2 / 2 & +1 / $-$1 \tabularnewline
+p1-ent-a & \raggedright b1-ctrl-a & \raggedright entropy\_coef 0.01 $\to$ 0.003 & 88101 & 11.57 / 11.75 & $+0.18$ \newline \mbox{[$+0.01$, $+0.34$]} & 2 / 2 & +1 / $-$1 \tabularnewline
+b1-lam-b & \raggedright b1-ctrl-b & \raggedright gae\_lambda 0.98 $\to$ 0.995 & 88102 & \multicolumn{4}{l}{no result: arm or control not run to the end} \tabularnewline
+b1-h256-b & \raggedright b1-ctrl-b & \raggedright horizon 128 $\to$ 256 (lanes 2048 $\to$ 1024) & 88102 & 11.60 / 11.69 & $+0.09$ \newline \mbox{[$-0.08$, $+0.27$]} & 3 / 4 & +2 / $-$3 \tabularnewline
+m1-money-b & \raggedright b1-ctrl-b & \raggedright money columns (48 $\to$ 52 candidate columns) & 88102 & 11.60 / 11.76 & $+0.15$ \newline \mbox{[$-0.02$, $+0.33$]} & 5 / 4 & +5 / $-$4 \tabularnewline
+p1-ent-b & \raggedright b1-ctrl-b & \raggedright entropy\_coef 0.01 $\to$ 0.003 & 88102 & 11.60 / 11.68 & $+0.08$ \newline \mbox{[$-0.10$, $+0.26$]} & 4 / 4 & +4 / $-$4 \tabularnewline
+\multicolumn{8}{@{}p{\textwidth}@{}}{\emph{From update 640, scored at update 704 (arms with more data per update earlier, after the same number of decisions)}} \\
+c2-clip-a & \raggedright c2-ctrl-a & \raggedright clip\_ratio 0.2 $\to$ 0.1 & 88101 & 12.31 / 12.54 & $+0.23$ \newline \mbox{[$+0.05$, $+0.42$]} & 24 / 14 & +20 / $-$10 \tabularnewline
+c2-ep1-a & \raggedright c2-ctrl-a & \raggedright epochs 2 $\to$ 1 & 88101 & 12.31 / 12.72 & $+0.41$ \newline \mbox{[$+0.22$, $+0.61$]} & 22 / 14 & +18 / $-$10 \tabularnewline
+c2-clip-b & \raggedright c2-ctrl-b & \raggedright clip\_ratio 0.2 $\to$ 0.1 & 88102 & 12.29 / 12.53 & $+0.24$ \newline \mbox{[$+0.05$, $+0.43$]} & 16 / 13 & +14 / $-$11 \tabularnewline
+c2-ep1-b & \raggedright c2-ctrl-b & \raggedright epochs 2 $\to$ 1 & 88102 & 12.29 / 12.65 & $+0.35$ \newline \mbox{[$+0.17$, $+0.54$]} & 25 / 13 & +19 / $-$7 \tabularnewline
+r1-x2-a & \raggedright r1-ctrl-a & \raggedright data per update x2 (lanes 2048 $\to$ 4096), equal decisions & 88101 & 12.29 / 12.42 & $+0.13$ \newline \mbox{[$-0.06$, $+0.31$]} & 22 / 18 & +17 / $-$13 \tabularnewline
+r1-x2-a & \raggedright c2-ctrl-a (laptop) & \raggedright data per update x2 (lanes 2048 $\to$ 4096), equal decisions & 88101 & 12.31 / 12.42 & $+0.11$ \newline \mbox{[$-0.08$, $+0.31$]} & 22 / 14 & +20 / $-$12 \tabularnewline
+r1-x4-a & \raggedright r1-ctrl-a & \raggedright data per update x4 (lanes 2048 $\to$ 8192), equal decisions & 88101 & 12.29 / 12.45 & $+0.16$ \newline \mbox{[$-0.03$, $+0.34$]} & 18 / 18 & +16 / $-$16 \tabularnewline
+r1-x4-a & \raggedright c2-ctrl-a (laptop) & \raggedright data per update x4 (lanes 2048 $\to$ 8192), equal decisions & 88101 & 12.31 / 12.45 & $+0.14$ \newline \mbox{[$-0.05$, $+0.33$]} & 18 / 14 & +16 / $-$12 \tabularnewline
+r1-x2-b & \raggedright r1-ctrl-b & \raggedright data per update x2 (lanes 2048 $\to$ 4096), equal decisions & 88102 & \multicolumn{4}{l}{no result: arm or control not run to the end} \tabularnewline
+r1-x2-b & \raggedright c2-ctrl-b (laptop) & \raggedright data per update x2 (lanes 2048 $\to$ 4096), equal decisions & 88102 & 12.29 / 12.33 & $+0.04$ \newline \mbox{[$-0.16$, $+0.22$]} & 18 / 13 & +13 / $-$8 \tabularnewline
+r1-x4-b & \raggedright r1-ctrl-b & \raggedright data per update x4 (lanes 2048 $\to$ 8192), equal decisions & 88102 & \multicolumn{4}{l}{no result: arm or control not run to the end} \tabularnewline
+r1-x4-b & \raggedright c2-ctrl-b (laptop) & \raggedright data per update x4 (lanes 2048 $\to$ 8192), equal decisions & 88102 & 12.29 / 12.45 & $+0.15$ \newline \mbox{[$-0.03$, $+0.34$]} & 15 / 13 & +13 / $-$11 \tabularnewline
+r1-ctrl-a & \raggedright c2-ctrl-a (laptop) & \raggedright none: same recipe on the remote machine & 88101 & 12.31 / 12.29 & $-0.02$ \newline \mbox{[$-0.20$, $+0.18$]} & 18 / 14 & +15 / $-$11 \tabularnewline
+r1-x2-a & \raggedright main line u640-u704 (seed 88008) & \raggedright data per update x2 (lanes 2048 $\to$ 4096), equal decisions & 88101 & 12.32 / 12.42 & $+0.10$ \newline \mbox{[$-0.08$, $+0.29$]} & 22 / 18 & +19 / $-$15 \tabularnewline
+r1-x4-a & \raggedright main line u640-u704 (seed 88008) & \raggedright data per update x4 (lanes 2048 $\to$ 8192), equal decisions & 88101 & 12.32 / 12.45 & $+0.13$ \newline \mbox{[$-0.06$, $+0.31$]} & 18 / 18 & +18 / $-$18 \tabularnewline
+r1-x2-b & \raggedright main line u640-u704 (seed 88008) & \raggedright data per update x2 (lanes 2048 $\to$ 4096), equal decisions & 88102 & 12.32 / 12.33 & $+0.01$ \newline \mbox{[$-0.18$, $+0.19$]} & 18 / 18 & +14 / $-$14 \tabularnewline
+r1-x4-b & \raggedright main line u640-u704 (seed 88008) & \raggedright data per update x4 (lanes 2048 $\to$ 8192), equal decisions & 88102 & 12.32 / 12.45 & $+0.13$ \newline \mbox{[$-0.06$, $+0.32$]} & 15 / 18 & +12 / $-$15 \tabularnewline
+r2-ep1-c & \raggedright r1-ctrl-a (remote, seed 88101) & \raggedright epochs 2 $\to$ 1 & 88103 & 12.29 / 12.56 & $+0.27$ \newline \mbox{[$+0.09$, $+0.45$]} & 23 / 18 & +21 / $-$16 \tabularnewline
+r2-ep1x4-a & \raggedright c2-ep1-a (one epoch alone, laptop) & \raggedright data per update x4 on top of one epoch & 88101 & 12.72 / 12.34 & $-0.38$ \newline \mbox{[$-0.55$, $-0.20$]} & 13 / 22 & +7 / $-$16 \tabularnewline
+r2-ep1clip-a & \raggedright c2-ep1-a (one epoch alone, laptop) & \raggedright clip 0.1 on top of one epoch & 88101 & 12.72 / 12.53 & $-0.18$ \newline \mbox{[$-0.35$, $-0.01$]} & 21 / 22 & +17 / $-$18 \tabularnewline
+r1-x4-a & \raggedright r1-ctrl-a (remote, seed 88101) & \raggedright data per update x4 (lanes 2048 $\to$ 8192), equal decisions & 88101 & 12.29 / 12.45 & $+0.16$ \newline \mbox{[$-0.03$, $+0.34$]} & 18 / 18 & +16 / $-$16 \tabularnewline
+r1-x4-b & \raggedright r1-ctrl-a (remote, seed 88101) & \raggedright data per update x4 (lanes 2048 $\to$ 8192), equal decisions & 88102 & 12.29 / 12.45 & $+0.16$ \newline \mbox{[$-0.02$, $+0.34$]} & 15 / 18 & +13 / $-$16 \tabularnewline
+r3-ep1ent-a & \raggedright c2-ep1-a (one epoch alone, laptop) & \raggedright entropy 0.003 on top of one epoch & 88101 & \multicolumn{4}{l}{no result: arm or control not run to the end} \tabularnewline
+r3-ep1mb4096-a & \raggedright c2-ep1-a (one epoch alone, laptop) & \raggedright minibatch 4096 on top of one epoch & 88101 & \multicolumn{4}{l}{no result: arm or control not run to the end} \tabularnewline
+r2-ep1clip-a & \raggedright c2-clip-a (clip alone, laptop) & \raggedright one epoch on top of clip 0.1 & 88101 & 12.54 / 12.53 & $-0.01$ \newline \mbox{[$-0.18$, $+0.16$]} & 21 / 24 & +16 / $-$19 \tabularnewline
+\multicolumn{8}{@{}p{\textwidth}@{}}{\emph{From update 1{,}024, scored at update 1{,}088}} \\
+c5-crit-a & \raggedright c5-ctrl-a & \raggedright separate critic: a copy of the network computes the advantages & 88101 & 13.19 / 13.08 & $-0.11$ \newline \mbox{[$-0.30$, $+0.08$]} & 81 / 70 & +48 / $-$37 \tabularnewline
+c5-ent-a & \raggedright c5-ctrl-a & \raggedright entropy\_coef 0.01 $\to$ 0.003 & 88101 & 13.19 / 12.94 & $-0.26$ \newline \mbox{[$-0.45$, $-0.06$]} & 77 / 70 & +50 / $-$43 \tabularnewline
+c5-hid-a & \raggedright c5-ctrl-a & \raggedright separate critic that also reads the next 32 draws & 88101 & 13.19 / 12.96 & $-0.23$ \newline \mbox{[$-0.42$, $-0.04$]} & 79 / 70 & +48 / $-$39 \tabularnewline
+c5-pv-a & \raggedright c5-ctrl-a & \raggedright privileged value head that reads the next 32 draws & 88101 & 13.19 / 13.06 & $-0.14$ \newline \mbox{[$-0.34$, $+0.06$]} & 86 / 70 & +56 / $-$40 \tabularnewline
+c5-blind-a & \raggedright c5-ctrl-a & \raggedright separate critic that reads the next 32 draws and the next blind's result & 88101 & 13.19 / 13.04 & $-0.15$ \newline \mbox{[$-0.34$, $+0.04$]} & 82 / 70 & +51 / $-$39 \tabularnewline
+d1-hard-a & \raggedright c5-ctrl-a & \raggedright three times the games on the six weakest decks & 88101 & 13.19 / 12.80 & $-0.40$ \newline \mbox{[$-0.59$, $-0.21$]} & 72 / 70 & +40 / $-$38 \tabularnewline
+w1-lin-a & \raggedright c5-ctrl-a & \raggedright linear progress reward instead of squared & 88101 & 13.19 / 13.05 & $-0.15$ \newline \mbox{[$-0.34$, $+0.05$]} & 85 / 70 & +58 / $-$43 \tabularnewline
+w1-cub-a & \raggedright c5-ctrl-a & \raggedright cubic progress reward instead of squared & 88101 & 13.19 / 12.88 & $-0.32$ \newline \mbox{[$-0.51$, $-0.11$]} & 89 / 70 & +55 / $-$36 \tabularnewline
+c5-crit-b & \raggedright c5-ctrl-b & \raggedright separate critic: a copy of the network computes the advantages & 88102 & 13.04 / 13.15 & $+0.12$ \newline \mbox{[$-0.08$, $+0.31$]} & 86 / 73 & +59 / $-$46 \tabularnewline
+c5-ent-b & \raggedright c5-ctrl-b & \raggedright entropy\_coef 0.01 $\to$ 0.003 & 88102 & 13.04 / 13.16 & $+0.12$ \newline \mbox{[$-0.08$, $+0.33$]} & 85 / 73 & +55 / $-$43 \tabularnewline
+c5-pv-b & \raggedright c5-ctrl-b & \raggedright privileged value head that reads the next 32 draws & 88102 & 13.04 / 12.81 & $-0.23$ \newline \mbox{[$-0.43$, $-0.04$]} & 91 / 73 & +60 / $-$42 \tabularnewline
+d1-hard-b & \raggedright c5-ctrl-b & \raggedright three times the games on the six weakest decks & 88102 & 13.04 / 13.00 & $-0.04$ \newline \mbox{[$-0.23$, $+0.15$]} & 89 / 73 & +54 / $-$38 \tabularnewline
+w1-lin-b & \raggedright c5-ctrl-b & \raggedright linear progress reward instead of squared & 88102 & 13.04 / 13.10 & $+0.06$ \newline \mbox{[$-0.13$, $+0.26$]} & 79 / 73 & +57 / $-$51 \tabularnewline
+w1-cub-b & \raggedright c5-ctrl-b & \raggedright cubic progress reward instead of squared & 88102 & 13.04 / 13.03 & $-0.01$ \newline \mbox{[$-0.21$, $+0.19$]} & 91 / 73 & +53 / $-$35 \tabularnewline
+\multicolumn{8}{@{}p{\textwidth}@{}}{\emph{From update 3{,}840, scored at update 3{,}904}} \\
+lr1-lr50-a & \raggedright lr1-ctrl-a & \raggedright learning rate 3e-4 $\to$ 1.5e-4 & 88101 & 13.25 / 13.19 & $-0.06$ \newline \mbox{[$-0.29$, $+0.17$]} & 272 / 279 & +118 / $-$125 \tabularnewline
+lr1-lr25-a & \raggedright lr1-ctrl-a & \raggedright learning rate 3e-4 $\to$ 7.5e-5 & 88101 & 13.25 / 13.14 & $-0.11$ \newline \mbox{[$-0.34$, $+0.11$]} & 290 / 279 & +128 / $-$117 \tabularnewline
+w2-cub-a & \raggedright lr1-ctrl-a & \raggedright cubic progress reward instead of squared & 88101 & 13.25 / 12.49 & $-0.76$ \newline \mbox{[$-1.00$, $-0.51$]} & 276 / 279 & +132 / $-$135 \tabularnewline
+dp1-a & \raggedright lr1-ctrl-a & \raggedright 6 $\to$ 8 layers (identity initialisation) & 88101 & 13.25 / 12.98 & $-0.27$ \newline \mbox{[$-0.50$, $-0.05$]} & 267 / 279 & +116 / $-$128 \tabularnewline
+rp1-a & \raggedright lr1-ctrl-a & \raggedright replay of lost games (fraction 0.3) & 88101 & 13.25 / 13.17 & $-0.08$ \newline \mbox{[$-0.31$, $+0.16$]} & 258 / 279 & +105 / $-$126 \tabularnewline
+la0-a & \raggedright lr1-ctrl-a & \raggedright no lookahead & 88101 & 13.25 / 12.18 & $-1.07$ \newline \mbox{[$-1.32$, $-0.82$]} & 216 / 279 & +91 / $-$154 \tabularnewline
+lr1-lr50-b & \raggedright lr1-ctrl-b & \raggedright learning rate 3e-4 $\to$ 1.5e-4 & 88102 & 12.89 / 13.36 & $+0.47$ \newline \mbox{[$+0.22$, $+0.71$]} & 303 / 260 & +146 / $-$103 \tabularnewline
+lr1-lr25-b & \raggedright lr1-ctrl-b & \raggedright learning rate 3e-4 $\to$ 7.5e-5 & 88102 & 12.89 / 13.19 & $+0.30$ \newline \mbox{[$+0.06$, $+0.53$]} & 297 / 260 & +133 / $-$96 \tabularnewline
+w2-cub-b & \raggedright lr1-ctrl-b & \raggedright cubic progress reward instead of squared & 88102 & 12.89 / 12.74 & $-0.15$ \newline \mbox{[$-0.42$, $+0.09$]} & 290 / 260 & +146 / $-$116 \tabularnewline
+dp1-b & \raggedright lr1-ctrl-b & \raggedright 6 $\to$ 8 layers (identity initialisation) & 88102 & 12.89 / 13.07 & $+0.18$ \newline \mbox{[$-0.07$, $+0.41$]} & 291 / 260 & +146 / $-$115 \tabularnewline
+rp1-b & \raggedright lr1-ctrl-b & \raggedright replay of lost games (fraction 0.3) & 88102 & 12.89 / 12.97 & $+0.07$ \newline \mbox{[$-0.18$, $+0.32$]} & 257 / 260 & +127 / $-$130 \tabularnewline
+\multicolumn{8}{@{}p{\textwidth}@{}}{\emph{From update 5{,}456, scored at update 5{,}520}} \\
+p5-lin-a & \raggedright p5-ctrl-a & \raggedright linear progress reward instead of squared & 88101 & 13.05 / 13.34 & $+0.28$ \newline \mbox{[$+0.05$, $+0.51$]} & 344 / 347 & +125 / $-$128 \tabularnewline
+\end{longtable}}

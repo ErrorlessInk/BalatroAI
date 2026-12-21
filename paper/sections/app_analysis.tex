@@ -1,0 +1,87 @@
+\section{What the agent plays in detail}
+\label{app:analysis}
+
+The 9{,}000 validation games of the final model were played again with a recorder that logs every
+hand played, every joker offered, gained and lost, the blind on which a game ends, and the win
+probability the network reports at each decision. The recorded games equal the scored ones in all
+9{,}000 cases. Except for the ban experiment below, the numbers in this appendix are associations
+between what a game contained and how it ended. A game that goes well visits more shops and buys
+more, so they do not measure the effect of a choice.
+
+\paragraph{One hand type carries the wins.}
+Pair is 64\% of the 312{,}795 hands the model plays; Two Pair follows with 11\%, High Card and
+Flush with 7\% each. In 5{,}439 games Pair makes up at least half of the plays, and 36.0\% of these
+games are won. Of the other 3{,}561 games 1.8\% are won, 64 games in all. The model has learned
+one way of winning at this stake, built on the Pair hand, and it rarely wins with anything else.
+
+\paragraph{Jokers in winning builds.}
+The jokers most often held at the end of a won game are Supernova (37\% of the 2{,}022 wins),
+Hologram (33\%), Constellation (29\%), Blackboard (26\%), Green Joker, Card Sharp and Burglar
+(23\% each) and Fortune Teller (19\%). Among the jokers held in at least 200 of the 6{,}703
+games that reach ante~4, Hologram goes with winning most strongly: the 601 games that hold it at
+that point are won 57.9\% of the time, the others 27.4\%. For Supernova, held in 1{,}131 of these
+games, the two rates are 34.0\% and 29.4\%.
+
+\begin{table}[t]
+\centering
+{\small
+\begin{tabular}{lrrrr}
+\toprule
+Games, by contact with the two jokers in the plain run & Games & Plain & Banned & Paired change \\
+\midrule
+Never met either & 4{,}644 & 8.2 & 8.2 & $0$ \\
+Offered, never taken & 871 & 31.6 & 32.5 & $+0.9 \pm 1.1$ \\
+Held at some time & 3{,}485 & 39.1 & 26.4 & $-12.8 \pm 1.5$ \\
+\midrule
+All games & 9{,}000 & 22.47 & 17.61 & $-4.86 \pm 0.61$ \\
+\bottomrule
+\end{tabular}}
+\caption{Win rate (\%) of the final model on the validation games with and without Hologram and
+Supernova in the game's pools, paired by game, with 95\% intervals. The 4{,}644 games that never
+met either joker are played identically under the ban.}
+\label{tab:ban}
+\end{table}
+
+\paragraph{Removing the two most common jokers.}
+To see how far the wins depend on these jokers we changed the game and not the model: Hologram and
+Supernova were removed from every pool, and the same 9{,}000 games were played again with the same
+weights. The model then wins 1{,}585 games in place of 2{,}022, 17.61\% against 22.47\%, and
+clears 14.16 blinds against 14.65 (Table~\ref{tab:ban}). The whole loss comes from the games in
+which the model had held one of the two jokers. Those games are still won 26.4\% of the time
+without them, and the builds that win under the ban are again Pair builds, with Constellation,
+Blackboard, Green Joker and Card Sharp as the most frequent jokers; games in which Pair is under
+half of the plays are won 1.8\% of the time, as in the plain run. About a fifth of the wins of the
+model thus depend on these two jokers. Most of the loss falls in the 1{,}590 games in which
+Hologram was offered or held, 18\% of all games, which are won 51.2\% of the time in the plain run
+and 30.5\% under the ban. These games overlap those in which Supernova appeared, and Hologram was
+never banned alone, so this does not measure what a ban of Hologram alone would cost. The
+experiment measures the dependence of this policy. It
+does not show that another way of playing would win more.
+
+The first row of the table is a warning about the associations above. Games that never met either
+joker are won only 8.2\% of the time. A game that ends early sees few shops, so short, lost games
+are over-represented in this group, and a comparison of games with and without an offer that
+ignored this would overstate what the jokers contribute.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/calibration}
+\caption{The win-probability output of the final model, read at the first decision of every ante
+on validation games. A two-parameter logistic refit was fitted on the even-numbered games; both
+panels show the odd-numbered games. (a) Observed share of won games against the predicted
+probability, in ten bins. (b) Mean prediction and share of won games by ante.}
+\label{fig:calibration}
+\end{figure}
+
+\paragraph{The win-probability output.}
+The network's win probability orders games well and is too low. Over all decisions of the recorded
+games its area under the ROC curve is 0.87. Read at the first decision of each ante on the half of
+the validation games held out from the refit below (the odd-numbered games;
+Figure~\ref{fig:calibration}), it says 16.3\% at the start of a game where 22.6\% of these games
+are won, and 27.6\% at the start of ante~5 where 35.2\% are won; at ante~8 the two agree (72.9\% and
+73.0\%). The mean absolute gap between prediction and outcome over ten bins is 8.7 points. A
+logistic refit with two parameters, fitted on half of the games, reduces the gap on the other half
+to 1.4 points and the Brier score from 0.162 to 0.153. One reading of the direction of the error is
+that the output is trained on the outcomes of training games, which are played with sampled
+actions: in the last stretch of training 16.4\% of those games were won, which is what the output
+says at the start of a game, while greedy play of the averaged weights wins 22.5\%.

@@ -1,0 +1,109 @@
+\section{Setting and system}
+\label{sec:system}
+
+\subsection{Balatro at gold stake}
+\label{sec:setting}
+
+Balatro is a single-player deck-building game played with poker hands. A run has eight antes of
+three blinds each. A blind sets a score that must be reached with a limited number of hands and
+discards, drawn from the player's own deck, and the third blind of each ante is a boss with a
+rule of its own. A played hand of up to five cards scores its chips times its multiplier. Jokers,
+of which five can normally be held, change the scoring and are the main way a run grows
+stronger; they are bought, with consumables, vouchers and booster packs, in a shop after each
+blind. The run is lost at the first blind whose score is not reached and won when the boss of
+ante 8 is beaten; the small and big blind of an ante can be skipped. At
+gold stake, the highest of eight, the small blind pays no money, the required scores grow faster,
+the player has one discard fewer, and jokers in the shop can carry handicaps. The lineage of the
+final model was trained on the fifteen decks, each game's deck drawn with equal probability, and is
+scored on 600 games of each, with every joker, consumable and voucher available. Hidden
+are the order of the draw pile, the contents of later shops and packs, the outcomes of chance
+effects, and the cards that some bosses deal face down. The agent takes every decision of a run
+except the order of the jokers, which the engine arranges from the same public information
+(Appendix~\ref{app:setting}).
+
+\subsection{The agent}
+
+The agent follows the design of AlphaDefect~\citep{chen2026alphadefect}, an agent for Slay the
+Spire~2: a transformer reads the entities of the visible game state and scores a list of legal
+candidate actions that point to those entities, and the engine computes from public information
+the consequences of those candidates that are already determined and passes them to the network
+as inputs. We adopted this design for Balatro and extended the consequence features to the
+decisions taken in the shop. The design itself is not a contribution of this paper.
+
+Games run in Jackdaw~\citep{jackdaw} (version 0.3.2), an open-source reimplementation of the
+rules of Balatro 1.0.1o, which we patched and extended. Every environment holds two copies of a
+game. The real copy executes the chosen action. Before each decision a second copy is rebuilt from
+the player's view alone, and everything the view does not show is filled with a guess whose seed
+is independent of the real seed. The observation, the list of candidates and every consequence
+feature are computed on the rebuilt copy. A pre-norm transformer with six layers, width 256 and
+four heads encodes up to 96 entities and scores up to 64 candidates; it also outputs a value and a
+win probability, and has 4.1 million parameters.
+
+The engine computes three groups of consequence features. For a play, it scores the play on the
+rebuilt copy once with no chance effect triggering and once with every chance effect triggering;
+in the final configuration only the plays ranked highest by a cheaper estimate that accounts for the
+jokers, and the best of each hand type and size, are scored this way, and the others keep the
+estimate.
+For a build decision (buying, selling, using a consumable, redeeming a voucher, choosing from a
+pack, skipping a blind), it applies the action to a clone, samples hands from the cards publicly
+known to remain, and reports the change in the logarithm of the best score, on hands shared by
+the candidates of the decision. For money, it reports what a play earns and how a build decision
+changes the income of the next round. The first group belongs to the adopted design. The build
+and money groups apply it to the shop, as AnteZero's previews of shop items also
+do~\citep{antezero}.
+
+The network is trained with PPO~\citep{schulman2017ppo} and generalised advantage
+estimation~\citep{schulman2016gae} ($\gamma = 1$, $\lambda = 0.98$, clip ratio 0.2, one pass over
+each batch), on games at gold stake. The reward is $+1$ for a won game and $-1$ for a lost one,
+plus a progress term that pays more for later blinds and a potential-based
+term~\citep{ng1999shaping} that sums to zero over a game. The final model came out of two
+networks. A first network, the teacher, was trained from random weights for 6{,}336 updates and
+1.73 billion decisions. Inputs were added to it along the way without restarting
+(Appendix~\ref{sec:widening}), and for about a thousand of its updates its value estimate read
+hidden cards, which the policy never read. A second network of the same architecture, the
+student, was initialised at random, pulled towards the frozen teacher until its update 362, and
+trained by PPO alone from there. The final model is the student after 3{,}496 updates and 1.95
+billion decisions. It inherits no weights from the teacher, and nothing in its own training read
+hidden information. Appendices~\ref{app:agent} and~\ref{app:lineage} give the details, every
+segment of both networks (Table~\ref{tab:segments}) and the training settings of the final model
+(Table~\ref{tab:hyperparameters}).
+
+\subsection{Information boundary}
+\label{sec:boundary}
+
+Every input of the policy should be a function of the player's view. Because the consequence
+features come from a simulator that also holds the real game, we test this directly: the tests
+alter what is hidden in the real game and require the observation to stay identical bit for bit,
+as the re-sampling test of OpenSpiel~\citep{lanctot2019openspiel} and the tests of the two
+open-source Balatro agents~\citep{antezero,forkei} do. Reversing the draw pile and exchanging the
+random generator in scripted games at white and gold stake on six decks left all 684 frames
+identical; with sixteen consumables whose effect is random inserted into the lines, all 1{,}014
+frames were identical; and exchanging face-down cards under four boss blinds left the observation
+unchanged for all 91 cards compared.
+Each test fails on a leak planted on purpose: reading the observation from the real copy fails
+the face-down test in its first game, letting the build features use the hand that the real draw
+pile deals next fails the first test at its fifth decision, and handing the real random generator
+to the rebuilt copy fails the consumable test at step 26. The search of Section~\ref{sec:search}
+observes the same boundary. The scripted lines are mostly early and middle game, and the simulator
+is a reimplementation, so the results in this paper are results in the simulator
+(Appendix~\ref{app:boundary}).
+
+\subsection{What the consequence computation contributes}
+\label{sec:ablation}
+
+The history of the final model cannot show what the consequence computation contributes, because
+it was present throughout. We therefore trained the network from random weights with and without
+it, with three seeds for each arm, for 128 updates of 2{,}048 games of 128 steps (33.6 million
+decisions), and scored the average of the last four snapshots on 2{,}400 fixed validation games.
+The measure is the number of blinds cleared, because after so little training almost no game is
+won. Without the computation the engine scores no play and samples no hand, so that none of the
+three groups reaches the network. The same switch changes which plays are offered when more can
+be formed than the list holds: the full arm, which scored every enumerated play, ranks them by
+their computed score, the other arm by an estimate that ignores the jokers. The ablation therefore measures the consequence computation
+as a whole. By a rule fixed before the runs, which requires every seed's paired 95\% interval and
+the $t$ interval of the mean to lie above zero, the computation helped. After 128 updates the full
+arm cleared 0.99, 1.61 and 1.13 more blinds, a mean of 1.24 with a $t$ interval of 0.44 to 2.04.
+An update took 1.12 times as long with the computation; given at least the same time, and scored at its
+update 160, the arm without it was still 0.98 blinds behind (0.57 to 1.39), again on every seed.
+The result covers the first 34 million decisions of training, against 1.95 billion for the final
+model (Appendix~\ref{app:ablation} and Table~\ref{tab:ablation}).

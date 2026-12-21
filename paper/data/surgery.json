@@ -1,0 +1,261 @@
+{
+ "note": "Every change made to a trained network during the training line, with how it was made function-preserving and the check made at the time. \"teacher\" rows are on the ancestry of the final model (paper/data/lineage.json); the final model itself is a fresh network distilled from the teacher at u6336 (12-01 22:00), which carries no weights. \"fork\" rows started side runs only. Built by the main session 12-13 from the takeover record.",
+ "rows": [
+  {
+   "line": "teacher",
+   "update": "u607",
+   "when": "2026-11-26 19:40",
+   "change": "Four money columns: candidate table widened from 48 to 52 columns",
+   "how": "new input weights start at zero",
+   "check": "output difference 0 on 2,560 states carrying money values",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2173",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1995"
+   ],
+   "note": "In a two-update trial the largest weight on a new column reached 0.019, against 0.92 on the old columns."
+  },
+  {
+   "line": "teacher",
+   "update": "u1255",
+   "when": "2026-11-27 18:01",
+   "change": "Separate critic split off the shared network",
+   "how": "critic copies the shared weights and their Adam moments",
+   "check": "output difference 0 on 2,560 real states; no greedy action changed",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2809",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2793"
+   ],
+   "note": ""
+  },
+  {
+   "line": "teacher",
+   "update": "u1298",
+   "when": "2026-11-27 18:36",
+   "change": "Critic reads the next 32 draws (hidden information, critic only)",
+   "how": "reading layer starts at zero",
+   "check": "checked: split, reads 32 draws, reading layer zero",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2834"
+   ],
+   "note": ""
+  },
+  {
+   "line": "teacher",
+   "update": "u1322",
+   "when": "2026-11-27 18:58",
+   "change": "Critic also reads the next blind (hidden information, critic only)",
+   "how": "reading part starts at zero",
+   "check": "checked: reads the next blind and its reading part is zero",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2858"
+   ],
+   "note": ""
+  },
+  {
+   "line": "teacher",
+   "update": "u1653",
+   "when": "2026-11-27 23:01",
+   "change": "Separate critic and hidden inputs removed",
+   "how": "critic deleted; the policy network had trained its own value head all along",
+   "check": "policy, its own value and win prediction identical (test)",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2934",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2941"
+   ],
+   "note": "The surgery wrote the two hidden options as zero and off instead of deleting them; the old engine module refused them and the run stood still from 23:02 to about 23:08. Lineage: the line stopped at u1653 at 23:01, the first restart failed at 23:02, the working one ran from 23:07 (paper/data/lineage.json, T11/T12)."
+  },
+  {
+   "line": "teacher",
+   "update": "u1680",
+   "when": "2026-11-27 23:25",
+   "change": "Privileged value head (reads the next 32 draws and the next blind)",
+   "how": "small MLP beside the value head, last layer zero; hidden inputs reach neither the encoder, the candidate scores nor the win head",
+   "check": "outputs unchanged; checked: head attached, last layer zero",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2943",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2948"
+   ],
+   "note": ""
+  },
+  {
+   "line": "teacher",
+   "update": "u1686",
+   "when": "2026-11-27 23:30",
+   "change": "Next-blind input removed from the privileged head",
+   "how": "surgery remove-hidden-blind",
+   "check": "policy unchanged; value equals the head without that summary (test)",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2949"
+   ],
+   "note": ""
+  },
+  {
+   "line": "teacher",
+   "update": "u2372",
+   "when": "2026-11-28 06:18",
+   "change": "Privileged value head removed",
+   "how": "head deleted in place",
+   "check": "policy and win head difference 0; value lower by 0.0085 on average (its SD 0.132), at most 0.020, on 2,560 gold states",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3022"
+   ],
+   "note": "The only surgery on the line that changed an output: the value lost what the head had added."
+  },
+  {
+   "line": "teacher",
+   "update": "u5512",
+   "when": "2026-11-30 18:10",
+   "change": "Progress reward exponent 2 -> 1 (the recorded reward target only)",
+   "how": "surgery overrides",
+   "check": "output difference 0 on 2,560 states",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4164"
+   ],
+   "note": ""
+  },
+  {
+   "line": "teacher",
+   "update": "u6030",
+   "when": "2026-12-01 00:59",
+   "change": "Progress reward exponent back to 2",
+   "how": "surgery overrides on the current weights",
+   "check": "output difference 0 on 2,560 states",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4226"
+   ],
+   "note": ""
+  },
+  {
+   "line": "teacher",
+   "update": "u6260",
+   "when": "2026-12-01 about 20:00",
+   "change": "Dagger choice head (order_choices)",
+   "how": "choice head zero-initialised with bias -2",
+   "check": "output difference 0 (the record gives no state count here; the same surgery on the laptop copy at u6178: policy, value and win head 0 on 2,560 states, no greedy action changed)",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4392",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4366"
+   ],
+   "note": "The head is still in the final model, which fed the Dagger in 0 of its 9,000 validation games."
+  },
+  {
+   "line": "fork",
+   "update": "u2176 (white stake)",
+   "when": "2026-11-25",
+   "change": "Joker effects table as an extra input",
+   "how": "zero-initialised linear layer per card row",
+   "check": "all three outputs difference 0 on 2,560 real states",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:727"
+   ],
+   "note": ""
+  },
+  {
+   "line": "fork",
+   "update": "white main line",
+   "when": "2026-11-25",
+   "change": "Deepening 4 -> 8 layers",
+   "how": "new blocks with both residual output projections at zero (identity)",
+   "check": "output difference 0 on 2,560 real states",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:586"
+   ],
+   "note": ""
+  },
+  {
+   "line": "fork",
+   "update": "u224",
+   "when": "2026-11-26",
+   "change": "Dagger choice head for the b2-dagger forks (never run)",
+   "how": "zero-initialised head",
+   "check": "output difference 0 on 2,560 states",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1755"
+   ],
+   "note": ""
+  },
+  {
+   "line": "fork",
+   "update": "u224",
+   "when": "2026-11-26",
+   "change": "Money columns for the m1-money forks",
+   "how": "new input weights start at zero",
+   "check": "see the fork pair below",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2009"
+   ],
+   "note": ""
+  },
+  {
+   "line": "fork",
+   "update": "u1024",
+   "when": "2026-11-27",
+   "change": "Separate critic (c5-crit forks)",
+   "how": "critic copies weights and Adam moments",
+   "check": "output difference 0 on 2,560 real states; no greedy action changed",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2793"
+   ],
+   "note": ""
+  },
+  {
+   "line": "fork",
+   "update": "u1024",
+   "when": "2026-11-28",
+   "change": "Privileged value head (c5-pv-a)",
+   "how": "last layer zero",
+   "check": "output difference 0 on 2,560 real gold states",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2966"
+   ],
+   "note": ""
+  },
+  {
+   "line": "fork",
+   "update": "u1024",
+   "when": "2026-11-28",
+   "change": "Reward exponent 1 and 3 (w1 forks)",
+   "how": "surgery overrides",
+   "check": "output difference 0 on 2,560 real states",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3238"
+   ],
+   "note": ""
+  },
+  {
+   "line": "fork",
+   "update": "u3840",
+   "when": "2026-11-28",
+   "change": "Deepening 6 -> 8 layers (dp1 forks)",
+   "how": "identity blocks",
+   "check": "output difference 0 on 2,560 states",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3384"
+   ],
+   "note": ""
+  },
+  {
+   "line": "fork",
+   "update": "u3840",
+   "when": "2026-11-29 to 11-30",
+   "change": "Reward exponent 1 and 3 (w2 forks)",
+   "how": "surgery overrides",
+   "check": "output difference 0 on 2,560 states",
+   "sources": [
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4132",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3422"
+   ],
+   "note": ""
+  }
+ ],
+ "money_fork_pairs": [
+  {
+   "arm": "m1-money-a",
+   "control": "b1-ctrl-a"
+  },
+  {
+   "arm": "m1-money-b",
+   "control": "b1-ctrl-b"
+  }
+ ]
+}

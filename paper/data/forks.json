@@ -1,0 +1,621 @@
+{
+ "note": "Gold forks of the main line, each paired with the no-change arm of the same parent and seed. Takeover record sections 23-29 (rounds b1 to r3); the rounds from u1024 (c5, d1, w1), u3840 (lr1, w2, dp1, rp1, la0) and u5456 (p5) were added 12-20 from the record and runs/takeover/verdicts. p5-lr50-a reached u5520 but was never compared (its second seed was not run) and is left out, as is the frozen-evaluation check la0-frozen.",
+ "forks": [
+  {
+   "arm": "b1-lam-a",
+   "control": "b1-ctrl-a",
+   "change": "gae_lambda 0.98 -> 0.995",
+   "seed": 88101,
+   "parent": "u224",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/b1-lam-a/u288.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/b1-ctrl-a/u288.episodes.jsonl"
+  },
+  {
+   "arm": "b1-h256-a",
+   "control": "b1-ctrl-a",
+   "change": "horizon 128 -> 256 (lanes 2048 -> 1024)",
+   "seed": 88101,
+   "parent": "u224",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/b1-h256-a/u288.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/b1-ctrl-a/u288.episodes.jsonl"
+  },
+  {
+   "arm": "m1-money-a",
+   "control": "b1-ctrl-a",
+   "change": "money columns (48 -> 52 candidate columns)",
+   "seed": 88101,
+   "parent": "u224",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/m1-money-a/u288.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/b1-ctrl-a/u288.episodes.jsonl"
+  },
+  {
+   "arm": "p1-ent-a",
+   "control": "b1-ctrl-a",
+   "change": "entropy_coef 0.01 -> 0.003",
+   "seed": 88101,
+   "parent": "u224",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/p1-ent-a/u288.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/b1-ctrl-a/u288.episodes.jsonl"
+  },
+  {
+   "arm": "c2-clip-a",
+   "control": "c2-ctrl-a",
+   "change": "clip_ratio 0.2 -> 0.1",
+   "seed": 88101,
+   "parent": "u640",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/c2-clip-a/u704.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c2-ctrl-a/u704.episodes.jsonl"
+  },
+  {
+   "arm": "c2-ep1-a",
+   "control": "c2-ctrl-a",
+   "change": "epochs 2 -> 1",
+   "seed": 88101,
+   "parent": "u640",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/c2-ep1-a/u704.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c2-ctrl-a/u704.episodes.jsonl"
+  },
+  {
+   "arm": "b1-lam-b",
+   "control": "b1-ctrl-b",
+   "change": "gae_lambda 0.98 -> 0.995",
+   "seed": 88102,
+   "parent": "u224",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/b1-lam-b/u288.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/b1-ctrl-b/u288.episodes.jsonl"
+  },
+  {
+   "arm": "b1-h256-b",
+   "control": "b1-ctrl-b",
+   "change": "horizon 128 -> 256 (lanes 2048 -> 1024)",
+   "seed": 88102,
+   "parent": "u224",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/b1-h256-b/u288.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/b1-ctrl-b/u288.episodes.jsonl"
+  },
+  {
+   "arm": "m1-money-b",
+   "control": "b1-ctrl-b",
+   "change": "money columns (48 -> 52 candidate columns)",
+   "seed": 88102,
+   "parent": "u224",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/m1-money-b/u288.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/b1-ctrl-b/u288.episodes.jsonl"
+  },
+  {
+   "arm": "p1-ent-b",
+   "control": "b1-ctrl-b",
+   "change": "entropy_coef 0.01 -> 0.003",
+   "seed": 88102,
+   "parent": "u224",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/p1-ent-b/u288.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/b1-ctrl-b/u288.episodes.jsonl"
+  },
+  {
+   "arm": "c2-clip-b",
+   "control": "c2-ctrl-b",
+   "change": "clip_ratio 0.2 -> 0.1",
+   "seed": 88102,
+   "parent": "u640",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/c2-clip-b/u704.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c2-ctrl-b/u704.episodes.jsonl"
+  },
+  {
+   "arm": "c2-ep1-b",
+   "control": "c2-ctrl-b",
+   "change": "epochs 2 -> 1",
+   "seed": 88102,
+   "parent": "u640",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/c2-ep1-b/u704.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c2-ctrl-b/u704.episodes.jsonl"
+  },
+  {
+   "arm": "r1-x2-a",
+   "control": "r1-ctrl-a",
+   "change": "data per update x2 (lanes 2048 -> 4096), equal decisions",
+   "seed": 88101,
+   "parent": "u640",
+   "protocol": "four-snapshot average (equal decision spacing), 2,400 gold games, greedy; trained on the remote machine",
+   "arm_rows": "runs/remote-forks-track/r1-x2-a/u672.episodes.jsonl",
+   "control_rows": "runs/remote-forks-track/r1-ctrl-a/u704.episodes.jsonl"
+  },
+  {
+   "arm": "r1-x2-a",
+   "control": "c2-ctrl-a (laptop)",
+   "change": "data per update x2 (lanes 2048 -> 4096), equal decisions",
+   "seed": 88101,
+   "parent": "u640",
+   "protocol": "four-snapshot average (equal decision spacing), 2,400 gold games, greedy; trained on the remote machine",
+   "arm_rows": "runs/remote-forks-track/r1-x2-a/u672.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c2-ctrl-a/u704.episodes.jsonl"
+  },
+  {
+   "arm": "r1-x4-a",
+   "control": "r1-ctrl-a",
+   "change": "data per update x4 (lanes 2048 -> 8192), equal decisions",
+   "seed": 88101,
+   "parent": "u640",
+   "protocol": "four-snapshot average (equal decision spacing), 2,400 gold games, greedy; trained on the remote machine",
+   "arm_rows": "runs/remote-forks-track/r1-x4-a/u656.episodes.jsonl",
+   "control_rows": "runs/remote-forks-track/r1-ctrl-a/u704.episodes.jsonl"
+  },
+  {
+   "arm": "r1-x4-a",
+   "control": "c2-ctrl-a (laptop)",
+   "change": "data per update x4 (lanes 2048 -> 8192), equal decisions",
+   "seed": 88101,
+   "parent": "u640",
+   "protocol": "four-snapshot average (equal decision spacing), 2,400 gold games, greedy; trained on the remote machine",
+   "arm_rows": "runs/remote-forks-track/r1-x4-a/u656.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c2-ctrl-a/u704.episodes.jsonl"
+  },
+  {
+   "arm": "r1-x2-b",
+   "control": "r1-ctrl-b",
+   "change": "data per update x2 (lanes 2048 -> 4096), equal decisions",
+   "seed": 88102,
+   "parent": "u640",
+   "protocol": "four-snapshot average (equal decision spacing), 2,400 gold games, greedy; trained on the remote machine",
+   "arm_rows": "runs/remote-forks-track/r1-x2-b/u672.episodes.jsonl",
+   "control_rows": "runs/remote-forks-track/r1-ctrl-b/u704.episodes.jsonl"
+  },
+  {
+   "arm": "r1-x2-b",
+   "control": "c2-ctrl-b (laptop)",
+   "change": "data per update x2 (lanes 2048 -> 4096), equal decisions",
+   "seed": 88102,
+   "parent": "u640",
+   "protocol": "four-snapshot average (equal decision spacing), 2,400 gold games, greedy; trained on the remote machine",
+   "arm_rows": "runs/remote-forks-track/r1-x2-b/u672.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c2-ctrl-b/u704.episodes.jsonl"
+  },
+  {
+   "arm": "r1-x4-b",
+   "control": "r1-ctrl-b",
+   "change": "data per update x4 (lanes 2048 -> 8192), equal decisions",
+   "seed": 88102,
+   "parent": "u640",
+   "protocol": "four-snapshot average (equal decision spacing), 2,400 gold games, greedy; trained on the remote machine",
+   "arm_rows": "runs/remote-forks-track/r1-x4-b/u656.episodes.jsonl",
+   "control_rows": "runs/remote-forks-track/r1-ctrl-b/u704.episodes.jsonl"
+  },
+  {
+   "arm": "r1-x4-b",
+   "control": "c2-ctrl-b (laptop)",
+   "change": "data per update x4 (lanes 2048 -> 8192), equal decisions",
+   "seed": 88102,
+   "parent": "u640",
+   "protocol": "four-snapshot average (equal decision spacing), 2,400 gold games, greedy; trained on the remote machine",
+   "arm_rows": "runs/remote-forks-track/r1-x4-b/u656.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c2-ctrl-b/u704.episodes.jsonl"
+  },
+  {
+   "arm": "r1-ctrl-a",
+   "control": "c2-ctrl-a (laptop)",
+   "change": "none: same recipe on the remote machine",
+   "seed": 88101,
+   "parent": "u640",
+   "protocol": "machine check",
+   "arm_rows": "runs/remote-forks-track/r1-ctrl-a/u704.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c2-ctrl-a/u704.episodes.jsonl"
+  },
+  {
+   "arm": "r1-x2-a",
+   "control": "main line u640-u704 (seed 88008)",
+   "change": "data per update x2 (lanes 2048 -> 4096), equal decisions",
+   "seed": 88101,
+   "parent": "u640",
+   "protocol": "four-snapshot average, 2,400 gold games; the control is the main line itself over the same 16.8M decisions",
+   "arm_rows": "runs/remote-forks-track/r1-x2-a/u672.episodes.jsonl",
+   "control_rows": "runs/gold-main-avg2400-track/u704.episodes.jsonl"
+  },
+  {
+   "arm": "r1-x4-a",
+   "control": "main line u640-u704 (seed 88008)",
+   "change": "data per update x4 (lanes 2048 -> 8192), equal decisions",
+   "seed": 88101,
+   "parent": "u640",
+   "protocol": "four-snapshot average, 2,400 gold games; the control is the main line itself over the same 16.8M decisions",
+   "arm_rows": "runs/remote-forks-track/r1-x4-a/u656.episodes.jsonl",
+   "control_rows": "runs/gold-main-avg2400-track/u704.episodes.jsonl"
+  },
+  {
+   "arm": "r1-x2-b",
+   "control": "main line u640-u704 (seed 88008)",
+   "change": "data per update x2 (lanes 2048 -> 4096), equal decisions",
+   "seed": 88102,
+   "parent": "u640",
+   "protocol": "four-snapshot average, 2,400 gold games; the control is the main line itself over the same 16.8M decisions",
+   "arm_rows": "runs/remote-forks-track/r1-x2-b/u672.episodes.jsonl",
+   "control_rows": "runs/gold-main-avg2400-track/u704.episodes.jsonl"
+  },
+  {
+   "arm": "r1-x4-b",
+   "control": "main line u640-u704 (seed 88008)",
+   "change": "data per update x4 (lanes 2048 -> 8192), equal decisions",
+   "seed": 88102,
+   "parent": "u640",
+   "protocol": "four-snapshot average, 2,400 gold games; the control is the main line itself over the same 16.8M decisions",
+   "arm_rows": "runs/remote-forks-track/r1-x4-b/u656.episodes.jsonl",
+   "control_rows": "runs/gold-main-avg2400-track/u704.episodes.jsonl"
+  },
+  {
+   "arm": "r2-ep1-c",
+   "control": "r1-ctrl-a (remote, seed 88101)",
+   "change": "epochs 2 -> 1",
+   "seed": 88103,
+   "parent": "u640",
+   "protocol": "four-snapshot average, 2,400 gold games; control of another seed",
+   "arm_rows": "runs/remote-forks-track/r2-ep1-c/u704.episodes.jsonl",
+   "control_rows": "runs/remote-forks-track/r1-ctrl-a/u704.episodes.jsonl"
+  },
+  {
+   "arm": "r2-ep1x4-a",
+   "control": "c2-ep1-a (one epoch alone, laptop)",
+   "change": "data per update x4 on top of one epoch",
+   "seed": 88101,
+   "parent": "u640",
+   "protocol": "four-snapshot average, 2,400 gold games",
+   "arm_rows": "runs/remote-forks-track/r2-ep1x4-a/u656.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c2-ep1-a/u704.episodes.jsonl"
+  },
+  {
+   "arm": "r2-ep1clip-a",
+   "control": "c2-ep1-a (one epoch alone, laptop)",
+   "change": "clip 0.1 on top of one epoch",
+   "seed": 88101,
+   "parent": "u640",
+   "protocol": "four-snapshot average, 2,400 gold games",
+   "arm_rows": "runs/remote-forks-track/r2-ep1clip-a/u704.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c2-ep1-a/u704.episodes.jsonl"
+  },
+  {
+   "arm": "r1-x4-a",
+   "control": "r1-ctrl-a (remote, seed 88101)",
+   "change": "data per update x4 (lanes 2048 -> 8192), equal decisions",
+   "seed": 88101,
+   "parent": "u640",
+   "protocol": "four-snapshot average, 2,400 gold games",
+   "arm_rows": "runs/remote-forks-track/r1-x4-a/u656.episodes.jsonl",
+   "control_rows": "runs/remote-forks-track/r1-ctrl-a/u704.episodes.jsonl"
+  },
+  {
+   "arm": "r1-x4-b",
+   "control": "r1-ctrl-a (remote, seed 88101)",
+   "change": "data per update x4 (lanes 2048 -> 8192), equal decisions",
+   "seed": 88102,
+   "parent": "u640",
+   "protocol": "four-snapshot average, 2,400 gold games",
+   "arm_rows": "runs/remote-forks-track/r1-x4-b/u656.episodes.jsonl",
+   "control_rows": "runs/remote-forks-track/r1-ctrl-a/u704.episodes.jsonl"
+  },
+  {
+   "arm": "r3-ep1ent-a",
+   "control": "c2-ep1-a (one epoch alone, laptop)",
+   "change": "entropy 0.003 on top of one epoch",
+   "seed": 88101,
+   "parent": "u640",
+   "protocol": "four-snapshot average, 2,400 gold games",
+   "arm_rows": "runs/remote-forks-track/r3-ep1ent-a/u704.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c2-ep1-a/u704.episodes.jsonl"
+  },
+  {
+   "arm": "r3-ep1mb4096-a",
+   "control": "c2-ep1-a (one epoch alone, laptop)",
+   "change": "minibatch 4096 on top of one epoch",
+   "seed": 88101,
+   "parent": "u640",
+   "protocol": "four-snapshot average, 2,400 gold games",
+   "arm_rows": "runs/remote-forks-track/r3-ep1mb4096-a/u704.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c2-ep1-a/u704.episodes.jsonl"
+  },
+  {
+   "arm": "r2-ep1clip-a",
+   "control": "c2-clip-a (clip alone, laptop)",
+   "change": "one epoch on top of clip 0.1",
+   "seed": 88101,
+   "parent": "u640",
+   "protocol": "four-snapshot average, 2,400 gold games",
+   "arm_rows": "runs/remote-forks-track/r2-ep1clip-a/u704.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c2-clip-a/u704.episodes.jsonl"
+  },
+  {
+   "arm": "c5-crit-a",
+   "control": "c5-ctrl-a",
+   "change": "separate critic: a copy of the network computes the advantages",
+   "seed": 88101,
+   "parent": "u1024",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/c5-crit-a/u1088.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c5-ctrl-a/u1088.episodes.jsonl",
+   "source": "docs/TAKEOVER-2026-11-25.zh-CN.md:2897, :3184, :3238, :3372"
+  },
+  {
+   "arm": "c5-ent-a",
+   "control": "c5-ctrl-a",
+   "change": "entropy_coef 0.01 -> 0.003",
+   "seed": 88101,
+   "parent": "u1024",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/c5-ent-a/u1088.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c5-ctrl-a/u1088.episodes.jsonl",
+   "source": "docs/TAKEOVER-2026-11-25.zh-CN.md:2897, :3184, :3238, :3372"
+  },
+  {
+   "arm": "c5-hid-a",
+   "control": "c5-ctrl-a",
+   "change": "separate critic that also reads the next 32 draws",
+   "seed": 88101,
+   "parent": "u1024",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/c5-hid-a/u1088.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c5-ctrl-a/u1088.episodes.jsonl",
+   "source": "docs/TAKEOVER-2026-11-25.zh-CN.md:2897, :3184, :3238, :3372"
+  },
+  {
+   "arm": "c5-pv-a",
+   "control": "c5-ctrl-a",
+   "change": "privileged value head that reads the next 32 draws",
+   "seed": 88101,
+   "parent": "u1024",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/c5-pv-a/u1088.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c5-ctrl-a/u1088.episodes.jsonl",
+   "source": "docs/TAKEOVER-2026-11-25.zh-CN.md:2897, :3184, :3238, :3372"
+  },
+  {
+   "arm": "c5-blind-a",
+   "control": "c5-ctrl-a",
+   "change": "separate critic that reads the next 32 draws and the next blind's result",
+   "seed": 88101,
+   "parent": "u1024",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/c5-blind-a/u1088.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c5-ctrl-a/u1088.episodes.jsonl",
+   "source": "docs/TAKEOVER-2026-11-25.zh-CN.md:2897, :3184, :3238, :3372"
+  },
+  {
+   "arm": "d1-hard-a",
+   "control": "c5-ctrl-a",
+   "change": "three times the games on the six weakest decks",
+   "seed": 88101,
+   "parent": "u1024",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/d1-hard-a/u1088.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c5-ctrl-a/u1088.episodes.jsonl",
+   "source": "docs/TAKEOVER-2026-11-25.zh-CN.md:2897, :3184, :3238, :3372"
+  },
+  {
+   "arm": "w1-lin-a",
+   "control": "c5-ctrl-a",
+   "change": "linear progress reward instead of squared",
+   "seed": 88101,
+   "parent": "u1024",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/w1-lin-a/u1088.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c5-ctrl-a/u1088.episodes.jsonl",
+   "source": "docs/TAKEOVER-2026-11-25.zh-CN.md:2897, :3184, :3238, :3372"
+  },
+  {
+   "arm": "w1-cub-a",
+   "control": "c5-ctrl-a",
+   "change": "cubic progress reward instead of squared",
+   "seed": 88101,
+   "parent": "u1024",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/w1-cub-a/u1088.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c5-ctrl-a/u1088.episodes.jsonl",
+   "source": "docs/TAKEOVER-2026-11-25.zh-CN.md:2897, :3184, :3238, :3372"
+  },
+  {
+   "arm": "c5-crit-b",
+   "control": "c5-ctrl-b",
+   "change": "separate critic: a copy of the network computes the advantages",
+   "seed": 88102,
+   "parent": "u1024",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/c5-crit-b/u1088.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c5-ctrl-b/u1088.episodes.jsonl",
+   "source": "docs/TAKEOVER-2026-11-25.zh-CN.md:2897, :3184, :3238, :3372"
+  },
+  {
+   "arm": "c5-ent-b",
+   "control": "c5-ctrl-b",
+   "change": "entropy_coef 0.01 -> 0.003",
+   "seed": 88102,
+   "parent": "u1024",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/c5-ent-b/u1088.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c5-ctrl-b/u1088.episodes.jsonl",
+   "source": "docs/TAKEOVER-2026-11-25.zh-CN.md:2897, :3184, :3238, :3372"
+  },
+  {
+   "arm": "c5-pv-b",
+   "control": "c5-ctrl-b",
+   "change": "privileged value head that reads the next 32 draws",
+   "seed": 88102,
+   "parent": "u1024",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/c5-pv-b/u1088.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c5-ctrl-b/u1088.episodes.jsonl",
+   "source": "docs/TAKEOVER-2026-11-25.zh-CN.md:2897, :3184, :3238, :3372"
+  },
+  {
+   "arm": "d1-hard-b",
+   "control": "c5-ctrl-b",
+   "change": "three times the games on the six weakest decks",
+   "seed": 88102,
+   "parent": "u1024",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/d1-hard-b/u1088.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c5-ctrl-b/u1088.episodes.jsonl",
+   "source": "docs/TAKEOVER-2026-11-25.zh-CN.md:2897, :3184, :3238, :3372"
+  },
+  {
+   "arm": "w1-lin-b",
+   "control": "c5-ctrl-b",
+   "change": "linear progress reward instead of squared",
+   "seed": 88102,
+   "parent": "u1024",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/w1-lin-b/u1088.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c5-ctrl-b/u1088.episodes.jsonl",
+   "source": "docs/TAKEOVER-2026-11-25.zh-CN.md:2897, :3184, :3238, :3372"
+  },
+  {
+   "arm": "w1-cub-b",
+   "control": "c5-ctrl-b",
+   "change": "cubic progress reward instead of squared",
+   "seed": 88102,
+   "parent": "u1024",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/w1-cub-b/u1088.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/c5-ctrl-b/u1088.episodes.jsonl",
+   "source": "docs/TAKEOVER-2026-11-25.zh-CN.md:2897, :3184, :3238, :3372"
+  },
+  {
+   "arm": "lr1-lr50-a",
+   "control": "lr1-ctrl-a",
+   "change": "learning rate 3e-4 -> 1.5e-4",
+   "seed": 88101,
+   "parent": "u3840",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/lr1-lr50-a/u3904.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/lr1-ctrl-a/u3904.episodes.jsonl",
+   "source": "runs/takeover/verdicts/lr1-lr50.json"
+  },
+  {
+   "arm": "lr1-lr25-a",
+   "control": "lr1-ctrl-a",
+   "change": "learning rate 3e-4 -> 7.5e-5",
+   "seed": 88101,
+   "parent": "u3840",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/lr1-lr25-a/u3904.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/lr1-ctrl-a/u3904.episodes.jsonl",
+   "source": "runs/takeover/verdicts/lr1-lr25.json"
+  },
+  {
+   "arm": "w2-cub-a",
+   "control": "lr1-ctrl-a",
+   "change": "cubic progress reward instead of squared",
+   "seed": 88101,
+   "parent": "u3840",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/w2-cub-a/u3904.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/lr1-ctrl-a/u3904.episodes.jsonl",
+   "source": "runs/takeover/verdicts/w2-cub.json"
+  },
+  {
+   "arm": "dp1-a",
+   "control": "lr1-ctrl-a",
+   "change": "6 -> 8 layers (identity initialisation)",
+   "seed": 88101,
+   "parent": "u3840",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/dp1-a/u3904.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/lr1-ctrl-a/u3904.episodes.jsonl",
+   "source": "runs/takeover/verdicts/dp1.json"
+  },
+  {
+   "arm": "rp1-a",
+   "control": "lr1-ctrl-a",
+   "change": "replay of lost games (fraction 0.3)",
+   "seed": 88101,
+   "parent": "u3840",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/rp1-a/u3904.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/lr1-ctrl-a/u3904.episodes.jsonl",
+   "source": "runs/takeover/verdicts/rp1.json"
+  },
+  {
+   "arm": "la0-a",
+   "control": "lr1-ctrl-a",
+   "change": "no lookahead",
+   "seed": 88101,
+   "parent": "u3840",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/la0-a/u3904.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/lr1-ctrl-a/u3904.episodes.jsonl",
+   "source": "runs/takeover/verdicts/la0.json"
+  },
+  {
+   "arm": "lr1-lr50-b",
+   "control": "lr1-ctrl-b",
+   "change": "learning rate 3e-4 -> 1.5e-4",
+   "seed": 88102,
+   "parent": "u3840",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/lr1-lr50-b/u3904.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/lr1-ctrl-b/u3904.episodes.jsonl",
+   "source": "runs/takeover/verdicts/lr1-lr50.json"
+  },
+  {
+   "arm": "lr1-lr25-b",
+   "control": "lr1-ctrl-b",
+   "change": "learning rate 3e-4 -> 7.5e-5",
+   "seed": 88102,
+   "parent": "u3840",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/lr1-lr25-b/u3904.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/lr1-ctrl-b/u3904.episodes.jsonl",
+   "source": "runs/takeover/verdicts/lr1-lr25.json"
+  },
+  {
+   "arm": "w2-cub-b",
+   "control": "lr1-ctrl-b",
+   "change": "cubic progress reward instead of squared",
+   "seed": 88102,
+   "parent": "u3840",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/w2-cub-b/u3904.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/lr1-ctrl-b/u3904.episodes.jsonl",
+   "source": "runs/takeover/verdicts/w2-cub.json"
+  },
+  {
+   "arm": "dp1-b",
+   "control": "lr1-ctrl-b",
+   "change": "6 -> 8 layers (identity initialisation)",
+   "seed": 88102,
+   "parent": "u3840",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/dp1-b/u3904.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/lr1-ctrl-b/u3904.episodes.jsonl",
+   "source": "runs/takeover/verdicts/dp1.json"
+  },
+  {
+   "arm": "rp1-b",
+   "control": "lr1-ctrl-b",
+   "change": "replay of lost games (fraction 0.3)",
+   "seed": 88102,
+   "parent": "u3840",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/rp1-b/u3904.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/lr1-ctrl-b/u3904.episodes.jsonl",
+   "source": "runs/takeover/verdicts/rp1.json"
+  },
+  {
+   "arm": "p5-lin-a",
+   "control": "p5-ctrl-a",
+   "change": "linear progress reward instead of squared",
+   "seed": 88101,
+   "parent": "u5456",
+   "protocol": "four-snapshot average, 2,400 gold games (160 per deck, index 60000), greedy",
+   "arm_rows": "runs/gold-forks4-track/p5-lin-a/u5520.episodes.jsonl",
+   "control_rows": "runs/gold-forks4-track/p5-ctrl-a/u5520.episodes.jsonl",
+   "source": "docs/TAKEOVER-2026-11-25.zh-CN.md:4158, :4249"
+  }
+ ]
+}

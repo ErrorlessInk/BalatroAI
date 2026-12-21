@@ -1,0 +1,29 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+On one system and one game, two things stood out. The first is the step of the optimiser. A
+network whose score had been flat for some 700 updates, most of them trained with a quarter of the
+later batch, scored higher again after its learning rate was cut to a quarter. Continued from the
+same save with the later batch at the old step, it rose as well: after 600 updates two old-step
+runs stood 1.1 points above the plateau on average, and two small-step runs another 1.1 points
+above those. Counting the four runs as four observations, the interval for this gap is 0.1 to 2.1
+points; both seeds favoured the small step, but with two seed pairs the interval across seeds, a
+check chosen after the result, includes zero. The gap was present soon after the save, and the old-step runs were stopped after 600
+updates, so the control shows a higher level at the small step, from one save and with one batch,
+and not that the small step keeps the network learning. A comparison of before and after in one
+lineage would have given the step the whole rise. Single updates measured on unseen games gained
+nothing more at a larger step, and short forks at a smaller step pointed the same way as the
+control without deciding it, and were not repeated.
+The second is the size of the luck. Among related models that played the same games, the game
+accounted for 54\% of the variance of winning and 62\% of the variance of blinds cleared when about
+22\% of games were won, and for 40\% and 59\% when about 3\% were, and the result of a change on one training seed could lie outside
+the paired interval of the same change on another. As others advise for deep reinforcement
+learning~\citep{henderson2018matters,agarwal2021precipice}, we would therefore judge a change on
+fixed games, with pooled snapshots, more than one training seed and a rule written before the
+result. Most of what we tried did not help, and the list is part of the result.
+
+On the test games the final model wins 22.6\% at gold stake over fifteen decks, and 24.5\% with
+a search at decision time that reads only the public state. When its training was stopped, the
+blinds it cleared were still rising and its win rate no longer clearly so, so these numbers are not
+known to be the ceiling of the recipe. Whether the same holds in other games of this kind is a
+question for a study that includes them.

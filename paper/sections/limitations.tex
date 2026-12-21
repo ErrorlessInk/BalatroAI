@@ -1,0 +1,39 @@
+\section{Limitations}
+\label{sec:limitations}
+
+The main results are from Balatro at gold stake, and the first rows of Table~\ref{tab:negative}
+are trials at white stake, all in a reimplementation of the game's rules. The tests of the
+simulator do not establish that it agrees with the commercial game step for step, the agent was not
+evaluated in the game itself, and whether other games in which luck dominates behave in the same way
+has to be measured in those games. The policy chooses among at most 64 candidates that the engine
+lists by fixed rules from the public state, where eight cards in hand can be played in 218
+combinations of up to five and discarded in as many, and the engine orders the jokers apart from
+the choice to feed the Ceremonial Dagger. The approach needs rules that can be executed outside the
+product and a public view from which hidden states can be sampled cheaply. The final model is the
+product of one lineage in which inputs were added, a teacher was used and removed, and the step
+size was changed by hand. The lineage was not repeated, so the share of each intervention in the
+final win rate is not identified. In particular, the student's largest rise, from the level of its
+teacher (about 14\% on 600 games) to 20.7\% on the validation games, came after the ordering of
+jokers in the engine was corrected at its update 363, and the teacher was not scored again with the
+corrected engine. The history is not free of hidden information: the teacher
+was trained for about a thousand updates with a value estimate that read hidden cards, and the
+final network was pulled towards it for its first 362 updates, although its own inputs and its
+own training read only the public state. The controlled experiments are narrower than the
+lineage: the step-size control starts from one save and runs 600 updates with two seeds per step
+size, the one-deck comparison has one seed per arm, and the from-scratch ablation covers the first
+tens of millions of decisions and does not separate the features from the ranking of the offered
+plays. Training was stopped while the blinds cleared were still rising, so the ceiling of the
+recipe is unknown. The validation games informed the decisions about training, so the validation scores of
+the final line are not free of selection, although the final point was fixed by the time at which
+training stopped; the test split was opened once, for the paired run with and without search, and
+no other number in this paper is a test number. We did not run the agents of AnteZero and Forkei
+in our simulator or ours in theirs, so their numbers are references only, and we ran no simple
+policy in our simulator, such as one that plays the highest-scoring hand and buys by fixed rules,
+so the paper has no baseline in its own simulator. We make no statement about other stakes or
+human players. Each run used a single GPU. The final network saw about two billion decisions and
+its teacher 1.7 billion; training the two took 90.5 GPU hours measured from their logs, on two
+laptop GPUs (RTX 5090 and RTX 5070 Ti) and a data-centre GPU (RTX PRO 6000), and at most 81.5 more
+hours on the RTX 5090, counted from the dated record, for the stages whose logs did not survive.
+The three lines of the step-size control that are not ancestors of the final model took 29.3 hours
+and the eight runs of the ablation 11.9; scoring and search are not counted. The larger networks we
+tried did not do better within the time we gave them.

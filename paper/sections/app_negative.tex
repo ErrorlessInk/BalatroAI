@@ -1,0 +1,131 @@
+\section{Changes that were not kept}
+\label{app:negative}
+
+This appendix gives the full account of the changes summarised in Section~\ref{sec:negative}.
+
+Beside the parts of the final system, 57 changes were tried and not kept.
+Table~\ref{tab:negative} lists each one with its measurement. This appendix groups them and says what the evidence allows. Three limits
+apply throughout. Nineteen of the changes were tried at white stake in the first days of the
+project: sixteen were trained on one seed and three were tested on a frozen policy, most on 1{,}005
+paired games. Most gold-stake forks trained for 64 updates
+from a network far below its later strength, so they cannot rule out a change that pays only after
+long training. And the rule of decision was written before the result for 16 of the 57 rows, was not
+for 4, and for the other 37 the record does not show one. Intervals in this appendix are 95\% and paired
+by game. Where two seeds of a change were scored on the same games, the record pooled their
+differences over game--seed pairs; counted by game, with the two seeds' differences averaged per
+game, the intervals change by less than 0.004 blinds and 0.04 points of win rate, so no reading
+changes.
+Where a figure is followed by $\pm$ and marked as a standard error, it comes from the
+two-round rule of Section~\ref{sec:luck} and includes the spread between runs of one recipe.
+
+\paragraph{Optimiser settings in short forks.}
+A lower learning rate, a lower entropy bonus, a larger $\lambda$ for the advantages, longer
+collection segments, more passes over a batch and twice the data per update were each compared
+with a control from the same save. None gave a clear gain: the differences lay inside their
+intervals, or appeared on one seed and shrank on the second. The lower entropy bonus is typical: $+0.18$ blinds ($+0.01$ to $+0.34$) on the first seed,
+$+0.08$ ($-0.10$ to $+0.26$) on the second, and $-0.07$ ($-0.15$ to $+0.01$) on a later recipe
+with two seeds on 7{,}200 games. Changes that helped alone did not add up. One pass per batch instead of two
+gave $+0.41$ and $+0.35$ blinds on two seeds and was kept. A tighter clip alone gave $+0.23$ and
+$+0.24$, and four times the data per update about $+0.15$ on both seeds with intervals that just
+include zero. On top of one pass, the tighter clip gave $-0.18$ ($-0.35$ to $-0.015$) and four
+times the data $-0.38$ ($-0.55$ to $-0.21$), each against one pass alone. Two rows concern settings that the
+final line later used, and they mark the limit of short forks. Learning rates of a half and a
+quarter, in forks of 64 updates on the teacher, gave $+0.75 \pm 0.58$ and $+1.00 \pm 0.58$ points of
+win rate and $+0.20 \pm 0.17$ and $+0.09 \pm 0.17$ blinds (standard errors), the direction that
+Section~\ref{sec:learning} later found; their rule called for a second round, which was not run. And the batch of 8{,}192 games with one pass, worse in the fork
+above, became the batch of the final line, at a much smaller step and without a paired test.
+In the other direction, doubling the target for the change of the student's policy per update
+lowered the win rate of its training games to 12.4\%, against 13.2\% for a control from the same save, and was reverted after about 60
+updates; this reading was informal.
+
+\paragraph{Larger networks.}
+Three attempts to use a larger network did not pay within the time given to them. A network of
+eight layers and width 384 trained from scratch at white stake was behind the $6 \times 256$
+network at equal experience (2.2\% against 9.7\% of 1{,}005 games won after 4.2 million decisions)
+and was stopped. Deepening the trained teacher from six to eight layers, with the new layers
+initialised as the identity, changed nothing detectable in 64 updates on two seeds (blinds
+$-0.05 \pm 0.15$, standard error) and slowed learning by about 12\%. A network of twelve layers
+and width 512, with 28 million parameters, was distilled from the $6 \times 256$ student. It
+matched its teacher while the teacher's target was on ($+0.33 \pm 0.66$ points of win rate on
+9{,}000 games), fell when the target was removed ($-0.81 \pm 0.52$ points and $-0.23 \pm 0.09$
+blinds against its own earlier points), and trained at about 37 updates an hour where the smaller
+network made about 63. It was dropped. None of the three shows that a larger network is worse in the
+long run.
+
+\paragraph{A critic that reads hidden cards.}
+A value function may read hidden information during training as long as the policy does
+not~\citep{pinto2018asymmetric}. We tried four forms on the teacher, each against a control from
+the same save. A separate critic network that reads nothing hidden made no difference in blinds
+($+0.00$, $-0.14$ to $+0.14$, with two seeds on 2{,}400 games; 107 games gained, 83 lost,
+$p = 0.095$). The same critic reading the order of the draw pile cleared fewer blinds on 7{,}200
+games ($-0.23$, $-0.35$ to $-0.12$), with more games won but not significantly so (159 gained,
+130 lost, $p = 0.10$), and it lengthened every update. With the true result of the next blind
+added to what it reads, it gave $-0.10$ blinds ($-0.22$ to $+0.01$; 148 gained, 133 lost,
+$p = 0.40$). A small value head beside the shared one that reads the next 32 cards gave $-0.19$
+blinds ($-0.27$ to $-0.11$) with two seeds on 7{,}200 games, again with no significant
+difference in wins ($p = 0.16$). None of the four was kept in the teacher. The comparisons were
+made at one stage of one lineage, when 3\% to 4\% of games were won, and they say nothing about
+other stages or other systems.
+
+\paragraph{Curricula, rewards and the choice of games.}
+Starting half of the training games from saved late-game states lowered the win rate at white
+stake (100 games gained, 145 lost, $p = 0.005$), and a milder version did nothing at gold.
+Training on all eight stakes at once was worse at white stake than training on white alone (105
+gained, 181 lost). A network trained at white stake first and then at gold was behind a later
+from-scratch gold run at equal gold experience ($+1.07$ blinds for the latter, $+0.67$ to
+$+1.46$, on 300 games, with recipes that also differed), and the teacher therefore starts at
+gold. Giving the six weakest decks three times as many games did not raise them ($-0.18$ blinds,
+$-0.38$ to $+0.01$) and lowered the other nine ($-0.24$, $-0.43$ to $-0.05$). A cubic progress
+reward in place of the squared one cleared fewer blinds ($-0.45 \pm 0.17$, standard error, two
+seeds), and a linear one made no difference. Replaying the seeds of lost games, the method of
+Forkei's agent~\citep{forkei}, had no effect ($-0.50 \pm 0.52$ points, standard error).
+Single-deck specialists for three decks were level with the general model after equal training.
+A continuation on the Yellow deck alone gained $+0.94 \pm 0.86$ points on that deck over the
+fifteen-deck control at the same step size, with no difference in blinds; the larger part of its
+rise was shared with that control, whose step and batch had changed at the same update.
+
+\paragraph{Further inputs.}
+Two inputs added by zero-initialised widening at white stake gave nothing: arithmetic features of
+the economy (138 games gained, 142 lost) and a table of the effects of each joker (603 against
+615 wins of 1{,}005). The table probably repeats what the consequence features already say.
+
+\paragraph{Rules of thumb forced on a trained model.}
+We tested common advice by imposing it on a frozen model. Every rule was worse or made no
+difference: keeping a reserve of \$5, \$10 or \$20 ($-1.8$, $-3.3$ and $-5.0$ blinds on 300 gold
+games), buying strong vouchers whenever they are affordable ($-1.11$ blinds, $-1.34$ to $-0.89$),
+buying growth jokers whenever they are affordable ($-0.47$, $-0.63$ to $-0.31$), and never
+skipping a blind in antes 1 to 3 ($-0.56$, $-0.98$ to $-0.13$). These tests say that the trades
+of the trained policy are better for that policy than our rules. They do not say what a policy
+trained under such a rule would learn.
+
+\paragraph{A choice that is not used.}
+The Ceremonial Dagger destroys the joker beside it when a blind is selected and grows from it, and
+the policy has a choice to feed it a joker (Appendix~\ref{app:setting}). A rule that fed the
+Dagger on a frozen model made no difference within its error, and the choice was added to the
+teacher without a paired test. The final model does not use it. The Dagger was offered in the
+shop in 1{,}525 of the 9{,}000 validation games and held in 110, and no joker was fed to it in
+any of them.
+
+\paragraph{Shortcuts in the consequence features.}
+Three shortcuts that saved computation were tried on a frozen model and taken out again. The
+clearest case is the preview of selling a joker. When it was computed only in the
+shop, the wins of a white-stake model fell from 615 to 460 of 1{,}005 games: the model had
+learned to read a missing number as permission to sell. Sampling one hand instead of two for the
+build features, about 16\% faster, gave $-0.22$ blinds ($-0.50$ to $+0.07$) and was rolled back.
+The sell preview shows that a trained network depends on its inputs in the form it was trained
+with.
+
+\paragraph{Search components.}
+Two parts of the search of Section~\ref{sec:search} are also on the list: the early build search
+on its own, which did not pass the stricter interval of a two-arm test, and a build search for
+later antes, whose measured gain per decision was too small to install.
+
+The rows are not evidence that these ideas fail in general. Each is one system at one stage of
+training with at most a few seeds, and Table~\ref{tab:negative} gives the stage and the size of
+every comparison.
+
+Table~\ref{tab:negative} lists the 57 changes of Section~\ref{sec:negative}. For each it gives
+the stage and size of the comparison, the result, the verdict reached at the time, and where the
+row is recorded.
+
+\input{data/negative_table}

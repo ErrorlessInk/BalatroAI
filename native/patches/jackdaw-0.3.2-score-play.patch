@@ -1,0 +1,87 @@
+--- a/crates/jackdaw-core/src/game.rs
++++ b/crates/jackdaw-core/src/game.rs
+@@ -327,6 +327,38 @@
+         );
+     }
+ 
++    /// [`Game::settle`], stopped right after an `EvaluatePlay` event has run: true then.
++    /// Up to that point it runs exactly what `settle` runs, in the same order. False when the
++    /// game waits for input without such an event; it has then settled as `settle` leaves it.
++    /// (BalatroAI patch: native/patches/jackdaw-0.3.2-score-play.patch.)
++    pub(crate) fn settle_until_scored(&mut self) -> bool {
++        let mut budget = 1_000_000u32;
++        loop {
++            budget = budget
++                .checked_sub(1)
++                .expect("the event loop did not settle");
++            let ran = match self.rt.queue.pop_front() {
++                Some(event) => {
++                    let scores = matches!(event, Event::EvaluatePlay);
++                    self.rt.event_base = self.rt.queue.len();
++                    self.run_event(event);
++                    if scores {
++                        return true;
++                    }
++                    true
++                }
++                None => false,
++            };
++            let handled = self.update_state();
++            if ran || handled {
++                self.update_cards();
++            }
++            if !ran && !handled {
++                return false;
++            }
++        }
++    }
++
+     /// `G.playing_cards`: every playing card of the run (the cards in the deck, hand, discard
+     /// pile and play area), by sort id. Lua's list is in insertion order, which no game rule
+     /// depends on: its users count, test membership, or pick by sort id.
+--- a/crates/jackdaw-core/src/action.rs
++++ b/crates/jackdaw-core/src/action.rs
+@@ -10,7 +10,7 @@
+ use crate::event::Event;
+ use crate::flow::HAND_HIGHLIGHT_LIMIT;
+ use crate::game::{Game, LuaState, StepError};
+-use crate::state::{BlindSlot, HandSort, Phase};
++use crate::state::{BlindSlot, HandSort, LastScore, Phase};
+ 
+ /// A player decision.
+ #[derive(Clone, Debug, PartialEq, Eq)]
+@@ -213,6 +213,34 @@
+         Ok(())
+     }
+ 
++    /// What a hand play scores, without the rest of its step: the events of
++    /// [`Game::step_in_place`] run in the same order until `evaluate_play` has written the
++    /// score record (`gs.sim.last_score`) and, when recording is on, the score trace
++    /// ([`Game::last_play`]); both are written only there. What the step does after it (the
++    /// played cards go to the discard pile, the draw, the end of the round) is not run. If the
++    /// step never scores, it is finished as `step_in_place` finishes it, so the record read
++    /// is the one `step_in_place` would leave in every case. The game is left mid-step: for
++    /// previews on a copy that is dropped afterwards. An action that is not a hand play is
++    /// stepped in full. (BalatroAI patch: native/patches/jackdaw-0.3.2-score-play.patch.)
++    pub fn score_play_in_place(&mut self, action: &Action) -> Result<Option<LastScore>, StepError> {
++        if !matches!(action, Action::PlayHand(_)) {
++            self.step_in_place(action)?;
++            return Ok(self.gs.sim.last_score);
++        }
++        self.trace.play = None;
++        self.apply(action)?;
++        if !self.settle_until_scored() {
++            if self.poll_hand_size() {
++                self.settle();
++            }
++            self.settle_juice();
++        }
++        if let Some(what) = self.rt.unported.take() {
++            return unported(what);
++        }
++        Ok(self.gs.sim.last_score)
++    }
++
+     pub fn step(&mut self, action: &Action) -> Result<(), StepError> {
+         let mut next = self.clone();
+         next.trace.play = None;

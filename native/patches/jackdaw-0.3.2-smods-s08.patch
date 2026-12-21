@@ -1,0 +1,152 @@
+--- a/crates/jackdaw-core/src/state.rs
++++ b/crates/jackdaw-core/src/state.rs
+@@ -521,6 +521,11 @@ pub struct GameState {
+     pub pack: Option<PackState>,
+     pub rng: Rng,
+     pub sim: SimState,
++    /// Sigil, Grim, Familiar and Incantation roll their cards as Steamodded 1.0.0~BETA-1503a
++    /// does (docs/live.md, S08): suits in the order Spades, Hearts, Clubs, Diamonds, and
++    /// Familiar and Incantation draw the suit before the rank. Off by default. A run mode like
++    /// the roll bound: clones carry it, snapshots don't.
++    pub smods_s08: bool,
+ }
+ 
+ impl GameState {
+@@ -621,4 +626,5 @@ clone_fields!(GameState {
+     pack,
+     rng,
+     sim,
++    smods_s08,
+ });
+--- a/crates/jackdaw-core/src/run.rs
++++ b/crates/jackdaw-core/src/run.rs
+@@ -185,6 +185,7 @@ fn init_game_object(seed: &str) -> GameState {
+             next_sort_id: 1,
+             ..SimState::default()
+         },
++        smods_s08: false,
+     }
+ }
+ 
+--- a/crates/jackdaw-core/src/snapshot.rs
++++ b/crates/jackdaw-core/src/snapshot.rs
+@@ -1450,6 +1450,8 @@ pub fn import(v: &Value) -> Result<GameState> {
+         pack,
+         rng: Rng::from_parts(seed, hashed_seed, streams),
+         sim,
++        // A run mode, not part of the snapshot ([`GameState::smods_s08`]).
++        smods_s08: false,
+     };
+     g.done()?;
+     o.done()?;
+--- a/crates/jackdaw-core/src/consumables/hand.rs
++++ b/crates/jackdaw-core/src/consumables/hand.rs
+@@ -15,6 +15,16 @@ use crate::joker::{Ctx, Kind};
+ /// `{'S','H','D','C'}`: the suits Sigil, Familiar, Grim and Incantation draw from.
+ const SUITS: [Suit; 4] = [Suit::Spades, Suit::Hearts, Suit::Diamonds, Suit::Clubs];
+ 
++/// Steamodded's `pseudorandom_element(SMODS.Suits, ...)`: `SMODS.Suit:obj_list(true)`, the
++/// suits in reverse registration order (Diamonds, Clubs, Hearts, Spades registered), under
++/// [`crate::state::GameState::smods_s08`].
++const SMODS_SUITS: [Suit; 4] = [Suit::Spades, Suit::Hearts, Suit::Clubs, Suit::Diamonds];
++
++/// The suit list the run's four suit-rolling Spectrals draw from.
++fn suits(g: &Game) -> &'static [Suit; 4] {
++    if g.gs.smods_s08 { &SMODS_SUITS } else { &SUITS }
++}
++
+ impl Game {
+     /// The `mod_conv` / `suit_conv` block (card.lua:1101-1151). Each highlighted card changes in
+     /// its own event; a last event unhighlights the hand.
+@@ -225,7 +235,7 @@ pub(super) fn cryptid(g: &mut Game, id: u32, _: f64) {
+ fn sigil_card(g: &mut Game, i: u32, suit: f64) {
+     let card = g.gs.areas.hand()[i as usize].sort_id;
+     let base = g.card(card).base.expect("a playing card");
+-    g.set_card_base(card, Base::front_for(SUITS[suit as usize], base.value));
++    g.set_card_base(card, Base::front_for(suits(g)[suit as usize], base.value));
+ }
+ 
+ /// Ouija: `G.hand.cards[i]` takes the drawn rank, keeping its suit (card.lua:1246-1256).
+@@ -267,17 +277,14 @@ fn create_spectral_cards(g: &mut Game, id: u32, _: f64) {
+         let (rank, suit) = match name {
+             "Familiar" => {
+                 const FACES: [Rank; 3] = [Rank::Jack, Rank::Queen, Rank::King];
+-                let r = draw(g, "familiar_create", FACES.len());
+-                let s = draw(g, "familiar_create", SUITS.len());
+-                (FACES[r], SUITS[s])
++                rank_and_suit(g, "familiar_create", &FACES)
+             }
+-            "Grim" => (Rank::Ace, SUITS[draw(g, "grim_create", SUITS.len())]),
+-            _ => {
+-                // `{'2', ..., '9', 'T'}`.
+-                let r = draw(g, "incantation_create", 9);
+-                let s = draw(g, "incantation_create", SUITS.len());
+-                (Rank::ALL[r], SUITS[s])
++            "Grim" => {
++                let s = draw(g, "grim_create", SUITS.len());
++                (Rank::Ace, suits(g)[s])
+             }
++            // `{'2', ..., '9', 'T'}`.
++            _ => rank_and_suit(g, "incantation_create", &Rank::ALL[..9]),
+         };
+         let front: CardId = Base::front_for(suit, rank);
+         let center = pool[draw(g, "spe_card", pool.len())];
+@@ -287,6 +294,21 @@ fn create_spectral_cards(g: &mut Game, id: u32, _: f64) {
+     g.playing_card_joker_effects(&cards);
+ }
+ 
++/// One Familiar or Incantation card's rank and suit, both drawn on `key`: the rank first in
++/// vanilla (card.lua:1316-1337), the suit first under Steamodded (`local _suit, _rank =
++/// pseudorandom_element(SMODS.Suits, ...), pseudorandom_element(ranks, ...)`, S08).
++fn rank_and_suit(g: &mut Game, key: &str, ranks: &[Rank]) -> (Rank, Suit) {
++    if g.gs.smods_s08 {
++        let s = draw(g, key, SMODS_SUITS.len());
++        let r = draw(g, key, ranks.len());
++        (ranks[r], SMODS_SUITS[s])
++    } else {
++        let r = draw(g, key, ranks.len());
++        let s = draw(g, key, SUITS.len());
++        (ranks[r], SUITS[s])
++    }
++}
++
+ /// `pseudorandom_element(list, pseudoseed(key))` over a list of `n` strings: the 0-based index.
+ fn draw(g: &mut Game, key: &str, n: usize) -> usize {
+     let seed = g.gs.rng.seed(key);
+--- a/crates/jackdaw-py/src/lib.rs
++++ b/crates/jackdaw-py/src/lib.rs
+@@ -203,6 +203,8 @@ impl Game {
+         };
+         // The roll bound is the run's mode, not the snapshot's (which carries none).
+         fresh.set_roll_bound(old.roll_bound());
++        // So is the Steamodded S08 mode (BalatroAI patch).
++        fresh.gs.smods_s08 = old.gs.smods_s08;
+         // `from_state` already ran a frame of `Card:update` on the new cards.
+         self.inner = jackdaw_core::game::Game {
+             gs: fresh.gs,
+@@ -511,9 +513,25 @@ impl Game {
+         self.inner.roll_bound().map(|b| match b {
+             RollBound::Low => "low",
+             RollBound::High => "high",
++            // BalatroAI's stratum patch (set only from Rust, never from Python).
++            RollBound::Stratum { .. } => "stratum",
+         })
+     }
+ 
++    /// Sigil, Grim, Familiar and Incantation roll their cards as Steamodded 1.0.0~BETA-1503a
++    /// does (docs/live.md, S08; BalatroAI patch): the suits in the order Spades, Hearts, Clubs,
++    /// Diamonds, and Familiar and Incantation draw the suit before the rank. Off unless set. A
++    /// clone carries it and ``replace_state`` keeps it; the snapshot leaves it out.
++    #[getter]
++    fn smods_s08(&self) -> bool {
++        self.inner.gs.smods_s08
++    }
++
++    #[setter]
++    fn set_smods_s08(&mut self, on: bool) {
++        self.inner.gs.smods_s08 = on;
++    }
++
+     #[setter]
+     fn set_roll_bound(&mut self, bound: Option<&str>) -> PyResult<()> {
+         use jackdaw_core::rng::RollBound;

@@ -1,0 +1,36 @@
+\section{What the agent plays, and what did not help}
+\label{sec:analysis}
+
+\paragraph{What the agent plays.}
+The 9{,}000 validation games of the final model were played again with a recorder that logs every
+hand, joker and win probability (Appendix~\ref{app:analysis}); except for the ban below, the
+numbers are associations, not effects. The model has learned one way of winning at this stake.
+Pair is 64\% of the hands it plays, the 5{,}439 games in which Pair makes up at least half of the
+plays are won 36.0\% of the time, and the other 3{,}561 games 1.8\%. The jokers most often held at
+the end of a won game are Supernova (37\% of the wins) and Hologram (33\%). With these two jokers
+removed from every pool and the same games played again by the same weights, the model wins
+17.61\% in place of 22.47\% ($-4.86 \pm 0.61$ points), and the whole loss comes from the games in
+which it had held one of the two. About a fifth of its wins thus depend on these two jokers; the
+experiment measures the dependence of this policy and does not show that another way of playing
+would win more. The network's win-probability output orders games well, with an area under the
+ROC curve of 0.87, and is too low: on the half of the validation games held out from a
+recalibration, it says 16.3\% at the start of a game, and 22.6\% of these games are won.
+
+\paragraph{What did not help.}
+\label{sec:negative}
+Beside the parts of the final system, 57 changes were tried and not kept.
+Appendix~\ref{app:negative} discusses them in groups, and Table~\ref{tab:negative} lists each with
+its measurement. Nineteen were white-stake trials (sixteen trained on one seed, three tested a
+frozen policy), most gold-stake forks trained for
+64 updates from a network far below its later strength, and the rule of decision was written
+before the result for 16 of the 57, was not for 4, and for the other 37 the record does not show
+one. Within these limits, no optimiser setting gave a clear gain in
+short forks, and settings that helped alone did not add up; three larger networks did not pay
+within the time given to them; a separate critic made no difference, and the critics or value
+heads that read hidden cards cleared fewer blinds or no more, such as $-0.23$ ($-0.35$ to $-0.12$)
+on 7{,}200 games for a critic reading the order of the draw pile; curricula, other progress rewards, more games for the weakest
+decks and replaying the seeds of lost games did not help; rules of thumb imposed on a frozen
+model, such as keeping a reserve of money, were all worse or level; and shortcuts in the
+consequence features hurt, most clearly a sell preview computed only in the shop, after which the
+wins of a white-stake model fell from 615 to 460 of 1{,}005 games. The rows are not evidence that
+these ideas fail in general: each is one system at one stage of training with at most a few seeds.

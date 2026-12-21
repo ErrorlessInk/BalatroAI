@@ -1,0 +1,1114 @@
+{
+ "note": "Ancestry of the final model runs/gold/deck-general-quarter/points/u3496.pt, back to the first gold-stake training. One row per training segment: a stretch trained with one recipe on one machine, ending where the recipe, the native module, the network (surgery), the learning rate or the machine changed. Restarts that changed nothing that affects learning (thread count, process priority, crash or power-loss resumes from the run's own save, pauses) are folded into the row and listed in merged_restarts. There are two networks. The teacher (rows T*) is the long gold run gold-main, a 6x256 entity transformer trained from random initialisation through u6336. The final model descends from the student (rows S*, G*, Q*): a NEW randomly initialised 6x256 network, same architecture and game config, distilled from the teacher u6336 with teacher hints from 2026-12-01 22:00 UTC and weaned off the teacher by u362; from then on it is trained by PPO alone. The student inherits no weights from the teacher, and its update counter starts again at 0, so u363, u1771, u2375, u2504 and u3496 are student updates, while u64, u607, u704, u752, u1255 and u6336 are teacher updates. Times are UTC: lineage.json timestamps converted from Unix time, otherwise the clock times in the takeover record (they agree with the lineage timestamps within a few minutes, e.g. 11-26 09:03 vs 09:07 and 11-27 12:38 vs 12:40). machine: 'laptop' = the author's laptop (RTX 5070 Ti Laptop GPU); 'remote 5090' = a second machine (RTX 5090 Laptop GPU); 'Google Cloud VM' = g4-standard-48 with an RTX PRO 6000 Blackwell. decisions_at_end = cumulative environment decisions of that network at to_update, read from metrics files, the panel mirror or checkpoint metadata. All rows are gold stake (stake 8) on all 15 decks with minibatch 2,048. Sources are file paths relative to the repository root; a source written 'path:N fragment' points to line N of that file, and line N contains the fragment (paper/scripts/lineage_check.py checks both). Anything not read directly from a file is listed in the row's inferred field.",
+ "final_model": {
+  "path": "runs/gold/deck-general-quarter/points/u3496.pt",
+  "what": "weights-only average of the student's snapshots u3484, u3488, u3492 and u3496; the last point of the 32-update grid when the line was stopped at u3527, not picked by score",
+  "sources": [
+   "docs/TAKEOVER-2026-11-25.zh-CN.md:6968 ### 12-07 18:09"
+  ]
+ },
+ "segments": [
+  {
+   "id": "T0",
+   "network": "teacher",
+   "from_update": 0,
+   "to_update": 64,
+   "run_folder": "runs/gold/gold-long (on the remote 5090)",
+   "start_save": null,
+   "start_save_note": "random initialisation, seed 88008",
+   "machine": "remote 5090",
+   "dates": "2026-11-25 19:00 to 20:26 UTC (u64 snapshot); the run itself went on to u159 and was stopped at 22:45",
+   "recipe_change": "First gold-stake training, from scratch: 6 layers x 256 entity transformer (4.11 M parameters), gold stake only, 15 decks, automatic joker ordering on; otherwise the white-stake main line's last recipe (lr 3e-4, 2 epochs, value-loss weight 0.5, 4 lookahead samples, linear progress reward).",
+   "learning_rate": "3e-4",
+   "batch": "8,192 games x 32 steps = 262,144 decisions per update; 2 epochs",
+   "decks": "15 decks",
+   "native_module": "not recorded (native-v7x or native-v7y)",
+   "decisions_at_end": 16777216,
+   "merged_restarts": [],
+   "inferred": [
+    "native module: the launch config and log do not name it; the white main line on the same machine ran native-v7x until 18:58, and native-v7y (same engine with the new no-sales switch off) is what the u64 save was scored and continued with"
+   ],
+   "sources": [
+    "runs/takeover/gold/gold-long.json",
+    "runs/remote-backup/runs/gold/gold-long/latest.json",
+    "runs/remote-backup/runs/gold/gold-long/metrics.jsonl",
+    "runs/remote-backup/runs/remote-logs/gold-long.log",
+    "runs/remote-backup/runs/mainline/lineage.json",
+    "runs/gold-remote/runs/gold/gold-long/checkpoints/archive/u64.pt",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1069 ## 21.",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1087 ### 金注长跑已经开始",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1277 ### 长跑已停"
+   ],
+   "paper_change": "From random weights: 6 x 256 entity transformer (4.1M parameters), gold stake, fifteen decks, automatic joker ordering; value-loss weight 0.5, two passes per batch, four lookahead samples, linear progress reward."
+  },
+  {
+   "id": "T1",
+   "network": "teacher",
+   "from_update": 64,
+   "to_update": 300,
+   "run_folder": "runs/gold/gold-main (on the remote 5090)",
+   "start_save": "runs/gold-surgery/u64-power2.pt",
+   "start_save_note": "derived save of gold-long u64 (runs/gold-remote/runs/gold/gold-long/checkpoints/archive/u64.pt): same weights, reward target changed to squared progress; output difference 0 on 2,560 states (surgery.json)",
+   "machine": "remote 5090",
+   "dates": "2026-11-26 09:03 to 13:27 UTC (the record heading says 09:07)",
+   "recipe_change": "The long gold run starts from gold-long u64 with five changes, each backed by a fork: value-loss weight 0.5 -> 16, squared progress reward (progress_reward_power 2), 2,048 games x 128 steps instead of 8,192 x 32, lookahead samples 4 -> 2, no joker sales offered on the round-end and blind-select screens.",
+   "learning_rate": "3e-4",
+   "batch": "2,048 games x 128 steps = 262,144 decisions per update; 2 epochs",
+   "decks": "15 decks",
+   "native_module": "native-v7y",
+   "decisions_at_end": 78643200,
+   "merged_restarts": [],
+   "inferred": [],
+   "sources": [
+    "runs/remote-backup/runs/gold/gold-main/lineage.json",
+    "runs/remote-backup/runs/gold/gold-main/config-u64.json",
+    "runs/remote-backup/runs/gold/gold-main/metrics.previous.jsonl",
+    "runs/gold-surgery/u64-power2.pt.surgery.json",
+    "runs/takeover/gold/remote/gold-main.json",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1596 ## 23.",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1613 ### 长训配方"
+   ],
+   "paper_change": "Five changes, each backed by a fork: value-loss weight 0.5 to 16, squared progress reward, 2,048 games x 128 steps instead of 8,192 x 32, two lookahead samples instead of four, no joker sales offered on the round-end and blind-select screens."
+  },
+  {
+   "id": "T2",
+   "network": "teacher",
+   "from_update": 300,
+   "to_update": 315,
+   "run_folder": "runs/gold/gold-main (on the remote 5090)",
+   "start_save": null,
+   "start_save_note": "the run's own latest.pt",
+   "machine": "remote 5090",
+   "dates": "2026-11-26 13:28 to 13:46 UTC",
+   "recipe_change": "New native module native-v7z: first version of the joker-ordering review fixes (copy jokers handled at the play decision; lookaheads re-arrange jokers before scoring). This version re-arranged in every sell lookahead and made the environment about 20% slower. No config change.",
+   "learning_rate": "3e-4",
+   "batch": "2,048 x 128; 2 epochs",
+   "decks": "15 decks",
+   "native_module": "native-v7z",
+   "decisions_at_end": 82575360,
+   "merged_restarts": [],
+   "inferred": [],
+   "sources": [
+    "runs/remote-backup/runs/gold/gold-main/lineage.json",
+    "runs/remote-backup/runs/gold/gold-main/config-u300.json",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1814 ### 修复记录"
+   ],
+   "paper_change": "Engine: first version of the joker-ordering fixes (copy jokers handled at the play decision; previews re-arrange the jokers before scoring), about 20% slower."
+  },
+  {
+   "id": "T3",
+   "network": "teacher",
+   "from_update": 315,
+   "to_update": 332,
+   "run_folder": "runs/gold/gold-main (on the remote 5090)",
+   "start_save": null,
+   "start_save_note": "the run's own latest.pt",
+   "machine": "remote 5090",
+   "dates": "2026-11-26 13:47 to 14:07 UTC",
+   "recipe_change": "New native module native-v7z2: second version of the same fixes (re-arranges for sales only when a copy joker is held; still about 5% slower). No config change.",
+   "learning_rate": "3e-4",
+   "batch": "2,048 x 128; 2 epochs",
+   "decks": "15 decks",
+   "native_module": "native-v7z2",
+   "decisions_at_end": 87031808,
+   "merged_restarts": [],
+   "inferred": [],
+   "sources": [
+    "runs/remote-backup/runs/gold/gold-main/lineage.json",
+    "runs/remote-backup/runs/gold/gold-main/config-u315.json",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1814 ### 修复记录"
+   ],
+   "paper_change": "Engine: second version of the same fixes, about 5% slower."
+  },
+  {
+   "id": "T4",
+   "network": "teacher",
+   "from_update": 332,
+   "to_update": 607,
+   "run_folder": "runs/gold/gold-main (on the remote 5090)",
+   "start_save": null,
+   "start_save_note": "the run's own latest.pt",
+   "machine": "remote 5090",
+   "dates": "2026-11-26 14:07 to 19:40 UTC",
+   "recipe_change": "New native module native-v7z3: final version of the joker-ordering fixes (exhaustive reference only on the real play decision; normal speed). No config change.",
+   "learning_rate": "3e-4",
+   "batch": "2,048 x 128; 2 epochs",
+   "decks": "15 decks",
+   "native_module": "native-v7z3",
+   "decisions_at_end": 159121408,
+   "merged_restarts": [],
+   "inferred": [],
+   "sources": [
+    "runs/remote-backup/runs/gold/gold-main/lineage.json",
+    "runs/remote-backup/runs/gold/gold-main/config-u332.json",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:1814 ### 修复记录"
+   ],
+   "paper_change": "Engine: final version of the joker-ordering fixes, at normal speed."
+  },
+  {
+   "id": "T5",
+   "network": "teacher",
+   "from_update": 607,
+   "to_update": 704,
+   "run_folder": "runs/gold/gold-main (on the remote 5090)",
+   "start_save": "runs/gold-surgery/gold-main-u607-money.pt",
+   "start_save_note": "widening surgery done on the laptop and copied into the run's latest.pt: candidate table 48 -> 52 columns (the four money columns), new input weights zero; output difference 0 on 2,560 states",
+   "machine": "remote 5090",
+   "dates": "2026-11-26 19:40 to 21:57 UTC (stopped at u704 for remote forks; resumed 11-27 11:51)",
+   "recipe_change": "Surgery adds the four money columns to every candidate (money_columns on); new module native-v8e, which also brings the separate 'stuck' outcome (no terminal reward, step not trained on), The Mark inference and copy-joker target completion.",
+   "learning_rate": "3e-4",
+   "batch": "2,048 x 128; 2 epochs",
+   "decks": "15 decks",
+   "native_module": "native-v8e",
+   "decisions_at_end": 184549376,
+   "merged_restarts": [],
+   "inferred": [],
+   "sources": [
+    "runs/remote-backup/runs/gold/gold-main/lineage.json",
+    "runs/remote-backup/runs/gold/gold-main/config-u607.json",
+    "runs/gold-surgery/gold-main-u607-money.pt.surgery.json",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2129 ## 28.",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2169 ### 长训换模块",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2279 ### 长训停下"
+   ],
+   "paper_change": "Four money inputs added to every candidate by surgery; the engine adds a separate stuck outcome (no terminal reward, not trained on) and two rule fixes."
+  },
+  {
+   "id": "T6",
+   "network": "teacher",
+   "from_update": 704,
+   "to_update": 752,
+   "run_folder": "runs/gold/gold-main (on the remote 5090)",
+   "start_save": null,
+   "start_save_note": "the run's own latest.pt at u704 (a local copy of the u704 snapshot is runs/gold-main-remote/runs/gold/gold-main/checkpoints/archive/u704.pt)",
+   "machine": "remote 5090",
+   "dates": "2026-11-27 11:51 to 12:37 UTC",
+   "recipe_change": "One epoch per batch instead of two (epochs 2 -> 1).",
+   "learning_rate": "3e-4",
+   "batch": "2,048 x 128; 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8e",
+   "decisions_at_end": 197132288,
+   "merged_restarts": [],
+   "inferred": [],
+   "sources": [
+    "runs/remote-backup/runs/gold/gold-main/lineage.json",
+    "runs/remote-backup/runs/gold/gold-main/config-u704.json",
+    "runs/gold-main-remote/runs/gold/gold-main/checkpoints/archive/u704.pt",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2528 ### 长训重开"
+   ],
+   "paper_change": "One pass over each batch instead of two."
+  },
+  {
+   "id": "T7",
+   "network": "teacher",
+   "from_update": 752,
+   "to_update": 782,
+   "run_folder": "runs/gold/gold-main (on the remote 5090)",
+   "start_save": null,
+   "start_save_note": "the run's own latest.pt",
+   "machine": "remote 5090",
+   "dates": "2026-11-27 12:38 to 13:04 UTC",
+   "recipe_change": "Split collection (split_collect on, module native-v8f): the batch is stepped in two halves so the GPU and CPU overlap; environment steps are bit-identical, only the order of action sampling draws changes.",
+   "learning_rate": "3e-4",
+   "batch": "2,048 x 128; 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8f",
+   "decisions_at_end": 204996608,
+   "merged_restarts": [
+    "u759 (12:43): restart to profile one update (profile_update 762); timing only"
+   ],
+   "inferred": [],
+   "sources": [
+    "runs/remote-backup/runs/gold/gold-main/lineage.json",
+    "runs/remote-backup/runs/gold/gold-main/config-u752.json",
+    "runs/remote-backup/runs/gold/gold-main/config-u759.json",
+    "runs/remote-backup/runs/gold/gold-main/profile-u762.json",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2544 ### 第一项不改结果的提速上线",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2579 ### 在真实训练里剖析了一次学习"
+   ],
+   "paper_change": "Collection in two halves so that the GPU and the CPU overlap; environment steps identical, only the order of the action-sampling draws changes."
+  },
+  {
+   "id": "T8",
+   "network": "teacher",
+   "from_update": 782,
+   "to_update": 1255,
+   "run_folder": "runs/gold/gold-main (on the remote 5090)",
+   "start_save": null,
+   "start_save_note": "the run's own latest.pt",
+   "machine": "remote 5090",
+   "dates": "2026-11-27 13:05 to 18:01 UTC",
+   "recipe_change": "Collection and learning run at the same time (async_learn on: update k learns from data collected by the policy after update k-1), and a candidate floor for six special jokers (special_witnesses on), module native-v8g.",
+   "learning_rate": "3e-4",
+   "batch": "2,048 x 128; 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8g",
+   "decisions_at_end": 328990720,
+   "merged_restarts": [
+    "u816, u828, u840: thread count 22 -> 24 -> 20 -> 22 (thread test)",
+    "about u1182: 24-minute stall, the machine apparently slept",
+    "u1186 (17:13): 16 threads, below-normal priority"
+   ],
+   "inferred": [],
+   "sources": [
+    "runs/remote-backup/runs/gold/gold-main/lineage.json",
+    "runs/remote-backup/runs/gold/gold-main/config-u782.json",
+    "runs/remote-backup/runs/gold/gold-main/config-u1186.json",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2586 ### 长训加上",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2799 ## 34."
+   ],
+   "paper_change": "Collection and learning overlap (update k learns from data collected by the policy after update k-1); a candidate floor for six special jokers."
+  },
+  {
+   "id": "T9",
+   "network": "teacher",
+   "from_update": 1255,
+   "to_update": 1298,
+   "run_folder": "runs/gold/gold-main (on the remote 5090)",
+   "start_save": null,
+   "start_save_note": "in-place surgery on the 5090's latest.pt; the pre-surgery state has a local copy, runs/gold-surgery/gold-main-u1255-pre-critic.pt",
+   "machine": "remote 5090",
+   "dates": "2026-11-27 18:01 to 18:36 UTC",
+   "recipe_change": "Separate critic: a second 6x256 encoder with a value head, copied from the shared network, computes advantages; the policy keeps its own value head and value loss. Outputs unchanged at the split (difference 0 on 2,560 states). The earlier critic split at u1024 (runs/gold-surgery/gold-main-u1024-critic.pt) was only the start of the laptop fork c5-crit-a, not the main line.",
+   "learning_rate": "3e-4",
+   "batch": "2,048 x 128; 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8g",
+   "decisions_at_end": 340262912,
+   "merged_restarts": [],
+   "inferred": [],
+   "sources": [
+    "runs/remote-backup/runs/gold/gold-main/lineage.json",
+    "runs/remote-backup/runs/gold/gold-main/config-u1255.json",
+    "runs/gold-surgery/gold-main-u1255-pre-critic.pt",
+    "runs/gold-surgery/gold-main-u1024-critic.pt",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2785 ## 33.",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2807 ### 独立评论家上了长训"
+   ],
+   "paper_change": "Separate critic: a second 6 x 256 encoder with a value head, copied from the shared network, computes the advantages; outputs unchanged at the split."
+  },
+  {
+   "id": "T10",
+   "network": "teacher",
+   "from_update": 1298,
+   "to_update": 1322,
+   "run_folder": "runs/gold/gold-main (on the remote 5090)",
+   "start_save": null,
+   "start_save_note": "in-place surgery on the 5090 (backup pre-hidden-u1298.pt on the 5090 only)",
+   "machine": "remote 5090",
+   "dates": "2026-11-27 18:36 to 18:57 UTC",
+   "recipe_change": "The separate critic also reads hidden information: the next 32 draws (zero-initialised reading layer; training only, the policy does not see it); module native-v8h.",
+   "learning_rate": "3e-4",
+   "batch": "2,048 x 128; 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8h",
+   "decisions_at_end": 346554368,
+   "merged_restarts": [
+    "u1312 (18:49): threads 16 -> 20"
+   ],
+   "inferred": [],
+   "sources": [
+    "runs/remote-backup/runs/gold/gold-main/lineage.json",
+    "runs/remote-backup/runs/gold/gold-main/config-u1298.json",
+    "runs/remote-backup/runs/gold/gold-main/config-u1312.json",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2815 ## 35.",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2832 ### 隐藏信息上了长训"
+   ],
+   "paper_change": "The separate critic also reads hidden information, the next 32 draws (training only; the policy does not see it)."
+  },
+  {
+   "id": "T11",
+   "network": "teacher",
+   "from_update": 1322,
+   "to_update": 1653,
+   "run_folder": "runs/gold/gold-main (on the remote 5090)",
+   "start_save": null,
+   "start_save_note": "in-place surgery on the 5090 (backup pre-blind-u1322.pt on the 5090 only)",
+   "machine": "remote 5090",
+   "dates": "2026-11-27 18:58 to 23:01 UTC",
+   "recipe_change": "The separate critic also reads the true result of the next blind (played out on a copy of the game); module native-v8i.",
+   "learning_rate": "3e-4",
+   "batch": "2,048 x 128; 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8i",
+   "decisions_at_end": 433324032,
+   "merged_restarts": [],
+   "inferred": [],
+   "sources": [
+    "runs/remote-backup/runs/gold/gold-main/lineage.json",
+    "runs/remote-backup/runs/gold/gold-main/config-u1322.json",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2842 ## 36.",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2856 ### 第二项上了长训"
+   ],
+   "paper_change": "The separate critic also reads the true result of the next blind, played out on a copy of the game."
+  },
+  {
+   "id": "T12",
+   "network": "teacher",
+   "from_update": 1653,
+   "to_update": 1680,
+   "run_folder": "runs/gold/gold-main (on the remote 5090)",
+   "start_save": null,
+   "start_save_note": "in-place surgery on the 5090 (backup pre-merge-u1653.pt on the 5090 only)",
+   "machine": "remote 5090",
+   "dates": "2026-11-27 23:07 to 23:25 UTC (a first restart at 23:02 failed)",
+   "recipe_change": "Separate critic and the hidden inputs removed by surgery; the policy's own value head (trained all along) takes over the advantages. Policy, value and win outputs unchanged.",
+   "learning_rate": "3e-4",
+   "batch": "2,048 x 128; 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8i",
+   "decisions_at_end": 440401920,
+   "merged_restarts": [
+    "23:02: restart with native-v8g failed at start (it did not accept the leftover hidden-input keys); restarted 23:07 with native-v8i, identical to v8g with the hidden options off"
+   ],
+   "inferred": [],
+   "sources": [
+    "runs/remote-backup/runs/gold/gold-main/lineage.json",
+    "runs/remote-backup/runs/gold/gold-main/config-u1653.json",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2932 ## 38.",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2939 ### 23:02"
+   ],
+   "paper_change": "Separate critic and its hidden inputs removed by surgery; the policy's own value head computes the advantages again. Outputs unchanged."
+  },
+  {
+   "id": "T13",
+   "network": "teacher",
+   "from_update": 1680,
+   "to_update": 1686,
+   "run_folder": "runs/gold/gold-main (on the remote 5090)",
+   "start_save": null,
+   "start_save_note": "in-place surgery on the 5090 (backup pre-pv-u1680.pt on the 5090 only)",
+   "machine": "remote 5090",
+   "dates": "2026-11-27 23:25 to 23:30 UTC",
+   "recipe_change": "Privileged value head: a small MLP beside the shared value head whose input adds a summary of the next 32 draws and the next blind's true result (last layer zero-initialised); the policy and the win head do not see hidden information.",
+   "learning_rate": "3e-4",
+   "batch": "2,048 x 128; 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8i",
+   "decisions_at_end": 441974784,
+   "merged_restarts": [],
+   "inferred": [],
+   "sources": [
+    "runs/remote-backup/runs/gold/gold-main/lineage.json",
+    "runs/remote-backup/runs/gold/gold-main/config-u1680.json",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2945 ## 39."
+   ],
+   "paper_change": "Privileged value head: a small network beside the value head that also reads a summary of the next 32 draws and the next blind's true result; the policy and the win head read no hidden information."
+  },
+  {
+   "id": "T14",
+   "network": "teacher",
+   "from_update": 1686,
+   "to_update": 2372,
+   "run_folder": "runs/gold/gold-main (on the remote 5090)",
+   "start_save": null,
+   "start_save_note": "in-place surgery on the 5090",
+   "machine": "remote 5090",
+   "dates": "2026-11-27 23:30 to 2026-11-28 06:18 UTC",
+   "recipe_change": "The next-blind input removed from the privileged value head by surgery; it reads only the next 32 draws.",
+   "learning_rate": "3e-4",
+   "batch": "2,048 x 128; 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8i",
+   "decisions_at_end": 621805568,
+   "merged_restarts": [
+    "u1914, u1924, u1932, u2156: thread count and priority changes (night and day settings)"
+   ],
+   "inferred": [],
+   "sources": [
+    "runs/remote-backup/runs/gold/gold-main/lineage.json",
+    "runs/remote-backup/runs/gold/gold-main/config-u1686.json",
+    "runs/remote-backup/runs/gold/gold-main/config-u2156.json",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:2945 ## 39."
+   ],
+   "paper_change": "Next-blind input removed from the privileged value head; it reads only the next 32 draws."
+  },
+  {
+   "id": "T15",
+   "network": "teacher",
+   "from_update": 2372,
+   "to_update": 4309,
+   "run_folder": "runs/gold/gold-main (on the remote 5090)",
+   "start_save": null,
+   "start_save_note": "in-place surgery on the 5090 (backup pre-unpv-u2372.pt on the 5090 only)",
+   "machine": "remote 5090",
+   "dates": "2026-11-28 06:19 to 2026-11-29 02:00 UTC",
+   "recipe_change": "Privileged value head removed by surgery (no hidden information anywhere; value 0.0085 lower on average on 2,560 states, policy and win head unchanged). From here the teacher is the plain shared 6x256 policy/value network.",
+   "learning_rate": "3e-4",
+   "batch": "2,048 x 128; 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8i",
+   "decisions_at_end": 1129578496,
+   "merged_restarts": [
+    "u2764, u2858: thread count and priority changes",
+    "about 13 restarts up to 11-28 23:00 in all, none changing the recipe (record section at line 3363)",
+    "11-28 about 20:57: the remote machine rebooted at u3847; resumed 21:29 from the u3844 save (3 updates redone)"
+   ],
+   "inferred": [
+    "the local copy of the 5090's lineage.json ends at u2858 (11-28 11:00); the stretch u2858 -> u4309 rests on the record, the remote latest.json at u3312, the panel mirror and the u3840 checkpoint metadata (lr 3e-4, 2,048 x 128, squared reward)"
+   ],
+   "sources": [
+    "runs/remote-backup/runs/gold/gold-main/lineage.json",
+    "runs/remote-backup/runs/gold/gold-main/config-u2372.json",
+    "runs/remote-backup/runs/gold/gold-main/config-u2858.json",
+    "runs/remote-backup/runs/gold/gold-main/metrics.jsonl",
+    "runs/remote-backup/runs/gold/gold-main/latest.json",
+    "runs/gold-surgery/gold-main-u3840.pt",
+    "runs/panel/gold-main/history.jsonl",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3010 ## 40.",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3290 ### 远程机重启",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3363 ### 长训又涨上来了"
+   ],
+   "paper_change": "Privileged value head removed by surgery; from here no part of the network reads hidden information."
+  },
+  {
+   "id": "T16",
+   "network": "teacher",
+   "from_update": 4309,
+   "to_update": 4574,
+   "run_folder": "runs/gold/gold-main (on the remote 5090)",
+   "start_save": null,
+   "start_save_note": "the run's own latest.pt (pre-change copy runs/gold/gold-main-u4309-before-lr.pt on the 5090 only)",
+   "machine": "remote 5090",
+   "dates": "2026-11-29 02:00 to 15:31 UTC",
+   "recipe_change": "Learning rate halved, 3e-4 -> 1.5e-4 (plateau; per-update KL had climbed to 0.02).",
+   "learning_rate": "1.5e-4",
+   "batch": "2,048 x 128; 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8i",
+   "decisions_at_end": 1199046656,
+   "merged_restarts": [
+    "threads 20 -> 22 at the same restart"
+   ],
+   "inferred": [
+    "no lineage.json for this stretch on the laptop; from the record and the panel mirror"
+   ],
+   "sources": [
+    "runs/panel/gold-main/history.jsonl",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3397 ### 又到平台",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3424 ### 远程长训学习率减半"
+   ],
+   "paper_change": "Learning rate halved at a plateau (the per-update KL had risen to 0.02)."
+  },
+  {
+   "id": "T17",
+   "network": "teacher",
+   "from_update": 4574,
+   "to_update": 5512,
+   "run_folder": "runs/gold/gold-main (on the remote 5090)",
+   "start_save": null,
+   "start_save_note": "the run's own latest.pt",
+   "machine": "remote 5090",
+   "dates": "2026-11-29 15:31 to 2026-11-30 18:10 UTC",
+   "recipe_change": "New module native-v8m: the play preview computes only the score instead of a full step; full observation digest identical to native-v8i over 12,800 decisions, about 8% faster. No config change.",
+   "learning_rate": "1.5e-4",
+   "batch": "2,048 x 128; 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8m",
+   "decisions_at_end": 1444937728,
+   "merged_restarts": [
+    "11-29 about 20:59: a GPU driver reset killed the trainer at u5163; resumed about 21:37 from the u5160 save",
+    "11-30 about 00:50 to 17:45: the 5090 was asleep; the trainer carried on by itself after it woke (about u5449 -> u5466)"
+   ],
+   "inferred": [
+    "no lineage.json for this stretch on the laptop; from the record, the panel mirror and the u5456 checkpoint metadata (lr 1.5e-4, 2,048 x 128, squared reward)"
+   ],
+   "sources": [
+    "runs/gold-surgery/gold-main-u5456.pt",
+    "runs/panel/gold-main/history.jsonl",
+    "runs/gold/gold-main-laptop-u5340/lineage.json",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3923 ### 出牌预览只算分",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:3951 ### 5090 主线换到新引擎 native-v8m",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4024 ### 5090 主线被显卡驱动重置打断",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4135 ### 5090 回来了"
+   ],
+   "paper_change": "Engine: the play preview computes only the score, about 8% faster; observations identical on 12,800 decisions."
+  },
+  {
+   "id": "T18",
+   "network": "teacher",
+   "from_update": 5512,
+   "to_update": 6030,
+   "run_folder": "runs/gold/gold-main (on the remote 5090)",
+   "start_save": null,
+   "start_save_note": "derived save made on the 5090 (only the reward exponent changed, output difference 0); pre-change copy runs/gold/gold-main-u5512-before-power1.pt on the 5090 only",
+   "machine": "remote 5090",
+   "dates": "2026-11-30 18:10 to 2026-12-01 00:59 UTC",
+   "recipe_change": "Linear progress reward (progress_reward_power 2 -> 1), tried directly on the main line with a paired laptop fork.",
+   "learning_rate": "1.5e-4",
+   "batch": "2,048 x 128; 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8m",
+   "decisions_at_end": 1580728320,
+   "merged_restarts": [
+    "11-30 19:23: second GPU driver reset at u5640; resumed from the same save"
+   ],
+   "inferred": [
+    "native module: no change is recorded for the 5090 between u4574 and u6260, so native-v8m is assumed"
+   ],
+   "sources": [
+    "runs/remote-backup/gold-main-u6030-power1.pt",
+    "runs/panel/gold-main/history.jsonl",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4162 ### 5090 主线换成线性进度奖励",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4208 ### 5090 第二次显卡驱动重置"
+   ],
+   "paper_change": "Linear progress reward, tried on the main line beside a paired fork."
+  },
+  {
+   "id": "T19",
+   "network": "teacher",
+   "from_update": 6030,
+   "to_update": 6035,
+   "run_folder": "runs/gold/gold-main (on the remote 5090)",
+   "start_save": "runs/remote-backup/gold-main-u6030-power1.pt",
+   "start_save_note": "local copy of the u6030 weights before the reward was switched back; the segment started from a derived save on the 5090 with the same weights and the squared reward (output difference 0), not from a rewind",
+   "machine": "remote 5090",
+   "dates": "2026-12-01 00:59 to 01:05 UTC",
+   "recipe_change": "Back to the squared progress reward (power 1 -> 2) on the current weights; the 518 linear-reward updates are kept.",
+   "learning_rate": "1.5e-4",
+   "batch": "2,048 x 128; 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8m",
+   "decisions_at_end": 1582039040,
+   "merged_restarts": [],
+   "inferred": [
+    "native module assumed native-v8m (see T18)"
+   ],
+   "sources": [
+    "runs/remote-backup/gold-main-u6030-power1.pt",
+    "runs/panel/gold-main/history.jsonl",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4224 ### 主线退回平方奖励"
+   ],
+   "paper_change": "Back to the squared progress reward; the 518 updates with the linear reward are kept."
+  },
+  {
+   "id": "T20",
+   "network": "teacher",
+   "from_update": 6035,
+   "to_update": 6080,
+   "run_folder": "runs/gold/gold-main (on the remote 5090)",
+   "start_save": null,
+   "start_save_note": "the run's own latest.pt (pre-change copy gold-main-u6035-before-lr.pt on the 5090 only)",
+   "machine": "remote 5090",
+   "dates": "2026-12-01 01:05 to 01:38 UTC",
+   "recipe_change": "Learning rate halved again, 1.5e-4 -> 7.5e-5 (a quarter of the starting rate in all).",
+   "learning_rate": "7.5e-5",
+   "batch": "2,048 x 128; 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8m",
+   "decisions_at_end": 1593835520,
+   "merged_restarts": [],
+   "inferred": [
+    "native module assumed native-v8m (see T18)"
+   ],
+   "sources": [
+    "runs/panel/gold-main/history.jsonl",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4224 ### 主线退回平方奖励"
+   ],
+   "paper_change": "Learning rate halved again."
+  },
+  {
+   "id": "T21",
+   "network": "teacher",
+   "from_update": 6080,
+   "to_update": 6260,
+   "run_folder": "runs/gold/gold-main (on the remote 5090)",
+   "start_save": null,
+   "start_save_note": "the run's own latest.pt (pre-change copy gold-main-u6080-before-change.pt on the 5090 only)",
+   "machine": "remote 5090",
+   "dates": "2026-12-01 01:38 to about 19:00 UTC",
+   "recipe_change": "Twice the data per update: 2,048 -> 4,096 games (524,288 decisions per update, minibatch still 2,048 and 1 epoch, so twice the gradient steps); pack_rollout (lossless) and policy_chunk 2,048 (memory only).",
+   "learning_rate": "7.5e-5",
+   "batch": "4,096 games x 128 steps = 524,288 decisions per update; 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8m",
+   "decisions_at_end": 1688207360,
+   "merged_restarts": [
+    "12-01 01:59: third GPU driver reset at u6093; resumed 02:30 from the u6092 save; keep-awake added on the 5090"
+   ],
+   "inferred": [
+    "native module assumed native-v8m (see T18)",
+    "end time: the record's 19:25 section says the line was stopped at u6260, and the 1-sample stretch that followed ran about 50 minutes until the 19:55 rewind; the exact minute is not recorded"
+   ],
+   "sources": [
+    "runs/gold-surgery/gold-main-u6092.pt",
+    "runs/panel/gold-main/history.jsonl",
+    "runs/gold/gold-main-laptop/lineage.json",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4236 ### 主线每次更新的数据量翻倍",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4243 ### 5090 第三次驱动重置",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4376 ### 5090 一直在练"
+   ],
+   "paper_change": "Twice the data per update (4,096 games; minibatch 2,048 and one pass, so twice the optimiser steps)."
+  },
+  {
+   "id": "T22",
+   "network": "teacher",
+   "from_update": 6260,
+   "to_update": 6336,
+   "run_folder": "runs/gold/gold-main (on the remote 5090)",
+   "start_save": "runs/gold-surgery/gold-main-u6260-choices.pt",
+   "start_save_note": "u6260 with the Dagger choice head added by zero-initialised surgery on the laptop and pushed back (metadata: update 6260, order_choices on, lr 7.5e-5, 4,096 x 128); on the 5090 the file used was gold-main-u6260-before-change.pt",
+   "machine": "remote 5090",
+   "dates": "2026-12-01 20:04 UTC (a 19:53 start from u6260 died before its first update) to about 21:2x, when u6336 was saved; the line stopped at u6361 at 21:49",
+   "recipe_change": "The 12-01 package: choice head for feeding Ceremonial Dagger (order_choices, zero-initialised, outputs unchanged), lookahead does the discard that special jokers want (intended_discards), compiled learner, joker-aware preselection of 48 plays (exact_top 48), module native-v8p2. Lookahead stays at 2 samples: a first try with 1 sample (u6260 -> u6287, during which exact_top was added at u6262) was rewound and discarded. u6336 is the teacher; the 25 updates after it are not ancestors.",
+   "learning_rate": "7.5e-5",
+   "batch": "4,096 x 128; 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8p2",
+   "decisions_at_end": 1728053248,
+   "merged_restarts": [
+    "19:53: first start from u6260 after the rewind; no training line in 10 minutes and the processes were gone (cause not found); restarted 20:04 with the same config"
+   ],
+   "inferred": [
+    "that runs/gold-surgery/gold-main-u6260-choices.pt is the exact file pushed to the 5090 (file name and metadata agree; no hash recorded)",
+    "the time u6336 was reached (25 updates of about 66 s before the 21:49 stop at u6361)"
+   ],
+   "sources": [
+    "runs/gold-surgery/gold-main-u6260-choices.pt",
+    "runs/gold/teacher-u6336.pt",
+    "runs/panel/gold-main/latest.json",
+    "runs/panel/gold-main/history.jsonl",
+    "runs/remote-backup/gold-main-newest.txt",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4381 ### 主线留在 5090",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4397 ### 5090 主线退回 u6260",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4410 ### 12-01 22:00"
+   ],
+   "paper_change": "Choice head for feeding Ceremonial Dagger (zero-initialised); previews make the discard that special jokers want; 48 plays preselected with the jokers' effect. A first try with one lookahead sample was rewound and discarded. The teacher is the save of update 6,336."
+  },
+  {
+   "id": "S1",
+   "network": "student",
+   "from_update": 0,
+   "to_update": 178,
+   "run_folder": "runs/gold/gold-distill (on the remote 5090)",
+   "start_save": null,
+   "start_save_note": "random initialisation, seed 20261201; teacher runs/gold/teacher-u6336-avg4.pt (average of u6288, u6304, u6320, u6336), which exists only on the 5090",
+   "gap_explained_by": "distillation into a fresh network: a new randomly initialised 6x256 network with the teacher's architecture and game config; no weights are inherited and the update counter restarts at 0",
+   "machine": "remote 5090",
+   "dates": "2026-12-01 22:00 to 2026-12-02 02:16 UTC",
+   "recipe_change": "Teacher-hint distillation: the student plays with the teacher's game recipe and is trained by PPO plus a pull toward the frozen teacher's outputs, weighted by lambda = max(0, 1 - student training win rate / 0.1058); the learning rate moves between 3e-4 and 7.5e-5 with lambda.",
+   "learning_rate": "between 3e-4 and 7.5e-5, following lambda; about 1.2e-4 at u96 to u178 (lambda about 0.2)",
+   "batch": "4,096 x 128; 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8p2",
+   "decisions_at_end": 93323264,
+   "merged_restarts": [
+    "12-02 02:04: restart (22 threads at night), seen in the panel mirror"
+   ],
+   "inferred": [
+    "no lineage.json for this run on the laptop; the start time is from the record, the rest from the panel mirror (config, lambda 0.195 and lr 1.19e-4 at u178) and the 5090 save copied at u178"
+   ],
+   "sources": [
+    "runs/panel/gold-distill/latest.json",
+    "runs/panel/gold-distill/history.jsonl",
+    "runs/remote-backup/gold-distill-newest.txt",
+    "runs/remote-backup/runs/gold/gold-distill/checkpoints/latest.pt",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4406 ### 12-01 晚",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4410 ### 12-01 22:00"
+   ],
+   "paper_change": "Student from random weights, same architecture: PPO plus a pull toward the frozen teacher's outputs with weight lambda = max(0, 1 - training win rate / 0.1058); the learning rate follows lambda."
+  },
+  {
+   "id": "S2",
+   "network": "student",
+   "from_update": 178,
+   "to_update": 234,
+   "run_folder": "runs/gold/gold-distill-laptop",
+   "start_save": "runs/remote-backup/runs/gold/gold-distill/checkpoints/latest.pt",
+   "start_save_note": "the 5090 student's last save, u178; its sha256 (a45298d3...) matches the lineage source",
+   "machine": "laptop",
+   "dates": "2026-12-02 12:13 to 13:44 UTC",
+   "recipe_change": "Student moved to the laptop (5090 unreachable); teacher is now the single snapshot u6336 (runs/gold/teacher-u6336.pt); 4,096 -> 3,072 games, 22 -> 16 threads, activation recompute and GPU-cache release (memory only). Rules for weaning added at u193 and u198 did not fire here; lambda stayed near 0.2.",
+   "learning_rate": "1.16e-4 to 1.4e-4 (following lambda)",
+   "batch": "3,072 x 128 (2,560 x 128 from u228); 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8p2",
+   "decisions_at_end": 114950144,
+   "merged_restarts": [
+    "u193: weaning rule added (start when the last two 600-game scores average at least 14%)",
+    "u198: weaning thresholds lowered (start at 13%, hold below 12%)",
+    "u228: memory-guard stops; restarted with 2,560 games"
+   ],
+   "inferred": [],
+   "sources": [
+    "runs/gold/gold-distill-laptop/lineage.json",
+    "runs/gold/gold-distill-laptop/config-u178.json",
+    "runs/gold/gold-distill-laptop/metrics.jsonl",
+    "runs/gold/teacher-u6336.pt",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4420 ### 12-02 中午"
+   ],
+   "paper_change": "Moved to another machine; the teacher is the single save of update 6,336; 3,072 games, then 2,560 from update 228 (memory). Weaning rules added at updates 193 and 198 did not fire; lambda stayed near 0.2."
+  },
+  {
+   "id": "S3",
+   "network": "student",
+   "from_update": 234,
+   "to_update": 363,
+   "run_folder": "runs/gold/gold-distill-laptop",
+   "start_save": null,
+   "start_save_note": "the run's own latest.pt",
+   "machine": "laptop",
+   "dates": "2026-12-02 13:44 to 17:00 UTC",
+   "recipe_change": "Weaning: lambda falls linearly from 0.20 to 0 over 128 updates (reached 0 at u362), and the learning rate is steered by the measured per-update KL (target falling from 0.011 to 0.004; x0.9 or x1.1 per update; bounds 1e-5 to 1.2e-4).",
+   "learning_rate": "KL-steered, 1.2e-4 falling to 3.77e-5",
+   "batch": "2,560 x 128; 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8p2",
+   "decisions_at_end": 157220864,
+   "merged_restarts": [
+    "u264: memory-guard stop (the author's other programs); resumed from the u264 save",
+    "12-02 15:14: laptop power loss; resumed 15:21 from the u268 save"
+   ],
+   "inferred": [],
+   "sources": [
+    "runs/gold/gold-distill-laptop/lineage.json",
+    "runs/gold/gold-distill-laptop/config-u234.json",
+    "runs/gold/gold-distill-laptop/metrics.jsonl",
+    "runs/panel/gold-distill-laptop/latest.json",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4420 ### 12-02 中午"
+   ],
+   "paper_change": "Weaning: lambda falls linearly from 0.20 to 0 over 128 updates (0 at update 362); the learning rate is steered by the per-update KL (target falling from 0.011 to 0.004; the rate is multiplied by 0.9 when the KL exceeds 1.5 times the target and by 1.1 when it is below two thirds of it, within 1e-5 to 1.2e-4)."
+  },
+  {
+   "id": "G1",
+   "network": "student",
+   "from_update": 363,
+   "to_update": 619,
+   "run_folder": "runs/gold/deck-control",
+   "start_save": "runs/gold/general-fork-u363.pt",
+   "start_save_note": "the weaned student at u363 (fork point F in runs/gold/deck-fork.txt); same sha256 (3d213e8f...) as runs/gold/gold-distill-laptop/checkpoints/latest.pt",
+   "machine": "laptop",
+   "dates": "2026-12-02 21:28 to 2026-12-03 02:36 UTC",
+   "recipe_change": "Teacher off (lambda 0 since u362); 2,560 -> 2,048 games; module native-v8p2 -> native-v8p4 (joker-ordering fixes: v8p3 orders conditional jokers by their effect on each hand type's best play and re-orders before the chosen play; v8p4 compares orders by expected score). Run as the 15-deck control arm of the single-deck specialist experiment; it became the general line.",
+   "learning_rate": "KL-steered (target 0.004, bounds 1e-5 to 1.2e-4); 1.8e-5 to 3.77e-5",
+   "batch": "2,048 x 128; 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8p4",
+   "decisions_at_end": 224329728,
+   "merged_restarts": [
+    "12-03 00:32: memory-guard stop at u553; resumed 01:50 from the u552 save"
+   ],
+   "inferred": [],
+   "sources": [
+    "runs/gold/deck-control/lineage.json",
+    "runs/gold/deck-control/config-u363.json",
+    "runs/gold/deck-control/metrics.jsonl",
+    "runs/gold/deck-fork.txt",
+    "runs/gold/gold-distill-laptop/checkpoints/latest.pt",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4434 ### 12-02 下午",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4449 ### 12-02 19:15",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4478 ### 12-02 21:30",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4497 ### 12-03 01:45"
+   ],
+   "paper_change": "Teacher off; 2,048 games; engine orders conditional jokers by their effect on each hand type's best play and compares orders by expected score. Run as the fifteen-deck control of a one-deck experiment, it became the main line."
+  },
+  {
+   "id": "G2",
+   "network": "student",
+   "from_update": 619,
+   "to_update": 672,
+   "run_folder": "runs/gold/deck-control (on the remote 5090)",
+   "start_save": null,
+   "start_save_note": "the run's own latest.pt at u619, copied to the 5090 (sha256 6a7b01c9... in the lineage)",
+   "machine": "remote 5090",
+   "dates": "2026-12-03 03:07 to about 03:45 UTC",
+   "recipe_change": "Machine move only (author 12-03 03:05: train the general model on the 5090); threads 16 -> 20. Ended when our processes on the 5090 were stopped from outside; the u672 save was copied back.",
+   "learning_rate": "KL-steered; 1.4e-5 to 2.64e-5",
+   "batch": "2,048 x 128; 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8p4",
+   "decisions_at_end": 238223360,
+   "merged_restarts": [
+    "03:47: one restart from the u672 save, ended again within a minute"
+   ],
+   "inferred": [],
+   "sources": [
+    "runs/gold/deck-control/lineage.json",
+    "runs/gold/deck-control/metrics.jsonl",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4516 ### 12-03 03:00",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4542 ### 12-03 03:05",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4562 ### 12-03 03:45"
+   ],
+   "paper_change": "Moved to another machine; same recipe."
+  },
+  {
+   "id": "G3",
+   "network": "student",
+   "from_update": 672,
+   "to_update": 1771,
+   "run_folder": "runs/gold/deck-control",
+   "start_save": null,
+   "start_save_note": "the u672 save copied back from the 5090",
+   "machine": "laptop",
+   "dates": "2026-12-03 03:58 to 2026-12-04 02:53 UTC",
+   "recipe_change": "Back on the laptop, same recipe.",
+   "learning_rate": "KL-steered; 1.24e-5 to 2.73e-5",
+   "batch": "2,048 x 128; 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8p4",
+   "decisions_at_end": 526319616,
+   "merged_restarts": [
+    "u696 and u712: 16 -> 20 threads and activation recompute off, then back (speed only)",
+    "stops at each 128-update scoring point (u747, u875, u1003, u1131, u1259, u1387)",
+    "12-03 14:10: laptop power loss; resumed from the u1400 save",
+    "u1447: stopped 15:30 at the author's request; restarted 15:56",
+    "12-03 19:33 to 12-04 02:21: paused at u1726"
+   ],
+   "inferred": [],
+   "sources": [
+    "runs/gold/deck-control/lineage.json",
+    "runs/gold/deck-control/metrics.jsonl",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4562 ### 12-03 03:45",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4568 ### 12-03 04:10",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4616 ### 12-03 14:10",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4719 ### 12-03 19:33",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4738 ### 12-04 02:15"
+   ],
+   "paper_change": "Moved back; same recipe."
+  },
+  {
+   "id": "G4",
+   "network": "student",
+   "from_update": 1771,
+   "to_update": 1825,
+   "run_folder": "runs/gold/deck-k4 (on the remote 5090), adopted into runs/gold/deck-control",
+   "start_save": "runs/gold/general-u1771.pt",
+   "start_save_note": "the u1771 save (same as deck-control before-kl008.pt); sha256 37cc57f6... matches both lineage entries",
+   "machine": "remote 5090",
+   "dates": "2026-12-04 03:11 to 03:47 UTC",
+   "recipe_change": "Step-size control arm: same recipe (KL target 0.004) trained on the 5090 from u1771, while the laptop tried KL target 0.008. The 0.008 arm (u1772 -> u1834) trained worse and was set aside (runs/gold/deck-control/kl008-u1772-u1834); this arm was adopted as the main line at 03:50.",
+   "learning_rate": "KL-steered; 1.98e-5 to 2.18e-5",
+   "batch": "2,048 x 128; 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8p4",
+   "decisions_at_end": 540475392,
+   "merged_restarts": [],
+   "inferred": [],
+   "sources": [
+    "runs/gold/deck-k4/lineage.json",
+    "runs/gold/deck-k4/config-u1771.json",
+    "runs/gold/deck-control/lineage.json",
+    "runs/gold/deck-control/kl008-u1772-u1834",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4748 ### 12-04 02:40",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4759 ### 12-04 02:55",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4768 ### 12-04 03:40 u1771",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4775 ### 12-04 03:40"
+   ],
+   "paper_change": "Same recipe on another machine, while a KL target of 0.008 was tried beside it (worse, set aside); this arm was kept."
+  },
+  {
+   "id": "G5",
+   "network": "student",
+   "from_update": 1825,
+   "to_update": 2258,
+   "run_folder": "runs/gold/deck-control",
+   "start_save": null,
+   "start_save_note": "the k4 arm's u1825 latest.pt, moved into deck-control",
+   "machine": "laptop",
+   "dates": "2026-12-04 03:53 to 15:54 UTC",
+   "recipe_change": "Back on the laptop with KL target 0.004 (written explicitly; the folder's previous config said 0.008); 16 threads.",
+   "learning_rate": "KL-steered; 1.0e-5 to 2.4e-5",
+   "batch": "2,048 x 128; 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8p4",
+   "decisions_at_end": 653983744,
+   "merged_restarts": [
+    "12-04 about 05:12: laptop power loss at u1940; resumed 12:13 from the u1940 save",
+    "u2019 (13:11): stop and restart, no change"
+   ],
+   "inferred": [],
+   "sources": [
+    "runs/gold/deck-control/lineage.json",
+    "runs/gold/deck-control/metrics.jsonl",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4775 ### 12-04 03:40",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4789 ### 12-04 05:12"
+   ],
+   "paper_change": "Moved back; KL target 0.004."
+  },
+  {
+   "id": "G6",
+   "network": "student",
+   "from_update": 2258,
+   "to_update": 2325,
+   "run_folder": "runs/gold/deck-control (on the Google Cloud VM)",
+   "start_save": null,
+   "start_save_note": "the laptop's u2258 latest.pt, copied to the VM (sha256 f067a9e9... on both sides)",
+   "machine": "Google Cloud VM",
+   "dates": "2026-12-04 15:54 to 16:56 UTC",
+   "recipe_change": "Moved to the Google Cloud VM (Linux build native-v8p6 = v8p4 behaviour plus options that are off in training; Linux and Windows scores identical game by game); 40 threads, no activation recompute; from u2261, 8,192 games x 128 steps (1,048,576 decisions and 512 gradient steps per update).",
+   "learning_rate": "KL-steered; 1.77e-5 to 2.59e-5",
+   "batch": "8,192 x 128 (2,048 x 128 for u2259 to u2261); 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8p6",
+   "decisions_at_end": 721879040,
+   "merged_restarts": [
+    "u2261: restart with 8,192 games and KL target 0.016 by mistake (u2262 to u2264 trained at it; lr rose 1.95e-5 -> 2.36e-5)",
+    "u2264: KL target back to 0.004",
+    "u2281: the controller's learning rate reset to 1.77e-5, the pre-move value (pre-fix copy checkpoints/before-lr-fix-u2281.pt on the VM)"
+   ],
+   "inferred": [],
+   "sources": [
+    "runs/gold/deck-control/lineage.json",
+    "runs/gold/deck-control/config-u2258.json",
+    "runs/gold/deck-control/metrics.jsonl",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4804 ### 12-04 13:40"
+   ],
+   "paper_change": "Moved to a third machine (same engine behaviour; scores identical game by game across machines); from update 2,262, 8,192 games x 128 steps, that is 1,048,576 decisions and 512 optimiser steps per update."
+  },
+  {
+   "id": "G7",
+   "network": "student",
+   "from_update": 2325,
+   "to_update": 2375,
+   "run_folder": "runs/gold/deck-control (on the Google Cloud VM)",
+   "start_save": null,
+   "start_save_note": "the run's own latest.pt",
+   "machine": "Google Cloud VM",
+   "dates": "2026-12-04 16:56 to 17:44 UTC",
+   "recipe_change": "Collection shape 2,048 games x 512 steps (same 1,048,576 decisions per update). Stopped at u2375 to serve as teacher for the 12x512 student, which was later dropped.",
+   "learning_rate": "KL-steered; 1.77e-5 to 1.95e-5",
+   "batch": "2,048 x 512; 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8p6",
+   "decisions_at_end": 774307840,
+   "merged_restarts": [],
+   "inferred": [],
+   "sources": [
+    "runs/gold/deck-control/lineage.json",
+    "runs/gold/deck-control/config-u2325.json",
+    "runs/gold/deck-control/metrics.jsonl",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4826 ### 12-04 16:38",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:4841 ### 12-04 17:44"
+   ],
+   "paper_change": "Collection shape 2,048 games x 512 steps (the same decisions per update). Paused at update 2,375 to serve as the teacher of a larger network, which was dropped."
+  },
+  {
+   "id": "Q1",
+   "network": "student",
+   "from_update": 2375,
+   "to_update": 2504,
+   "run_folder": "runs/gold/deck-general-quarter (on the Google Cloud VM)",
+   "start_save": "runs/gold/deck-b_yellow/points/u2375.pt",
+   "start_save_note": "the recorded start file runs/gold/deck-control/checkpoints/before-quarter-u2375.pt (= deck-control's u2375 save of 12-04 17:44) is not on the laptop; this local file has the same sha256 (65072421...)",
+   "machine": "Google Cloud VM",
+   "dates": "2026-12-05 06:39 to 08:34 UTC",
+   "recipe_change": "Learning rate pinned at 4.4e-6, a quarter of the laptop rate (KL steering off: distill_lr_min = distill_lr_max), and 8,192 games x 128 steps. Started as the 15-deck control of the Yellow-only specialist (same save, same shape and step).",
+   "learning_rate": "4.4e-6 (fixed)",
+   "batch": "8,192 x 128; 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8p6",
+   "decisions_at_end": 909574144,
+   "merged_restarts": [],
+   "inferred": [],
+   "sources": [
+    "runs/gold/deck-general-quarter/lineage.json",
+    "runs/gold/deck-general-quarter/config-u2375.json",
+    "runs/gold/deck-general-quarter/metrics.jsonl",
+    "runs/gold/deck-b_yellow/lineage.json",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:5075 ### 12-05 03:50",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:5222 ### 12-05 06:33",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:5416 ### 12-05 10:20"
+   ],
+   "paper_change": "Learning rate fixed at 4.4e-6, a quarter of 1.77e-5 (KL steering off); 8,192 games x 128 steps. Started as the fifteen-deck control of a one-deck experiment."
+  },
+  {
+   "id": "Q2",
+   "network": "student",
+   "from_update": 2504,
+   "to_update": 3496,
+   "run_folder": "runs/gold/deck-general-quarter (on the Google Cloud VM)",
+   "start_save": null,
+   "start_save_note": "the run's own u2504 latest.pt on the VM (sha256 2e20ef7c... in the lineage)",
+   "machine": "Google Cloud VM",
+   "dates": "2026-12-07 02:57 to 17:39 UTC (u3496); the line was stopped by the author at u3527 at 18:06",
+   "recipe_change": "No change: the general line resumed from its own u2504 save after a pause of about 42 hours (the VM trained the Yellow lines meanwhile). The final model is the weights-only average of snapshots u3484 to u3496; the 31 updates after it are not ancestors.",
+   "learning_rate": "4.4e-6 (fixed)",
+   "batch": "8,192 x 128; 1 epoch",
+   "decks": "15 decks",
+   "native_module": "native-v8p6",
+   "decisions_at_end": 1949761536,
+   "merged_restarts": [
+    "u2508 (12-07 03:01): stop and restart, no change"
+   ],
+   "inferred": [
+    "the laptop's lineage.json was pulled after the 03:01 restart, so its last segment has no end; the end (stopped at u3527, 18:06 UTC) and the absence of later restarts are read from latest.json and metrics.jsonl"
+   ],
+   "sources": [
+    "runs/gold/deck-general-quarter/lineage.json",
+    "runs/gold/deck-general-quarter/config-u2504.json",
+    "runs/gold/deck-general-quarter/config-u2508.json",
+    "runs/gold/deck-general-quarter/latest.json",
+    "runs/gold/deck-general-quarter/metrics.jsonl",
+    "runs/gold/deck-general-quarter/points/u3496.pt",
+    "runs/gold/deck-general-quarter/checkpoints/stop-u3527.pt",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:6679 ### 12-07 03:05",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:6968 ### 12-07 18:09",
+    "docs/TAKEOVER-2026-11-25.zh-CN.md:7018 ### 12-07 19:08"
+   ],
+   "paper_change": "No change; resumed from its own save after a pause. The final model averages the snapshots of updates 3,484 to 3,496."
+  }
+ ],
+ "not_ancestors": [
+  {
+   "what": "gold-long u65 to u159",
+   "path": "runs/remote-backup/runs/gold/gold-long/metrics.jsonl",
+   "why": "gold-main started from the u64 snapshot"
+  },
+  {
+   "what": "laptop copy of the teacher, u5264 to u5340 (11-30)",
+   "path": "runs/gold/gold-main-laptop-u5340/lineage.json",
+   "why": "the 5090 came back further along; only its line was kept"
+  },
+  {
+   "what": "laptop copy of the teacher, u6144 to u6181 (12-01 17:48 to 18:23)",
+   "path": "runs/gold/gold-main-laptop/lineage.json",
+   "why": "the 5090 had kept training; the laptop line was left as a fallback"
+  },
+  {
+   "what": "teacher u6260 to u6287 with 1 lookahead sample",
+   "path": "docs/TAKEOVER-2026-11-25.zh-CN.md:4397 ### 5090 主线退回 u6260",
+   "why": "rewound to u6260 at the author's request"
+  },
+  {
+   "what": "teacher u6337 to u6361",
+   "path": "runs/panel/gold-main/latest.json",
+   "why": "trained after the teacher snapshot u6336"
+  },
+  {
+   "what": "gold-formal-laptop, from the student's u96 with the teacher removed (12-02 02:49 to 07:11)",
+   "path": "runs/gold/gold-formal-laptop/lineage.json",
+   "why": "wrong config; the student was continued from the 5090's u178 instead"
+  },
+  {
+   "what": "deck-control u1772 to u1834 at KL target 0.008",
+   "path": "runs/gold/deck-control/kl008-u1772-u1834",
+   "why": "trained worse; replaced by the 5090's KL 0.004 arm"
+  },
+  {
+   "what": "12x512 and 12x768 students (big-distill, big-distill-12x768)",
+   "path": "runs/gold/big-distill/lineage.json",
+   "why": "fresh larger networks distilled from the general model u2352 average; dropped on 12-05 (author: a bigger model is not reliable); the final model does not descend from them"
+  },
+  {
+   "what": "deck-control u2375 to u2392 (12-05 03:59 to 04:04, 2,048 x 128 at 4.4e-6)",
+   "path": "runs/gold/deck-control/lineage.json",
+   "why": "stopped when the author chose the Yellow specialist; the quarter-step lines start from the u2375 save, not u2392"
+  },
+  {
+   "what": "Yellow specialists and the single-deck specialists",
+   "path": "runs/gold/deck-b_yellow/lineage.json",
+   "why": "side branches from the same saves; the general line never took weights from them"
+  }
+ ],
+ "open_questions": [
+  "Native module of gold-long (T0) is not recorded anywhere on the laptop. It was native-v7x or native-v7y; the record says v7y with its new switch off gives the same digest as earlier modules, but this was not checked for v7x vs v7y on this run.",
+  "The 5090's lineage.json for gold-main after u2858 (11-28 11:00) is not on the laptop. T15 (from u2858) to T22 rest on the takeover record, the panel mirror (update and decision counts up to u6361) and the metadata of six checkpoints (u3840, u5456, u6030, u6092, u6260, u6336), which agree with the record on learning rate, batch shape and reward exponent. Individual restarts in that stretch (about 13 by 11-28 23:00, the reboot at u3844, three driver resets) are not listed one by one.",
+  "No native module change is recorded on the 5090 between native-v8m (u4574) and native-v8p2 (u6260); T18 to T21 assume native-v8m.",
+  "The exact times of the u6260 stop (about 19:00) and of the teacher snapshot u6336 (about 21:2x) on 12-01 are not recorded.",
+  "The first 178 student updates used teacher-u6336-avg4.pt (average of u6288 to u6336), which is only on the 5090; the laptop has the single snapshot u6336, used from u178 on.",
+  "The student's first run (S1, runs/gold/gold-distill on the 5090) has no lineage.json on the laptop; its start time (12-01 22:00) comes only from the record.",
+  "runs/gold/gold-main-u4309-before-lr.pt, gold-main-u5512-before-power1.pt, gold-main-u6035-before-lr.pt, gold-main-u6080-before-change.pt and the in-place surgery backups of u1298 to u2372 exist only on the 5090 (now handed back); none of them is needed to rebuild the chain, but they cannot be checked from here.",
+  "Whether the joker-ordering modules v7z, v7z2 and v7z3 (T2 to T4) play identically was not measured; the record only reports their speed and a frozen-model comparison for the final v7z3."
+ ]
+}

@@ -1,0 +1,1526 @@
+{
+  "fixture_version": 2,
+  "cases": [
+    {
+      "id": "ordinary_0",
+      "family": "ordinary",
+      "variant": 0,
+      "cards": [
+        "S_A",
+        "H_A",
+        "C_4",
+        "D_6",
+        "S_8",
+        "H_T",
+        "C_Q",
+        "D_K"
+      ],
+      "jokers": [],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND000",
+      "forced_index": null
+    },
+    {
+      "id": "ordinary_1",
+      "family": "ordinary",
+      "variant": 1,
+      "cards": [
+        "S_A",
+        "D_K",
+        "C_4",
+        "S_8",
+        "H_T",
+        "H_A",
+        "D_6",
+        "C_Q"
+      ],
+      "jokers": [],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND001",
+      "forced_index": null
+    },
+    {
+      "id": "ordinary_2",
+      "family": "ordinary",
+      "variant": 2,
+      "cards": [
+        "D_6",
+        "C_Q",
+        "C_4",
+        "H_A",
+        "H_T",
+        "S_8",
+        "D_K",
+        "S_A"
+      ],
+      "jokers": [],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND002",
+      "forced_index": null
+    },
+    {
+      "id": "ordinary_3",
+      "family": "ordinary",
+      "variant": 3,
+      "cards": [
+        "H_T",
+        "D_K",
+        "D_6",
+        "H_A",
+        "S_8",
+        "S_A",
+        "C_4",
+        "C_Q"
+      ],
+      "jokers": [],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND003",
+      "forced_index": null
+    },
+    {
+      "id": "four_fingers_0",
+      "family": "four_fingers",
+      "variant": 0,
+      "cards": [
+        "S_9",
+        "S_8",
+        "H_7",
+        "S_6",
+        "S_3",
+        "C_K",
+        "D_2",
+        "C_5"
+      ],
+      "jokers": [
+        "j_four_fingers"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND010",
+      "forced_index": null
+    },
+    {
+      "id": "four_fingers_1",
+      "family": "four_fingers",
+      "variant": 1,
+      "cards": [
+        "S_6",
+        "S_9",
+        "S_8",
+        "D_2",
+        "C_5",
+        "C_K",
+        "H_7",
+        "S_3"
+      ],
+      "jokers": [
+        "j_four_fingers"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND011",
+      "forced_index": null
+    },
+    {
+      "id": "four_fingers_2",
+      "family": "four_fingers",
+      "variant": 2,
+      "cards": [
+        "S_9",
+        "H_7",
+        "S_3",
+        "D_2",
+        "C_K",
+        "S_6",
+        "S_8",
+        "C_5"
+      ],
+      "jokers": [
+        "j_four_fingers"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND012",
+      "forced_index": null
+    },
+    {
+      "id": "four_fingers_3",
+      "family": "four_fingers",
+      "variant": 3,
+      "cards": [
+        "S_8",
+        "S_9",
+        "S_3",
+        "C_5",
+        "D_2",
+        "C_K",
+        "H_7",
+        "S_6"
+      ],
+      "jokers": [
+        "j_four_fingers"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND013",
+      "forced_index": null
+    },
+    {
+      "id": "shortcut_0",
+      "family": "shortcut",
+      "variant": 0,
+      "cards": [
+        "S_2",
+        "H_4",
+        "D_6",
+        "C_8",
+        "S_T",
+        "C_K",
+        "H_A",
+        "D_3"
+      ],
+      "jokers": [
+        "j_shortcut"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND020",
+      "forced_index": null
+    },
+    {
+      "id": "shortcut_1",
+      "family": "shortcut",
+      "variant": 1,
+      "cards": [
+        "S_T",
+        "D_6",
+        "D_3",
+        "H_A",
+        "S_2",
+        "C_K",
+        "C_8",
+        "H_4"
+      ],
+      "jokers": [
+        "j_shortcut"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND021",
+      "forced_index": null
+    },
+    {
+      "id": "shortcut_2",
+      "family": "shortcut",
+      "variant": 2,
+      "cards": [
+        "S_2",
+        "C_8",
+        "D_6",
+        "S_T",
+        "D_3",
+        "H_A",
+        "H_4",
+        "C_K"
+      ],
+      "jokers": [
+        "j_shortcut"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND022",
+      "forced_index": null
+    },
+    {
+      "id": "shortcut_3",
+      "family": "shortcut",
+      "variant": 3,
+      "cards": [
+        "S_2",
+        "D_3",
+        "C_8",
+        "H_A",
+        "C_K",
+        "D_6",
+        "H_4",
+        "S_T"
+      ],
+      "jokers": [
+        "j_shortcut"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND023",
+      "forced_index": null
+    },
+    {
+      "id": "held_retriggers_0",
+      "family": "held_retriggers",
+      "variant": 0,
+      "cards": [
+        {
+          "key": "S_K",
+          "enhancement": "m_steel",
+          "seal": "Red"
+        },
+        {
+          "key": "H_K",
+          "enhancement": "m_steel"
+        },
+        "D_K",
+        "C_2",
+        "C_3",
+        "H_7",
+        "S_9",
+        "D_A"
+      ],
+      "jokers": [
+        "j_baron",
+        "j_mime",
+        "j_blueprint"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND030",
+      "forced_index": null
+    },
+    {
+      "id": "held_retriggers_1",
+      "family": "held_retriggers",
+      "variant": 1,
+      "cards": [
+        "C_2",
+        "D_A",
+        "D_K",
+        {
+          "key": "S_K",
+          "enhancement": "m_steel",
+          "seal": "Red"
+        },
+        "S_9",
+        "H_7",
+        "C_3",
+        {
+          "key": "H_K",
+          "enhancement": "m_steel"
+        }
+      ],
+      "jokers": [
+        "j_baron",
+        "j_mime",
+        "j_blueprint"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND031",
+      "forced_index": null
+    },
+    {
+      "id": "held_retriggers_2",
+      "family": "held_retriggers",
+      "variant": 2,
+      "cards": [
+        {
+          "key": "S_K",
+          "enhancement": "m_steel",
+          "seal": "Red"
+        },
+        "D_A",
+        "C_3",
+        "S_9",
+        {
+          "key": "H_K",
+          "enhancement": "m_steel"
+        },
+        "D_K",
+        "C_2",
+        "H_7"
+      ],
+      "jokers": [
+        "j_baron",
+        "j_mime",
+        "j_blueprint"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND032",
+      "forced_index": null
+    },
+    {
+      "id": "held_retriggers_3",
+      "family": "held_retriggers",
+      "variant": 3,
+      "cards": [
+        "D_A",
+        {
+          "key": "S_K",
+          "enhancement": "m_steel",
+          "seal": "Red"
+        },
+        "H_7",
+        "S_9",
+        "D_K",
+        "C_2",
+        {
+          "key": "H_K",
+          "enhancement": "m_steel"
+        },
+        "C_3"
+      ],
+      "jokers": [
+        "j_baron",
+        "j_mime",
+        "j_blueprint"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND033",
+      "forced_index": null
+    },
+    {
+      "id": "photo_copy_glass_0",
+      "family": "photo_copy_glass",
+      "variant": 0,
+      "cards": [
+        "S_A",
+        "H_A",
+        "C_4",
+        "D_6",
+        "S_8",
+        "H_T",
+        "C_Q",
+        {
+          "key": "D_K",
+          "enhancement": "m_glass"
+        }
+      ],
+      "jokers": [
+        "j_photograph",
+        "j_hanging_chad",
+        "j_blueprint",
+        "j_brainstorm"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND040",
+      "forced_index": null
+    },
+    {
+      "id": "photo_copy_glass_1",
+      "family": "photo_copy_glass",
+      "variant": 1,
+      "cards": [
+        "D_6",
+        "C_Q",
+        "C_4",
+        "S_A",
+        "H_T",
+        "H_A",
+        {
+          "key": "D_K",
+          "enhancement": "m_glass"
+        },
+        "S_8"
+      ],
+      "jokers": [
+        "j_photograph",
+        "j_hanging_chad",
+        "j_blueprint",
+        "j_brainstorm"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND041",
+      "forced_index": null
+    },
+    {
+      "id": "photo_copy_glass_2",
+      "family": "photo_copy_glass",
+      "variant": 2,
+      "cards": [
+        "H_A",
+        "S_A",
+        "C_Q",
+        "D_6",
+        "S_8",
+        {
+          "key": "D_K",
+          "enhancement": "m_glass"
+        },
+        "H_T",
+        "C_4"
+      ],
+      "jokers": [
+        "j_blueprint",
+        "j_brainstorm",
+        "j_hanging_chad",
+        "j_photograph"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND042",
+      "forced_index": null
+    },
+    {
+      "id": "photo_copy_glass_3",
+      "family": "photo_copy_glass",
+      "variant": 3,
+      "cards": [
+        "D_6",
+        "H_T",
+        "S_8",
+        "C_4",
+        "C_Q",
+        {
+          "key": "D_K",
+          "enhancement": "m_glass"
+        },
+        "S_A",
+        "H_A"
+      ],
+      "jokers": [
+        "j_blueprint",
+        "j_photograph",
+        "j_hanging_chad",
+        "j_brainstorm"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND043",
+      "forced_index": null
+    },
+    {
+      "id": "plasma_0",
+      "family": "plasma",
+      "variant": 0,
+      "cards": [
+        "S_A",
+        "H_A",
+        "C_4",
+        "D_6",
+        "S_8",
+        "H_T",
+        "C_Q",
+        "D_K"
+      ],
+      "jokers": [
+        "j_joker",
+        "j_stuntman"
+      ],
+      "boss": null,
+      "back": "b_plasma",
+      "kind": "score",
+      "seed": "CAND050",
+      "forced_index": null
+    },
+    {
+      "id": "plasma_1",
+      "family": "plasma",
+      "variant": 1,
+      "cards": [
+        "C_4",
+        "D_K",
+        "C_Q",
+        "H_T",
+        "H_A",
+        "S_A",
+        "S_8",
+        "D_6"
+      ],
+      "jokers": [
+        "j_joker",
+        "j_stuntman"
+      ],
+      "boss": null,
+      "back": "b_plasma",
+      "kind": "score",
+      "seed": "CAND051",
+      "forced_index": null
+    },
+    {
+      "id": "plasma_2",
+      "family": "plasma",
+      "variant": 2,
+      "cards": [
+        "H_T",
+        "S_8",
+        "C_4",
+        "S_A",
+        "H_A",
+        "D_6",
+        "C_Q",
+        "D_K"
+      ],
+      "jokers": [
+        "j_joker",
+        "j_stuntman"
+      ],
+      "boss": null,
+      "back": "b_plasma",
+      "kind": "score",
+      "seed": "CAND052",
+      "forced_index": null
+    },
+    {
+      "id": "plasma_3",
+      "family": "plasma",
+      "variant": 3,
+      "cards": [
+        "C_Q",
+        "H_A",
+        "H_T",
+        "D_6",
+        "D_K",
+        "S_A",
+        "C_4",
+        "S_8"
+      ],
+      "jokers": [
+        "j_joker",
+        "j_stuntman"
+      ],
+      "boss": null,
+      "back": "b_plasma",
+      "kind": "score",
+      "seed": "CAND053",
+      "forced_index": null
+    },
+    {
+      "id": "stone_splash_0",
+      "family": "stone_splash",
+      "variant": 0,
+      "cards": [
+        {
+          "key": "S_A",
+          "enhancement": "m_stone"
+        },
+        "H_A",
+        "C_4",
+        "D_6",
+        "S_8",
+        "H_T",
+        "C_Q",
+        "D_K"
+      ],
+      "jokers": [
+        "j_splash"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND060",
+      "forced_index": null
+    },
+    {
+      "id": "stone_splash_1",
+      "family": "stone_splash",
+      "variant": 1,
+      "cards": [
+        "H_A",
+        {
+          "key": "S_A",
+          "enhancement": "m_stone"
+        },
+        "D_6",
+        "C_4",
+        "S_8",
+        "C_Q",
+        "D_K",
+        "H_T"
+      ],
+      "jokers": [
+        "j_splash"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND061",
+      "forced_index": null
+    },
+    {
+      "id": "stone_splash_2",
+      "family": "stone_splash",
+      "variant": 2,
+      "cards": [
+        "D_K",
+        "S_8",
+        "H_T",
+        "C_Q",
+        "C_4",
+        {
+          "key": "S_A",
+          "enhancement": "m_stone"
+        },
+        "D_6",
+        "H_A"
+      ],
+      "jokers": [
+        "j_splash"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND062",
+      "forced_index": null
+    },
+    {
+      "id": "stone_splash_3",
+      "family": "stone_splash",
+      "variant": 3,
+      "cards": [
+        "D_K",
+        "D_6",
+        "H_A",
+        "S_8",
+        "H_T",
+        "C_Q",
+        "C_4",
+        {
+          "key": "S_A",
+          "enhancement": "m_stone"
+        }
+      ],
+      "jokers": [
+        "j_splash"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND063",
+      "forced_index": null
+    },
+    {
+      "id": "blue_gold_seals_0",
+      "family": "blue_gold_seals",
+      "variant": 0,
+      "cards": [
+        {
+          "key": "S_A",
+          "seal": "Blue"
+        },
+        {
+          "key": "H_A",
+          "enhancement": "m_gold",
+          "seal": "Red"
+        },
+        {
+          "key": "C_4",
+          "seal": "Gold"
+        },
+        "D_6",
+        "S_8",
+        "H_T",
+        "C_Q",
+        "D_K"
+      ],
+      "jokers": [
+        "j_mime"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND070",
+      "forced_index": null
+    },
+    {
+      "id": "blue_gold_seals_1",
+      "family": "blue_gold_seals",
+      "variant": 1,
+      "cards": [
+        "D_6",
+        {
+          "key": "H_A",
+          "enhancement": "m_gold",
+          "seal": "Red"
+        },
+        "C_Q",
+        "H_T",
+        {
+          "key": "S_A",
+          "seal": "Blue"
+        },
+        "D_K",
+        {
+          "key": "C_4",
+          "seal": "Gold"
+        },
+        "S_8"
+      ],
+      "jokers": [
+        "j_mime"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND071",
+      "forced_index": null
+    },
+    {
+      "id": "blue_gold_seals_2",
+      "family": "blue_gold_seals",
+      "variant": 2,
+      "cards": [
+        "S_8",
+        {
+          "key": "C_4",
+          "seal": "Gold"
+        },
+        {
+          "key": "S_A",
+          "seal": "Blue"
+        },
+        "D_K",
+        "H_T",
+        "D_6",
+        {
+          "key": "H_A",
+          "enhancement": "m_gold",
+          "seal": "Red"
+        },
+        "C_Q"
+      ],
+      "jokers": [
+        "j_mime"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND072",
+      "forced_index": null
+    },
+    {
+      "id": "blue_gold_seals_3",
+      "family": "blue_gold_seals",
+      "variant": 3,
+      "cards": [
+        "C_Q",
+        {
+          "key": "S_A",
+          "seal": "Blue"
+        },
+        "H_T",
+        "D_6",
+        "D_K",
+        "S_8",
+        {
+          "key": "C_4",
+          "seal": "Gold"
+        },
+        {
+          "key": "H_A",
+          "enhancement": "m_gold",
+          "seal": "Red"
+        }
+      ],
+      "jokers": [
+        "j_mime"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND073",
+      "forced_index": null
+    },
+    {
+      "id": "copy_order_0",
+      "family": "copy_order",
+      "variant": 0,
+      "cards": [
+        {
+          "key": "S_K",
+          "enhancement": "m_steel",
+          "seal": "Red"
+        },
+        {
+          "key": "H_K",
+          "enhancement": "m_steel"
+        },
+        "D_K",
+        "C_2",
+        "C_3",
+        "H_7",
+        "S_9",
+        "D_A"
+      ],
+      "jokers": [
+        "j_blueprint",
+        "j_mime",
+        "j_baron",
+        "j_brainstorm"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND080",
+      "forced_index": null
+    },
+    {
+      "id": "copy_order_1",
+      "family": "copy_order",
+      "variant": 1,
+      "cards": [
+        "S_9",
+        "D_K",
+        "H_7",
+        "D_A",
+        {
+          "key": "S_K",
+          "enhancement": "m_steel",
+          "seal": "Red"
+        },
+        "C_3",
+        "C_2",
+        {
+          "key": "H_K",
+          "enhancement": "m_steel"
+        }
+      ],
+      "jokers": [
+        "j_blueprint",
+        "j_mime",
+        "j_baron",
+        "j_brainstorm"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND081",
+      "forced_index": null
+    },
+    {
+      "id": "copy_order_2",
+      "family": "copy_order",
+      "variant": 2,
+      "cards": [
+        {
+          "key": "H_K",
+          "enhancement": "m_steel"
+        },
+        "D_K",
+        "C_2",
+        "H_7",
+        "S_9",
+        {
+          "key": "S_K",
+          "enhancement": "m_steel",
+          "seal": "Red"
+        },
+        "C_3",
+        "D_A"
+      ],
+      "jokers": [
+        "j_brainstorm",
+        "j_baron",
+        "j_mime",
+        "j_blueprint"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND082",
+      "forced_index": null
+    },
+    {
+      "id": "copy_order_3",
+      "family": "copy_order",
+      "variant": 3,
+      "cards": [
+        "D_K",
+        "C_3",
+        {
+          "key": "H_K",
+          "enhancement": "m_steel"
+        },
+        "H_7",
+        {
+          "key": "S_K",
+          "enhancement": "m_steel",
+          "seal": "Red"
+        },
+        "D_A",
+        "C_2",
+        "S_9"
+      ],
+      "jokers": [
+        "j_mime",
+        "j_baron",
+        "j_brainstorm",
+        "j_blueprint"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND083",
+      "forced_index": null
+    },
+    {
+      "id": "boss_psychic_0",
+      "family": "boss_psychic",
+      "variant": 0,
+      "cards": [
+        "S_A",
+        "H_A",
+        "C_4",
+        "D_6",
+        "S_8",
+        "H_T",
+        "C_Q",
+        "D_K"
+      ],
+      "jokers": [],
+      "boss": "bl_psychic",
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND090",
+      "forced_index": null
+    },
+    {
+      "id": "boss_psychic_1",
+      "family": "boss_psychic",
+      "variant": 1,
+      "cards": [
+        "H_A",
+        "D_K",
+        "S_8",
+        "S_A",
+        "C_Q",
+        "C_4",
+        "D_6",
+        "H_T"
+      ],
+      "jokers": [],
+      "boss": "bl_psychic",
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND091",
+      "forced_index": null
+    },
+    {
+      "id": "boss_psychic_2",
+      "family": "boss_psychic",
+      "variant": 2,
+      "cards": [
+        "S_8",
+        "S_A",
+        "C_Q",
+        "D_6",
+        "H_T",
+        "C_4",
+        "D_K",
+        "H_A"
+      ],
+      "jokers": [],
+      "boss": "bl_psychic",
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND092",
+      "forced_index": null
+    },
+    {
+      "id": "boss_psychic_3",
+      "family": "boss_psychic",
+      "variant": 3,
+      "cards": [
+        "D_K",
+        "C_4",
+        "H_T",
+        "H_A",
+        "S_8",
+        "D_6",
+        "C_Q",
+        "S_A"
+      ],
+      "jokers": [],
+      "boss": "bl_psychic",
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND093",
+      "forced_index": null
+    },
+    {
+      "id": "boss_flint_0",
+      "family": "boss_flint",
+      "variant": 0,
+      "cards": [
+        "S_A",
+        "H_A",
+        "C_4",
+        "D_6",
+        "S_8",
+        "H_T",
+        "C_Q",
+        {
+          "key": "D_K",
+          "enhancement": "m_glass"
+        }
+      ],
+      "jokers": [
+        "j_photograph"
+      ],
+      "boss": "bl_flint",
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND100",
+      "forced_index": null
+    },
+    {
+      "id": "boss_flint_1",
+      "family": "boss_flint",
+      "variant": 1,
+      "cards": [
+        "H_A",
+        "C_4",
+        "H_T",
+        "C_Q",
+        {
+          "key": "D_K",
+          "enhancement": "m_glass"
+        },
+        "D_6",
+        "S_A",
+        "S_8"
+      ],
+      "jokers": [
+        "j_photograph"
+      ],
+      "boss": "bl_flint",
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND101",
+      "forced_index": null
+    },
+    {
+      "id": "boss_flint_2",
+      "family": "boss_flint",
+      "variant": 2,
+      "cards": [
+        "C_Q",
+        "C_4",
+        "S_8",
+        "H_T",
+        "S_A",
+        {
+          "key": "D_K",
+          "enhancement": "m_glass"
+        },
+        "D_6",
+        "H_A"
+      ],
+      "jokers": [
+        "j_photograph"
+      ],
+      "boss": "bl_flint",
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND102",
+      "forced_index": null
+    },
+    {
+      "id": "boss_flint_3",
+      "family": "boss_flint",
+      "variant": 3,
+      "cards": [
+        {
+          "key": "D_K",
+          "enhancement": "m_glass"
+        },
+        "H_T",
+        "C_4",
+        "S_8",
+        "D_6",
+        "C_Q",
+        "S_A",
+        "H_A"
+      ],
+      "jokers": [
+        "j_photograph"
+      ],
+      "boss": "bl_flint",
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND103",
+      "forced_index": null
+    },
+    {
+      "id": "boss_bell_0",
+      "family": "boss_bell",
+      "variant": 0,
+      "cards": [
+        "S_A",
+        "H_A",
+        "C_4",
+        "D_6",
+        "S_8",
+        "H_T",
+        "C_Q",
+        "D_K"
+      ],
+      "jokers": [],
+      "boss": "bl_final_bell",
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND110",
+      "forced_index": 0
+    },
+    {
+      "id": "boss_bell_1",
+      "family": "boss_bell",
+      "variant": 1,
+      "cards": [
+        "H_A",
+        "D_K",
+        "S_8",
+        "D_6",
+        "C_4",
+        "S_A",
+        "H_T",
+        "C_Q"
+      ],
+      "jokers": [],
+      "boss": "bl_final_bell",
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND111",
+      "forced_index": 1
+    },
+    {
+      "id": "boss_bell_2",
+      "family": "boss_bell",
+      "variant": 2,
+      "cards": [
+        "D_K",
+        "H_A",
+        "C_Q",
+        "H_T",
+        "D_6",
+        "S_8",
+        "S_A",
+        "C_4"
+      ],
+      "jokers": [],
+      "boss": "bl_final_bell",
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND112",
+      "forced_index": 2
+    },
+    {
+      "id": "boss_bell_3",
+      "family": "boss_bell",
+      "variant": 3,
+      "cards": [
+        "C_Q",
+        "S_8",
+        "C_4",
+        "D_6",
+        "D_K",
+        "S_A",
+        "H_T",
+        "H_A"
+      ],
+      "jokers": [],
+      "boss": "bl_final_bell",
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND113",
+      "forced_index": 3
+    },
+    {
+      "id": "start_red",
+      "family": "deck_starts",
+      "back": "b_red",
+      "kind": "start",
+      "seed": "STARTRED"
+    },
+    {
+      "id": "start_blue",
+      "family": "deck_starts",
+      "back": "b_blue",
+      "kind": "start",
+      "seed": "STARTBLUE"
+    },
+    {
+      "id": "start_yellow",
+      "family": "deck_starts",
+      "back": "b_yellow",
+      "kind": "start",
+      "seed": "STARTYELLOW"
+    },
+    {
+      "id": "start_green",
+      "family": "deck_starts",
+      "back": "b_green",
+      "kind": "start",
+      "seed": "STARTGREEN"
+    },
+    {
+      "id": "start_black",
+      "family": "deck_starts",
+      "back": "b_black",
+      "kind": "start",
+      "seed": "STARTBLACK"
+    },
+    {
+      "id": "start_magic",
+      "family": "deck_starts",
+      "back": "b_magic",
+      "kind": "start",
+      "seed": "STARTMAGIC"
+    },
+    {
+      "id": "start_nebula",
+      "family": "deck_starts",
+      "back": "b_nebula",
+      "kind": "start",
+      "seed": "STARTNEBULA"
+    },
+    {
+      "id": "start_ghost",
+      "family": "deck_starts",
+      "back": "b_ghost",
+      "kind": "start",
+      "seed": "STARTGHOST"
+    },
+    {
+      "id": "start_abandoned",
+      "family": "deck_starts",
+      "back": "b_abandoned",
+      "kind": "start",
+      "seed": "STARTABANDONED"
+    },
+    {
+      "id": "start_checkered",
+      "family": "deck_starts",
+      "back": "b_checkered",
+      "kind": "start",
+      "seed": "STARTCHECKERED"
+    },
+    {
+      "id": "start_zodiac",
+      "family": "deck_starts",
+      "back": "b_zodiac",
+      "kind": "start",
+      "seed": "STARTZODIAC"
+    },
+    {
+      "id": "start_painted",
+      "family": "deck_starts",
+      "back": "b_painted",
+      "kind": "start",
+      "seed": "STARTPAINTED"
+    },
+    {
+      "id": "start_anaglyph",
+      "family": "deck_starts",
+      "back": "b_anaglyph",
+      "kind": "start",
+      "seed": "STARTANAGLYPH"
+    },
+    {
+      "id": "start_plasma",
+      "family": "deck_starts",
+      "back": "b_plasma",
+      "kind": "start",
+      "seed": "STARTPLASMA"
+    },
+    {
+      "id": "start_erratic",
+      "family": "deck_starts",
+      "back": "b_erratic",
+      "kind": "start",
+      "seed": "STARTERRATIC"
+    },
+    {
+      "id": "uncertain_0",
+      "family": "hidden_boss",
+      "back": "b_red",
+      "kind": "uncertain",
+      "seed": "UNCERT0",
+      "boss": "bl_house"
+    },
+    {
+      "id": "uncertain_1",
+      "family": "hidden_boss",
+      "back": "b_red",
+      "kind": "uncertain",
+      "seed": "UNCERT1",
+      "boss": "bl_wheel"
+    },
+    {
+      "id": "uncertain_2",
+      "family": "hidden_boss",
+      "back": "b_red",
+      "kind": "uncertain",
+      "seed": "UNCERT2",
+      "boss": "bl_fish"
+    },
+    {
+      "id": "uncertain_3",
+      "family": "hidden_boss",
+      "back": "b_red",
+      "kind": "uncertain",
+      "seed": "UNCERT3",
+      "boss": "bl_mark"
+    },
+    {
+      "id": "resource_clear_0",
+      "family": "resource_clear",
+      "variant": 0,
+      "cards": [
+        {
+          "key": "S_A",
+          "seal": "Blue"
+        },
+        {
+          "key": "H_A",
+          "enhancement": "m_gold",
+          "seal": "Red"
+        },
+        {
+          "key": "C_4",
+          "seal": "Gold"
+        },
+        "D_6",
+        "S_8",
+        "H_T",
+        "C_Q",
+        "D_K"
+      ],
+      "jokers": [
+        "j_mime"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND070",
+      "forced_index": null,
+      "remaining_target": 10
+    },
+    {
+      "id": "resource_clear_1",
+      "family": "resource_clear",
+      "variant": 1,
+      "cards": [
+        "D_6",
+        {
+          "key": "H_A",
+          "enhancement": "m_gold",
+          "seal": "Red"
+        },
+        "C_Q",
+        "H_T",
+        {
+          "key": "S_A",
+          "seal": "Blue"
+        },
+        "D_K",
+        {
+          "key": "C_4",
+          "seal": "Gold"
+        },
+        "S_8"
+      ],
+      "jokers": [
+        "j_mime"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND071",
+      "forced_index": null,
+      "remaining_target": 10
+    },
+    {
+      "id": "resource_clear_2",
+      "family": "resource_clear",
+      "variant": 2,
+      "cards": [
+        "S_8",
+        {
+          "key": "C_4",
+          "seal": "Gold"
+        },
+        {
+          "key": "S_A",
+          "seal": "Blue"
+        },
+        "D_K",
+        "H_T",
+        "D_6",
+        {
+          "key": "H_A",
+          "enhancement": "m_gold",
+          "seal": "Red"
+        },
+        "C_Q"
+      ],
+      "jokers": [
+        "j_mime"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND072",
+      "forced_index": null,
+      "remaining_target": 10
+    },
+    {
+      "id": "resource_clear_3",
+      "family": "resource_clear",
+      "variant": 3,
+      "cards": [
+        "C_Q",
+        {
+          "key": "S_A",
+          "seal": "Blue"
+        },
+        "H_T",
+        "D_6",
+        "D_K",
+        "S_8",
+        {
+          "key": "C_4",
+          "seal": "Gold"
+        },
+        {
+          "key": "H_A",
+          "enhancement": "m_gold",
+          "seal": "Red"
+        }
+      ],
+      "jokers": [
+        "j_mime"
+      ],
+      "boss": null,
+      "back": "b_red",
+      "kind": "score",
+      "seed": "CAND073",
+      "forced_index": null,
+      "remaining_target": 10
+    }
+  ]
+}

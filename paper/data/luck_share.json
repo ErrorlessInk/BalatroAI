@@ -1,0 +1,53 @@
+{
+ "note": "How much of the variance of an outcome belongs to the game, among models that played the same games.",
+ "stages": [
+  {
+   "what": "eight sibling forks from u1024, scored at u1088 (2,400 games)",
+   "runs": [
+    "runs/gold-forks4-track/c5-ctrl-a/u1088",
+    "runs/gold-forks4-track/c5-ctrl-b/u1088",
+    "runs/gold-forks4-track/d1-hard-a/u1088",
+    "runs/gold-forks4-track/d1-hard-b/u1088",
+    "runs/gold-forks4-track/w1-lin-a/u1088",
+    "runs/gold-forks4-track/w1-lin-b/u1088",
+    "runs/gold-forks4-track/w1-cub-a/u1088",
+    "runs/gold-forks4-track/w1-cub-b/u1088"
+   ],
+   "models": 8,
+   "games": 2400,
+   "won": 0.03375,
+   "win": {
+    "share": 0.39784540481918584,
+    "low": 0.3431370459600902,
+    "high": 0.44464193924724743
+   },
+   "blinds": {
+    "share": 0.590128157293201,
+    "low": 0.5688024624794259,
+    "high": 0.6124097477167452
+   }
+  },
+  {
+   "what": "the four step-size control lines from u2375, scored at u2984 (9,000 games)",
+   "runs": [
+    "runs/gold/deck-general-quarter-all-eval/u2984",
+    "runs/gold/deck-general-quarter-b-score/u2984",
+    "runs/gold/deck-general-oldstep-score/u2984",
+    "runs/gold/deck-general-oldstep-b-score/u2984"
+   ],
+   "models": 4,
+   "games": 9000,
+   "won": 0.21758333333333332,
+   "win": {
+    "share": 0.5352344102463553,
+    "low": 0.5211667743283435,
+    "high": 0.5496377287016833
+   },
+   "blinds": {
+    "share": 0.6245320745142955,
+    "low": 0.6125235234188192,
+    "high": 0.6357162323060717
+   }
+  }
+ ]
+}

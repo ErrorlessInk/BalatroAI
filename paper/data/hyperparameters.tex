@@ -1,0 +1,30 @@
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{3.6cm}p{11.4cm}@{}}
+\toprule
+Setting & Value \\
+\midrule
+\multicolumn{2}{l}{\emph{Final recipe (student, updates 2{,}375 to 3{,}496)}} \\
+Network & pre-norm entity transformer, 6 layers, width 256, 4 heads; 4{,}108{,}038 parameters \\
+Optimiser & AdamW ($\beta_1 = 0.9$, $\beta_2 = 0.999$), $\epsilon = 10^{-5}$, weight decay 0.001; gradient norm clipped at 0.5; bf16 arithmetic \\
+Learning rate & $4.4 \times 10^{-6}$, fixed \\
+Batch & 8{,}192 games $\times$ 128 steps = 1{,}048{,}576 decisions per update; one pass in minibatches of 2{,}048, 512 optimiser steps per update \\
+Collection & overlaps learning: update $k$ learns from data collected with the weights after update $k-1$ \\
+PPO & clip ratio 0.2; $\gamma = 1$, GAE $\lambda = 0.98$; advantages normalised separately for play and build decisions, forced moves left out \\
+Loss weights & policy 1, value 16, win probability 0.1, entropy bonus 0.01 \\
+Win-probability targets & final outcomes of completed games: up to 4 states kept per game, 1{,}024 per update \\
+Progress reward & scale 0.5, power 2 (Appendix~\ref{app:system}) \\
+Candidates & at most 64 per decision; 48 plays scored exactly after a joker-aware ranking; 2 sampled hands per build feature \\
+Game length & at most 1{,}500 decisions \\
+Snapshots & every 4 updates; the final model averages the weights of the four at updates 3{,}484 to 3{,}496 \\
+\multicolumn{2}{l}{\emph{Student before the fixed learning rate (updates 0 to 2{,}375)}} \\
+Pull to the teacher & $\lambda = \max(0, 1 - w / 0.1058)$, $w$ the student's win rate in its training games over the last 32 updates; $\lambda$ times (KL from the teacher's move distribution over legal moves $+ 16 \cdot \tfrac12$ squared value difference $+ 0.1 \cdot$ KL of the win outputs) \\
+Rate before weaning & $7.5 \times 10^{-5}$ $+ (3 \times 10^{-4} - 7.5 \times 10^{-5})(1 - w / 0.1058)$ \\
+Weaning & from update 234, $\lambda$ falls linearly to 0 over 128 updates \\
+KL controller & after each update the rate is multiplied by 0.9 if the measured KL exceeded 1.5 times the target and by 1.1 if it was below two thirds of it, within $10^{-5}$ to $1.2 \times 10^{-4}$; the target falls from 0.011 to 0.004 during weaning and then stays at 0.004 \\
+\bottomrule
+\end{tabular}
+\caption{Training settings of the final model, read from the training log of its last update. Learning rates, batches and recipe changes of earlier segments, the teacher's included, are in Table~\ref{tab:segments}.}
+\label{tab:hyperparameters}
+\end{table}

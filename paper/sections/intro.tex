@@ -1,0 +1,72 @@
+\section{Introduction}
+\label{sec:intro}
+
+Roguelike deck-building games ask a learner for hundreds of decisions before they say whether a
+run was won, hide the cards and offers still to come, and at their hardest settings a learner
+loses most of its games. Balatro at gold stake is such a setting. A run lasts 184 decisions on
+average for our final agent and 318 when it is won, the order of the deck and the contents of
+every later shop are hidden, and for most of the training described here a win was a rare event:
+under 1\% of scored games early on, about 12\% after a billion decisions, and 22.5\% for the
+final model. Two questions follow for anyone who trains an agent in such a game by
+reinforcement learning. Which changes to the training keep the agent improving once its score
+has stopped rising? And how can one tell that a change helped, when the outcome of a game depends
+more on the game than on the player?
+
+This paper is an empirical study of these two questions on one system, whose design is not new;
+Section~\ref{sec:system} gives its source. An entity transformer scores the legal actions, the
+simulator computes the consequences of each candidate action from public information and passes
+them to the network as inputs, and the network is trained with PPO on the fifteen decks at gold
+stake, without human data and without search during training. Trained from random weights with
+three seeds, a network with this consequence computation cleared 1.2 more blinds after 128
+updates than a network without it, which loses both the features and the ranking of the plays
+offered, and the gap narrowed when the network without it was trained
+twice as long (Section~\ref{sec:ablation}). The final model wins 22.5\% of
+9{,}000 validation games and 22.6\% of 9{,}000 test games that were opened once. The paper
+reports four things.
+
+\paragraph{Step size.}
+The network that became the final model had been flat near 20\% for some 700 updates; most of
+them were trained with a quarter of the later batch, so the plateau was flat in updates more than
+in data. After its learning rate was cut to a quarter the score rose, by 0.9 points within 130
+updates and by 2.5 points after 1{,}100. A control from the same save, with the later batch at both
+step sizes, shows how much of this belongs to the step. Continued at the old step, the network
+rose as well, by 1.1 points over 600 updates on the average of two runs. Two runs at the small step
+stood another 1.1 points above them, and each small-step run was above each old-step run on the
+same games. With four runs the interval for this gap is wide, from 0.1 to 2.1 points; both seeds
+favoured the small step, but an interval across the two seed pairs, a check chosen after the
+result, includes zero. The gap was there 33 updates after the save, so the control shows a higher level at the small step, as a lower
+level of optimisation noise would give, and cannot tell whether the small step also learns faster.
+Earlier forks of 64 updates at a smaller step had pointed the same way but were too small to
+decide, and they were not repeated (Section~\ref{sec:learning}).
+
+\paragraph{Luck.}
+Among related models that played the same games, 40\% of the variance of winning and 59\% of the
+variance of blinds cleared belonged to the game when about 3\% of games were won, and 54\% and 62\%
+when about 22\% were won; after a fixed build decision 78\% of the variance of the outcome was still
+luck. Fixed games and paired differences remove the luck of the games and nothing else: a fork that
+halved the learning rate gained 0.47 blinds over its control on one training seed, with a paired
+interval from 0.22 to 0.71, and lost 0.06 on the other. With two seeds on each side and 2{,}400
+scoring games, a test at the 5\% level would find a true change four times in five only if it were
+at least 1.6 points of win rate or 0.42 blinds (1.8 and 0.46 by a check on fewer runs) at the stage
+where we measured the spread of training, when about 12\% of games were won; that is more than the
+effect of the step above, whose size is therefore uncertain. We
+describe the rule for judging changes that followed from these numbers (Section~\ref{sec:luck}).
+
+\paragraph{Search.}
+A search at decision time, on worlds rebuilt from the public state, raises the win rate on the
+test games from 22.6\% to 24.5\% without changing a weight. Estimates from single decisions were
+too imprecise for the rule we had written for them, and a paired run on complete games decided
+(Section~\ref{sec:search}).
+
+\paragraph{Information boundary.}
+The observation, the consequence features and the search are all computed on a copy of the game
+rebuilt from the player's view. Tests that replace the hidden state of the real game require the
+observation to stay identical, and each test catches a leak planted on purpose
+(Section~\ref{sec:boundary}). Such tests are established practice (Section~\ref{sec:related});
+we report them because every other result rests on the boundary.
+
+The paper also describes what the agent plays, including an intervention that bans the two jokers
+it most often holds when it wins, and lists 57 changes that were tried and not kept
+(Section~\ref{sec:analysis}). The study has clear limits (Section~\ref{sec:limitations}): one
+game in a simulator, one training lineage, controlled comparisons that are narrower than that
+lineage, and reference numbers of other agents that were measured under other conditions.

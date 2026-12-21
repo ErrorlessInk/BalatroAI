@@ -1,0 +1,6 @@
+# Shell scripts must keep LF line endings: Git Bash cannot run them with CRLF.
+*.sh text eol=lf
+# Engine patches apply to the vendored engine, whose files have LF line endings: keep them byte-exact.
+*.patch -text
+# The paper queue files are read by bash on the Google Cloud VM: keep LF line endings.
+configs/cloud/paper/** text eol=lf

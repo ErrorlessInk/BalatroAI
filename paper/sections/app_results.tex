@@ -1,0 +1,98 @@
+\section{Final results in detail}
+\label{app:results}
+
+This appendix gives the full account of the results in Section~\ref{sec:results}.
+
+The final model is the scored point at update 3{,}496 of the small-step line, an average of four
+snapshots (Section~\ref{sec:evaluation}). At that point the network had been trained on 1.95
+billion decisions. The count starts at the random initialisation of this network and leaves out
+the 1.73 billion decisions on which its teacher had been trained before
+(Section~\ref{sec:system}); Appendix~\ref{app:lineage} lists the lineage. The point was fixed by the time at
+which training stopped and was not chosen among points by its score.
+
+\paragraph{Overall.}
+On the 9{,}000 validation games (fifteen decks with 600 games each, gold stake) the model wins
+2{,}022 games, 22.47\% (95\% interval $\pm 0.86$ points), with greedy play and without search. It
+clears 14.65 blinds per game on average, where a won game counts 24. On the 9{,}000 test games it
+wins 2{,}033 games, 22.59\%, and clears 14.61 blinds. The test games were played once, in the
+paired run of Section~\ref{sec:search}; the greedy arm of that run is the test result of the
+model.
+
+\begin{table}[t]
+\centering
+\input{data/deck_results}
+\caption{The final model by deck: percentage of 600 games won with greedy play and with the search
+plug-in of Section~\ref{sec:search}, and the change in the number of games won, on the validation
+and the test split. A single percentage has a 95\% half-width between 2.1 and 3.9 points.}
+\label{tab:decks}
+\end{table}
+
+\paragraph{By deck.}
+Table~\ref{tab:decks} gives the result for each deck. The decks differ widely although in training
+each game's deck was drawn with equal probability. On the validation games the greedy win rate ranges from
+7.3\% on the Black deck to 35.2\% on the Yellow deck, and on the test games from 9.5\% on the
+Black deck to 36.7\% on the Blue deck. Black, Plasma and Painted are the three weakest decks on
+both splits, and Blue and Yellow the two strongest. With 600 games a single entry moves by several
+points between the splits (the Red deck: 23.5\% and 18.7\%), so the order of neighbouring decks is
+not established.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Ante & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
+\midrule
+Games lost & 619 & 893 & 786 & 959 & 1{,}394 & 1{,}067 & 525 & 735 \\
+Share of losses (\%) & 8.9 & 12.8 & 11.3 & 13.7 & 20.0 & 15.3 & 7.5 & 10.5 \\
+\bottomrule
+\end{tabular}
+\caption{The ante in which the 6{,}978 lost validation games end. Three games that ended at
+ante~0 are counted with ante~1.}
+\label{tab:deaths}
+\end{table}
+
+\paragraph{Where games end.}
+Table~\ref{tab:deaths} counts the lost validation games by the ante in which they end. Ante~5
+takes the most, one fifth of all losses, and antes 4 to 6 together take 49\%. The first two antes
+end 1{,}512 games, 17\% of all games played. Of the losses, 57\% happen on a boss blind, 29\% on a
+big blind and 14\% on a small blind. A game that reaches ante~8 is usually won: 2{,}757 games
+reach it and 2{,}022 of them, 73\%, are won.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/general_curve}
+\caption{Win rate on the 9{,}000 validation games at each scored point of the line that produced
+the final model. Bars are 95\% intervals of the single scores. The dashed line marks update
+2{,}375, where the learning rate was reduced to $4.4\times10^{-6}$, about a quarter of its earlier
+value. Horizontal bars are the means of the groups of points compared in
+Section~\ref{sec:learning}.}
+\label{fig:curve}
+\end{figure}
+
+\paragraph{The line had not reached a plateau when it stopped.}
+Figure~\ref{fig:curve} shows every scored point of the line. Training was stopped by our decision
+at update 3{,}527. A rule written before this stretch of training reads the points of a grid with
+one point every 64 updates, in segments of four (the last is updates 3{,}304, 3{,}368, 3{,}432 and
+3{,}496; the points scored between them are not part of it). At the end of each segment it compares
+the segment with the one 512 updates earlier, on the same games, and declares a plateau when (a)
+neither the win rate nor the number of blinds has a 95\% interval entirely above zero and (b) the
+win rate in the training games has risen by less than 0.2 points, or when (a) holds at two
+consecutive segment ends (Appendix~\ref{app:rules}). At the last judgment (updates 3{,}304 to
+3{,}496 against 2{,}792 to 2{,}984) the differences were $+0.39 \pm 0.44$ points of win rate and
+$+0.14 \pm 0.07$ blinds, and the win rate in training games had risen by 0.42 points, so neither
+(a) nor (b) held. By the rule the line had not reached a plateau: its blinds were still rising, and
+its win rate no longer clearly so. The gain in win rate was
+smaller than at the two earlier judgments ($+1.25$ and $+0.73$ points); the gain in blinds was not
+($+0.13$ and $+0.09$). The ceiling of this recipe was therefore not measured.
+
+\paragraph{Reference points.}
+Two open-source agents report gold-stake results under their own conditions. Forkei's
+BalatroAI~\citep{forkei} reports 22.8\% of 30{,}000 gold-stake games won on the Red deck, with
+greedy play, in its own simulator and with randomised unlocks; its documentation notes that the seeds had
+been used to compare variants. On the Red deck our model wins 23.5\% of the validation games and
+18.7\% of the test games, in our simulator with all content unlocked. AnteZero~\citep{antezero}
+reports 12\% at gold stake over fifteen decks, from 3\% on the Black deck to 24\% on the Blue
+deck, for one model that also plays the seven lower stakes, with about 1{,}024 games per deck and
+stake. Our figure over fifteen decks is 22.5\%, and Black is our weakest deck as well. The
+simulators, the unlock conditions and the games differ, and AnteZero's model serves all stakes, so
+these numbers place our result; they do not rank the systems.

@@ -1,0 +1,276 @@
+{
+ "note": "    python paper/scripts/gpu_hours.py",
+ "lineage": {
+  "parts": [
+   {
+    "network": "teacher",
+    "first": 0,
+    "last": 64,
+    "source": [
+     "runs/remote-backup/runs/gold/gold-long/metrics.jsonl"
+    ],
+    "measured": {
+     "NVIDIA GeForce RTX 5090 Laptop GPU": 1.4068069989813696
+    }
+   },
+   {
+    "network": "teacher",
+    "first": 64,
+    "last": 3312,
+    "source": [
+     "runs/remote-backup/runs/gold/gold-main/metrics.previous.jsonl",
+     "runs/remote-backup/runs/gold/gold-main/metrics.jsonl"
+    ],
+    "measured": {
+     "NVIDIA GeForce RTX 5090 Laptop GPU": 40.49783028841031
+    }
+   },
+   {
+    "network": "teacher",
+    "first": 3312,
+    "last": 6336,
+    "source": "dated: rest of T15, T16-T22",
+    "spans": [
+     [
+      "2026-11-28 15:29",
+      "2026-11-29 02:00",
+      "NVIDIA GeForce RTX 5090 Laptop GPU"
+     ],
+     [
+      "2026-11-29 02:00",
+      "2026-11-29 15:31",
+      "NVIDIA GeForce RTX 5090 Laptop GPU"
+     ],
+     [
+      "2026-11-29 15:31",
+      "2026-11-30 18:10",
+      "NVIDIA GeForce RTX 5090 Laptop GPU"
+     ],
+     [
+      "2026-11-30 18:10",
+      "2026-12-01 00:59",
+      "NVIDIA GeForce RTX 5090 Laptop GPU"
+     ],
+     [
+      "2026-12-01 00:59",
+      "2026-12-01 01:05",
+      "NVIDIA GeForce RTX 5090 Laptop GPU"
+     ],
+     [
+      "2026-12-01 01:05",
+      "2026-12-01 01:38",
+      "NVIDIA GeForce RTX 5090 Laptop GPU"
+     ],
+     [
+      "2026-12-01 01:38",
+      "2026-12-01 19:00",
+      "NVIDIA GeForce RTX 5090 Laptop GPU"
+     ],
+     [
+      "2026-12-01 20:04",
+      "2026-12-01 21:49",
+      "NVIDIA GeForce RTX 5090 Laptop GPU"
+     ]
+    ],
+    "dated": {
+     "NVIDIA GeForce RTX 5090 Laptop GPU": 77.26666666666667
+    }
+   },
+   {
+    "network": "student",
+    "first": 0,
+    "last": 178,
+    "source": "dated: S1",
+    "spans": [
+     [
+      "2026-12-01 22:00",
+      "2026-12-02 02:16",
+      "NVIDIA GeForce RTX 5090 Laptop GPU"
+     ]
+    ],
+    "dated": {
+     "NVIDIA GeForce RTX 5090 Laptop GPU": 4.266666666666667
+    }
+   },
+   {
+    "network": "student",
+    "first": 178,
+    "last": 363,
+    "source": [
+     "runs/gold/gold-distill-laptop/metrics.jsonl"
+    ],
+    "measured": {
+     "NVIDIA GeForce RTX 5070 Ti Laptop GPU": 3.9446046619282846
+    }
+   },
+   {
+    "network": "student",
+    "first": 363,
+    "last": 1771,
+    "source": [
+     "runs/gold/deck-control/metrics.jsonl"
+    ],
+    "measured": {
+     "NVIDIA GeForce RTX 5070 Ti Laptop GPU": 20.03343765026994,
+     "NVIDIA GeForce RTX 5090 Laptop GPU": 0.5764199788702857
+    }
+   },
+   {
+    "network": "student",
+    "first": 1771,
+    "last": 1825,
+    "source": [
+     "runs/gold/deck-k4/metrics.jsonl"
+    ],
+    "measured": {
+     "NVIDIA GeForce RTX 5090 Laptop GPU": 0.5564523776372274
+    }
+   },
+   {
+    "network": "student",
+    "first": 1825,
+    "last": 2375,
+    "source": [
+     "runs/gold/deck-control/metrics.jsonl"
+    ],
+    "measured": {
+     "NVIDIA GeForce RTX 5070 Ti Laptop GPU": 5.039363377292949,
+     "NVIDIA RTX PRO 6000 Blackwell Server Edition": 1.8333258885145192
+    }
+   },
+   {
+    "network": "student",
+    "first": 2375,
+    "last": 3496,
+    "source": [
+     "runs/gold/deck-general-quarter/metrics.jsonl"
+    ],
+    "measured": {
+     "NVIDIA RTX PRO 6000 Blackwell Server Edition": 16.562695278856506
+    }
+   }
+  ],
+  "measured_by_gpu": {
+   "NVIDIA GeForce RTX 5090 Laptop GPU": 43.03750964389919,
+   "NVIDIA GeForce RTX 5070 Ti Laptop GPU": 29.01740568949117,
+   "NVIDIA RTX PRO 6000 Blackwell Server Edition": 18.396021167371025
+  },
+  "dated_by_gpu": {
+   "NVIDIA GeForce RTX 5090 Laptop GPU": 81.53333333333333
+  },
+  "measured_hours": 90.45093650076139,
+  "dated_hours": 81.53333333333333
+ },
+ "experiments": [
+  {
+   "what": "step-size control, small step, second run",
+   "log": "runs/gold/deck-general-quarter-b/metrics.jsonl",
+   "first": 2375,
+   "last": 2984,
+   "measured": {
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition": 9.593515617450075
+   },
+   "hours": 9.593515617450075
+  },
+  {
+   "what": "step-size control, old step, first run",
+   "log": "runs/gold/deck-general-oldstep/metrics.jsonl",
+   "first": 2375,
+   "last": 2984,
+   "measured": {
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition": 9.78348774353662
+   },
+   "hours": 9.78348774353662
+  },
+  {
+   "what": "step-size control, old step, second run",
+   "log": "runs/gold/deck-general-oldstep-b/metrics.jsonl",
+   "first": 2375,
+   "last": 2984,
+   "measured": {
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition": 9.97197091546322
+   },
+   "hours": 9.97197091546322
+  },
+  {
+   "what": "consequence ablation (E1), full, seed 91001",
+   "log": "runs/ablation/e1-full-s91001/metrics.jsonl",
+   "first": 0,
+   "last": 128,
+   "measured": {
+    "NVIDIA GeForce RTX 5070 Ti Laptop GPU": 2.362369952532981
+   },
+   "hours": 2.362369952532981
+  },
+  {
+   "what": "consequence ablation (E1), full, seed 91002",
+   "log": "runs/ablation/e1-full-s91002/metrics.jsonl",
+   "first": 0,
+   "last": 128,
+   "measured": {
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition": 0.9559260747830071
+   },
+   "hours": 0.9559260747830071
+  },
+  {
+   "what": "consequence ablation (E1), full, seed 91003",
+   "log": "runs/ablation/e1-full-s91003/metrics.jsonl",
+   "first": 0,
+   "last": 128,
+   "measured": {
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition": 0.95449528031879
+   },
+   "hours": 0.95449528031879
+  },
+  {
+   "what": "consequence ablation (E1), full, seed 91004",
+   "log": "runs/ablation/e1-full-s91004/metrics.jsonl",
+   "first": 0,
+   "last": 128,
+   "measured": {
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition": 1.031918434302012
+   },
+   "hours": 1.031918434302012
+  },
+  {
+   "what": "consequence ablation (E1), no-consequences, seed 91001",
+   "log": "runs/ablation/e1-no-consequences-s91001/metrics.jsonl",
+   "first": 0,
+   "last": 128,
+   "measured": {
+    "NVIDIA GeForce RTX 5070 Ti Laptop GPU": 1.6309079831176339
+   },
+   "hours": 1.6309079831176339
+  },
+  {
+   "what": "consequence ablation (E1), no-consequences, seed 91002",
+   "log": "runs/ablation/e1-no-consequences-s91002/metrics.jsonl",
+   "first": 0,
+   "last": 256,
+   "measured": {
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition": 1.6813053530454625
+   },
+   "hours": 1.6813053530454625
+  },
+  {
+   "what": "consequence ablation (E1), no-consequences, seed 91003",
+   "log": "runs/ablation/e1-no-consequences-s91003/metrics.jsonl",
+   "first": 0,
+   "last": 256,
+   "measured": {
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition": 1.5201508849859235
+   },
+   "hours": 1.5201508849859235
+  },
+  {
+   "what": "consequence ablation (E1), no-consequences, seed 91004",
+   "log": "runs/ablation/e1-no-consequences-s91004/metrics.jsonl",
+   "first": 0,
+   "last": 256,
+   "measured": {
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition": 1.7702696622080285
+   },
+   "hours": 1.7702696622080285
+  }
+ ]
+}

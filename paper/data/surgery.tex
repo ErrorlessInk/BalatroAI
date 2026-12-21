@@ -1,0 +1,18 @@
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llp{4.0cm}p{3.3cm}p{4.0cm}}
+\toprule
+Update & Date & Change & How the output was kept & Check at the time \\
+\midrule
+u607 & 11-26 19:40 & Four money columns: candidate table widened from 48 to 52 columns & new input weights start at zero & output difference 0 on 2,560 states carrying money values \\
+u1255 & 11-27 18:01 & Separate critic split off the shared network & critic copies the shared weights and their Adam moments & output difference 0 on 2,560 real states; no greedy action changed \\
+u1298 & 11-27 18:36 & Critic reads the next 32 draws (hidden information, critic only) & reading layer starts at zero & checked: split, reads 32 draws, reading layer zero \\
+u1322 & 11-27 18:58 & Critic also reads the next blind (hidden information, critic only) & reading part starts at zero & checked: reads the next blind and its reading part is zero \\
+u1653 & 11-27 23:01 & Separate critic and hidden inputs removed & critic deleted; the policy network had trained its own value head all along & policy, its own value and win prediction identical (test) \\
+u1680 & 11-27 23:25 & Privileged value head (reads the next 32 draws and the next blind) & small MLP beside the value head, last layer zero; hidden inputs reach neither the encoder, the candidate scores nor the win head & outputs unchanged; checked: head attached, last layer zero \\
+u1686 & 11-27 23:30 & Next-blind input removed from the privileged head & surgery remove-hidden-blind & policy unchanged; value equals the head without that summary (test) \\
+u2372 & 11-28 06:18 & Privileged value head removed & head deleted in place & policy and win head difference 0; value lower by 0.0085 on average (its SD 0.132), at most 0.020, on 2,560 gold states \\
+u5512 & 11-30 18:10 & Progress reward exponent 2 $\to$ 1 (the recorded reward target only) & surgery overrides & output difference 0 on 2,560 states \\
+u6030 & 12-01 00:59 & Progress reward exponent back to 2 & surgery overrides on the current weights & output difference 0 on 2,560 states \\
+u6260 & 12-01 about 20:00 & Dagger choice head (order\_choices) & choice head zero-initialised with bias -2 & output difference 0 (the record gives no state count here; the same surgery on the laptop copy at u6178: policy, value and win head 0 on 2,560 states, no greedy action changed) \\
+\bottomrule
+\end{tabular}

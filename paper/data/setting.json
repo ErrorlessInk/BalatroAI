@@ -1,0 +1,85 @@
+{
+ "note": "Balatro at gold stake in numbers, for the final model u3496: how often it wins, how far the same model's score",
+ "sources": {
+  "validation": "runs/gold/deck-general-quarter-all-eval/u3496.episodes.jsonl",
+  "test": "runs/search/test/b_*/greedy.*.jsonl",
+  "metrics": "runs/gold/deck-general-quarter/metrics.jsonl"
+ },
+ "validation": {
+  "games": 9000,
+  "win": 0.22466666666666665,
+  "win_half_width": 0.008622801038991025,
+  "blinds": 14.646,
+  "blinds_half_width": 0.15666771359153497
+ },
+ "test": {
+  "games": 9000,
+  "win": 0.2258888888888889,
+  "win_half_width": 0.008639406359603934,
+  "blinds": 14.609444444444444,
+  "blinds_half_width": 0.15853370802054037
+ },
+ "test_minus_validation": {
+  "win": 0.0012222222222222356,
+  "standard_error": 0.0062276681414562985,
+  "note": "different games, so unpaired"
+ },
+ "by_deck_validation": {
+  "b_abandoned": 0.22,
+  "b_anaglyph": 0.19333333333333333,
+  "b_black": 0.07333333333333333,
+  "b_blue": 0.31,
+  "b_checkered": 0.21666666666666667,
+  "b_erratic": 0.215,
+  "b_ghost": 0.2866666666666667,
+  "b_green": 0.255,
+  "b_magic": 0.28,
+  "b_nebula": 0.18333333333333332,
+  "b_painted": 0.15333333333333332,
+  "b_plasma": 0.10333333333333333,
+  "b_red": 0.235,
+  "b_yellow": 0.3516666666666667,
+  "b_zodiac": 0.29333333333333333
+ },
+ "ends_validation": {
+  "1": 0.06844444444444445,
+  "2": 0.09922222222222223,
+  "3": 0.08733333333333333,
+  "4": 0.10655555555555556,
+  "5": 0.15488888888888888,
+  "6": 0.11855555555555555,
+  "7": 0.058333333333333334,
+  "8": 0.08166666666666667,
+  "won": 0.22466666666666665
+ },
+ "decisions_per_game_validation": {
+  "mean": 184.45544444444445,
+  "max": 516,
+  "won_mean": 317.5192878338279
+ },
+ "training_sampled": {
+  "updates": [
+   3399,
+   3527
+  ],
+  "episodes": 864078,
+  "win": 0.16357782515004432,
+  "by_deck": {
+   "b_abandoned": 0.1624517340939924,
+   "b_anaglyph": 0.13914162940797828,
+   "b_black": 0.05209234709771209,
+   "b_blue": 0.2752849189311831,
+   "b_checkered": 0.15114646700982687,
+   "b_erratic": 0.13402724682004588,
+   "b_ghost": 0.20721777532431687,
+   "b_green": 0.19447198594513734,
+   "b_magic": 0.20643863876705443,
+   "b_nebula": 0.13315095058350937,
+   "b_painted": 0.1054573165451428,
+   "b_plasma": 0.0589665011095847,
+   "b_red": 0.14464495609486275,
+   "b_yellow": 0.2774677665326494,
+   "b_zodiac": 0.2107420861442657
+  }
+ }
+}

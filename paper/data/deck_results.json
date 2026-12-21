@@ -1,0 +1,371 @@
+{
+ "note": "The final model per deck: greedy play and the search plug-in, on the validation and the test split.",
+ "sources": {
+  "validation": {
+   "greedy": "runs/gold/deck-general-quarter-all-eval/u3496.episodes.jsonl",
+   "plugin": "runs/search/accept/full/b_*/search.*.jsonl",
+   "summary": "runs/search/accept/summary.json"
+  },
+  "test": {
+   "greedy": "runs/search/test/b_*/greedy.*.jsonl",
+   "plugin": "runs/search/test/b_*/search.*.jsonl",
+   "summary": "runs/search/test/summary.json"
+  }
+ },
+ "validation": [
+  {
+   "deck": "b_red",
+   "games": 600,
+   "greedy_wins": 141,
+   "plugin_wins": 146,
+   "greedy_blinds": 15.045,
+   "plugin_blinds": 14.971666666666666,
+   "gained": 52,
+   "lost": 47,
+   "se_wins": 9.956080515546939
+  },
+  {
+   "deck": "b_blue",
+   "games": 600,
+   "greedy_wins": 186,
+   "plugin_wins": 200,
+   "greedy_blinds": 16.528333333333332,
+   "plugin_blinds": 17.195,
+   "gained": 57,
+   "lost": 43,
+   "se_wins": 9.99198343113853
+  },
+  {
+   "deck": "b_yellow",
+   "games": 600,
+   "greedy_wins": 211,
+   "plugin_wins": 243,
+   "greedy_blinds": 17.19,
+   "plugin_blinds": 17.863333333333333,
+   "gained": 76,
+   "lost": 44,
+   "se_wins": 10.885348778521067
+  },
+  {
+   "deck": "b_green",
+   "games": 600,
+   "greedy_wins": 153,
+   "plugin_wins": 162,
+   "greedy_blinds": 16.441666666666666,
+   "plugin_blinds": 16.628333333333334,
+   "gained": 49,
+   "lost": 40,
+   "se_wins": 9.434688950498284
+  },
+  {
+   "deck": "b_black",
+   "games": 600,
+   "greedy_wins": 44,
+   "plugin_wins": 49,
+   "greedy_blinds": 8.73,
+   "plugin_blinds": 9.348333333333333,
+   "gained": 18,
+   "lost": 13,
+   "se_wins": 5.5686638158979225
+  },
+  {
+   "deck": "b_magic",
+   "games": 600,
+   "greedy_wins": 168,
+   "plugin_wins": 186,
+   "greedy_blinds": 15.015,
+   "plugin_blinds": 15.506666666666666,
+   "gained": 62,
+   "lost": 44,
+   "se_wins": 10.277940460041929
+  },
+  {
+   "deck": "b_nebula",
+   "games": 600,
+   "greedy_wins": 110,
+   "plugin_wins": 113,
+   "greedy_blinds": 13.448333333333334,
+   "plugin_blinds": 13.568333333333333,
+   "gained": 38,
+   "lost": 35,
+   "se_wins": 8.550254074659733
+  },
+  {
+   "deck": "b_ghost",
+   "games": 600,
+   "greedy_wins": 172,
+   "plugin_wins": 193,
+   "greedy_blinds": 16.026666666666667,
+   "plugin_blinds": 16.953333333333333,
+   "gained": 60,
+   "lost": 39,
+   "se_wins": 9.921141487451097
+  },
+  {
+   "deck": "b_abandoned",
+   "games": 600,
+   "greedy_wins": 132,
+   "plugin_wins": 154,
+   "greedy_blinds": 14.518333333333333,
+   "plugin_blinds": 15.195,
+   "gained": 64,
+   "lost": 42,
+   "se_wins": 10.264937810190496
+  },
+  {
+   "deck": "b_checkered",
+   "games": 600,
+   "greedy_wins": 130,
+   "plugin_wins": 134,
+   "greedy_blinds": 15.338333333333333,
+   "plugin_blinds": 15.906666666666666,
+   "gained": 43,
+   "lost": 39,
+   "se_wins": 9.061466969503282
+  },
+  {
+   "deck": "b_zodiac",
+   "games": 600,
+   "greedy_wins": 176,
+   "plugin_wins": 191,
+   "greedy_blinds": 15.056666666666667,
+   "plugin_blinds": 15.755,
+   "gained": 63,
+   "lost": 48,
+   "se_wins": 10.526617823625708
+  },
+  {
+   "deck": "b_painted",
+   "games": 600,
+   "greedy_wins": 92,
+   "plugin_wins": 102,
+   "greedy_blinds": 14.148333333333333,
+   "plugin_blinds": 14.866666666666667,
+   "gained": 40,
+   "lost": 30,
+   "se_wins": 8.363606669825279
+  },
+  {
+   "deck": "b_anaglyph",
+   "games": 600,
+   "greedy_wins": 116,
+   "plugin_wins": 121,
+   "greedy_blinds": 13.996666666666666,
+   "plugin_blinds": 14.51,
+   "gained": 46,
+   "lost": 41,
+   "se_wins": 9.33292589936681
+  },
+  {
+   "deck": "b_plasma",
+   "games": 600,
+   "greedy_wins": 62,
+   "plugin_wins": 72,
+   "greedy_blinds": 13.585,
+   "plugin_blinds": 14.151666666666667,
+   "gained": 33,
+   "lost": 23,
+   "se_wins": 7.478405193649289
+  },
+  {
+   "deck": "b_erratic",
+   "games": 600,
+   "greedy_wins": 129,
+   "plugin_wins": 144,
+   "greedy_blinds": 14.621666666666666,
+   "plugin_blinds": 15.245,
+   "gained": 55,
+   "lost": 40,
+   "se_wins": 9.735654657975786
+  },
+  {
+   "deck": "all",
+   "games": 9000,
+   "greedy_wins": 2022,
+   "plugin_wins": 2210,
+   "greedy_blinds": 14.646,
+   "plugin_blinds": 15.177666666666667,
+   "gained": 756,
+   "lost": 568,
+   "se_wins": 36.33482599316155
+  }
+ ],
+ "test": [
+  {
+   "deck": "b_red",
+   "games": 600,
+   "greedy_wins": 112,
+   "plugin_wins": 134,
+   "greedy_blinds": 14.241666666666667,
+   "plugin_blinds": 15.001666666666667,
+   "gained": 60,
+   "lost": 38,
+   "se_wins": 9.86689376928849
+  },
+  {
+   "deck": "b_blue",
+   "games": 600,
+   "greedy_wins": 220,
+   "plugin_wins": 230,
+   "greedy_blinds": 17.356666666666666,
+   "plugin_blinds": 17.768333333333334,
+   "gained": 67,
+   "lost": 57,
+   "se_wins": 11.137327631795845
+  },
+  {
+   "deck": "b_yellow",
+   "games": 600,
+   "greedy_wins": 215,
+   "plugin_wins": 217,
+   "greedy_blinds": 17.22833333333333,
+   "plugin_blinds": 17.415,
+   "gained": 53,
+   "lost": 51,
+   "se_wins": 10.206220892582147
+  },
+  {
+   "deck": "b_green",
+   "games": 600,
+   "greedy_wins": 165,
+   "plugin_wins": 183,
+   "greedy_blinds": 16.485,
+   "plugin_blinds": 16.813333333333333,
+   "gained": 61,
+   "lost": 43,
+   "se_wins": 10.180015776117605
+  },
+  {
+   "deck": "b_black",
+   "games": 600,
+   "greedy_wins": 57,
+   "plugin_wins": 53,
+   "greedy_blinds": 8.828333333333333,
+   "plugin_blinds": 9.613333333333333,
+   "gained": 24,
+   "lost": 28,
+   "se_wins": 7.215268544340183
+  },
+  {
+   "deck": "b_magic",
+   "games": 600,
+   "greedy_wins": 160,
+   "plugin_wins": 178,
+   "greedy_blinds": 15.305,
+   "plugin_blinds": 15.701666666666666,
+   "gained": 68,
+   "lost": 50,
+   "se_wins": 10.846939360443967
+  },
+  {
+   "deck": "b_nebula",
+   "games": 600,
+   "greedy_wins": 107,
+   "plugin_wins": 113,
+   "greedy_blinds": 12.778333333333334,
+   "plugin_blinds": 13.68,
+   "gained": 45,
+   "lost": 39,
+   "se_wins": 9.169521991681275
+  },
+  {
+   "deck": "b_ghost",
+   "games": 600,
+   "greedy_wins": 153,
+   "plugin_wins": 174,
+   "greedy_blinds": 15.723333333333333,
+   "plugin_blinds": 16.385,
+   "gained": 54,
+   "lost": 33,
+   "se_wins": 9.2956449493858
+  },
+  {
+   "deck": "b_abandoned",
+   "games": 600,
+   "greedy_wins": 128,
+   "plugin_wins": 158,
+   "greedy_blinds": 14.4,
+   "plugin_blinds": 15.36,
+   "gained": 61,
+   "lost": 31,
+   "se_wins": 9.521086342529573
+  },
+  {
+   "deck": "b_checkered",
+   "games": 600,
+   "greedy_wins": 137,
+   "plugin_wins": 144,
+   "greedy_blinds": 15.99,
+   "plugin_blinds": 16.31833333333333,
+   "gained": 49,
+   "lost": 42,
+   "se_wins": 9.543066428639996
+  },
+  {
+   "deck": "b_zodiac",
+   "games": 600,
+   "greedy_wins": 167,
+   "plugin_wins": 185,
+   "greedy_blinds": 14.831666666666667,
+   "plugin_blinds": 15.658333333333333,
+   "gained": 66,
+   "lost": 48,
+   "se_wins": 10.660647995915697
+  },
+  {
+   "deck": "b_painted",
+   "games": 600,
+   "greedy_wins": 98,
+   "plugin_wins": 112,
+   "greedy_blinds": 14.108333333333333,
+   "plugin_blinds": 14.928333333333333,
+   "gained": 43,
+   "lost": 29,
+   "se_wins": 8.473074313013928
+  },
+  {
+   "deck": "b_anaglyph",
+   "games": 600,
+   "greedy_wins": 124,
+   "plugin_wins": 131,
+   "greedy_blinds": 13.856666666666667,
+   "plugin_blinds": 14.483333333333333,
+   "gained": 53,
+   "lost": 46,
+   "se_wins": 9.954068135897511
+  },
+  {
+   "deck": "b_plasma",
+   "games": 600,
+   "greedy_wins": 74,
+   "plugin_wins": 78,
+   "greedy_blinds": 13.756666666666666,
+   "plugin_blinds": 14.268333333333333,
+   "gained": 32,
+   "lost": 28,
+   "se_wins": 7.7507067909707
+  },
+  {
+   "deck": "b_erratic",
+   "games": 600,
+   "greedy_wins": 116,
+   "plugin_wins": 111,
+   "greedy_blinds": 14.251666666666667,
+   "plugin_blinds": 14.551666666666666,
+   "gained": 42,
+   "lost": 47,
+   "se_wins": 9.439642193496287
+  },
+  {
+   "deck": "all",
+   "games": 9000,
+   "greedy_wins": 2033,
+   "plugin_wins": 2201,
+   "greedy_blinds": 14.609444444444444,
+   "plugin_blinds": 15.196444444444445,
+   "gained": 778,
+   "lost": 610,
+   "se_wins": 37.21582849913144
+  }
+ ]
+}
