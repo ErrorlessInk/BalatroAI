@@ -3,6 +3,19 @@ The simulator is an unofficial reimplementation of the rules of a commercial gam
 was not evaluated in the game itself. Agents of this kind could automate play where a platform or a
 seeded challenge forbids it; we see no other risk of harm.
 
+\section*{Code and data}
+The code is released under the MIT licence at \url{https://github.com/ErrorlessInk/BalatroAI}. The
+repository contains the Python package (training, distillation, evaluation, the decision-time search
+and the experiments), the native Rust crate, the four patches we apply to Jackdaw~\citep{jackdaw}
+version 0.3.2, unit and regression tests, the configurations of the from-scratch ablation and of
+the frozen search plug-in, and setup scripts for Linux and Windows that fetch and patch Jackdaw. It
+also contains the LaTeX source of this paper, the data of every table and the scripts that compute
+them. No game executable, art or audio is included; the one table of card names and rule numbers
+in the repository was taken from the pinned version of Jackdaw. Not included are the trained
+weights, the project record, and the raw game records and training checkpoints (about 30 GB); the
+scripts that read these records cannot be rerun from the repository alone, but the data they derive
+is included with the tables.
+
 \section*{Author contributions and use of AI tools}
 The author conceived the project, set its goal and constraints (gold stake; the policy sees public
 information only), provided the compute, and made the directional decisions recorded in the project
